@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 Interactions & Gentle Leaves Everywhere
+   Narayan Chetri — Version 2 Interactions, Dark Mode & Gentle Nature Leaves
    ========================================================================== */
 
 (function () {
@@ -54,24 +54,35 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Pause / Resume Leaves Toggle (WCAG 2.2.2)
+  // 2. Dark / Light Nature Theme Toggle
   // ------------------------------------------------------------------------
-  var breezeToggle = document.getElementById('breezeToggle');
-  if (breezeToggle) {
-    var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedQuery.matches) {
-      document.body.classList.add('is-breeze-paused');
-      breezeToggle.textContent = 'Resume leaves';
-      breezeToggle.setAttribute('aria-label', 'Resume falling leaves and ambient animation');
-    }
+  var themeToggle = document.getElementById('themeToggle');
+  var themeLabel = document.getElementById('themeLabel');
 
-    breezeToggle.addEventListener('click', function () {
-      var paused = document.body.classList.toggle('is-breeze-paused');
-      breezeToggle.textContent = paused ? 'Resume leaves' : 'Pause leaves';
-      breezeToggle.setAttribute(
-        'aria-label',
-        paused ? 'Resume falling leaves and ambient animation' : 'Pause falling leaves and ambient animation'
-      );
+  var syncThemeButton = function () {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  };
+
+  if (themeToggle) {
+    syncThemeButton();
+    themeToggle.addEventListener('click', function () {
+      var currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var nextTheme = currentlyDark ? 'light' : 'dark';
+      if (nextTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try {
+        localStorage.setItem('nc-theme', nextTheme);
+      } catch (e) {}
+      syncThemeButton();
     });
   }
 
@@ -192,27 +203,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 7. Side Quests Filter
-  // ------------------------------------------------------------------------
-  var sqCards = document.querySelectorAll('#sideQuestGrid .sq-card');
-  var filterBtns = document.querySelectorAll('[data-sq-filter]');
-
-  if (sqCards.length && filterBtns.length) {
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        var filter = btn.getAttribute('data-sq-filter');
-        sqCards.forEach(function (card) {
-          var match = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.classList.toggle('is-hidden', !match);
-        });
-      });
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 8. Contact Form (Web3Forms) & Footer Year
+  // 7. Contact Form (Web3Forms) & Footer Year
   // ------------------------------------------------------------------------
   var form = document.getElementById('contactform');
   if (form) {

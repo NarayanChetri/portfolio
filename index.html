@@ -26,21 +26,27 @@
       href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Young+Serif&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
     <script>
       document.documentElement.classList.add('js');
+      try {
+        var savedTheme = localStorage.getItem('nc-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- Gentle nature atmosphere layered across the entire page (leaves + calm dragonfly) -->
+    <!-- Gentle nature atmosphere layered across the entire page (leaves + 1 dragonfly) -->
     <div class="nature-stage" id="natureStage" aria-hidden="true">
       <div class="leaf-layer" id="leafLayer"></div>
       <svg class="dragonfly-layer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
         <g class="dragonfly dragonfly-a">
-          <line x1="-16" y1="0" x2="11" y2="0" stroke="#45644e" stroke-width="1.5" stroke-linecap="round" />
-          <circle cx="12" cy="0" r="2.1" fill="#2e4d39" />
+          <line class="df-body-line" x1="-16" y1="0" x2="11" y2="0" stroke-width="1.5" stroke-linecap="round" />
+          <circle class="df-head-dot" cx="12" cy="0" r="2.1" />
           <ellipse class="df-wing df-wing-top" cx="2" cy="-8" rx="10" ry="2.8" transform="rotate(-22 2 -8)" />
           <ellipse class="df-wing df-wing-bot" cx="0" cy="8" rx="9" ry="2.5" transform="rotate(24 0 8)" />
         </g>
@@ -51,19 +57,26 @@
       <div class="wrap header-inner">
         <a class="wordmark" href="#hero">Narayan Chetri</a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#open-source" class="nav-link">Open Source</a>
-          <a href="#side-quests" class="nav-link">Side Quests</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#projects" class="nav-link"><span>Projects</span></a>
+          <a href="#open-source" class="nav-link"><span>Open Source</span></a>
+          <a href="#side-quests" class="nav-link"><span>Side Quests</span></a>
+          <a href="#about" class="nav-link"><span>About</span></a>
+          <a href="#contact" class="nav-link"><span>Contact</span></a>
         </nav>
         <button
           type="button"
-          class="breeze-toggle"
-          id="breezeToggle"
-          aria-label="Pause falling leaves and ambient animation"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
         >
-          Pause leaves
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="theme-label" id="themeLabel">Dark mode</span>
         </button>
       </div>
     </header>
@@ -88,12 +101,12 @@
             </div>
 
             <figure class="hero-sketch" data-rise style="--i:2">
-              <!-- Hand-drawn warm charcoal & sepia ink illustration matching profile.png aesthetic -->
+              <!-- Hand-drawn warm ink sketch matching profile.png aesthetic, adaptable to light & dark themes -->
               <svg
                 class="sketch-desk-art"
                 viewBox="0 0 320 290"
-                width="320"
-                height="290"
+                width="330"
+                height="299"
                 role="img"
                 aria-label="Hand-drawn ink sketch illustration of Narayan working calmly at his computer desk with a warm cup of tea and a small plant"
               >
@@ -103,17 +116,26 @@
                   </clipPath>
                 </defs>
 
+                <!-- Soft studio mat circle so ink linework stays clear in dark mode -->
+                <circle class="sketch-halo" cx="160" cy="148" r="134" />
+
                 <!-- Arched studio window -->
                 <g class="sketch-window">
                   <path
+                    class="window-sky"
                     d="M26 146 L26 68 Q26 24 72 24 Q118 24 118 68 L118 146 Z"
-                    fill="#e4ebe0"
                     stroke="#362e26"
                     stroke-width="1.4"
                   />
                   <g clip-path="url(#windowClip)">
-                    <path d="M22 128 Q54 108 86 122 T126 116 L126 150 L22 150 Z" fill="#c7d5c0" />
-                    <path d="M22 138 Q62 126 126 136 L126 150 L22 150 Z" fill="#adc0a7" />
+                    <path class="window-hill-far" d="M22 128 Q54 108 86 122 T126 116 L126 150 L22 150 Z" />
+                    <path class="window-hill-near" d="M22 138 Q62 126 126 136 L126 150 L22 150 Z" />
+                    <!-- Crescent moon & stars visible in dark mode -->
+                    <g class="night-sky-marks">
+                      <path d="M90 48 A9 9 0 1 0 100 58 A7 7 0 1 1 90 48 Z" fill="#efe6c8" />
+                      <circle cx="48" cy="46" r="1.1" fill="#efe6c8" />
+                      <circle cx="62" cy="56" r="0.9" fill="#efe6c8" />
+                    </g>
                     <path
                       class="window-leaf"
                       d="M52 72 Q58 66 63 72 Q57 78 52 72 Z"
@@ -221,7 +243,7 @@
                     stroke-width="1.7"
                     stroke-linejoin="round"
                   />
-                  <path d="M72 118 L128 113 L125 179 L73 178 Z" fill="#dbe6d6" />
+                  <path class="pc-screen-bg" d="M72 118 L128 113 L125 179 L73 178 Z" fill="#dbe6d6" />
                   <g class="screen-code">
                     <line x1="78" y1="127" x2="104" y2="125" stroke="#39684c" stroke-width="2" stroke-linecap="round" />
                     <line x1="82" y1="135" x2="116" y2="133" stroke="#6c8772" stroke-width="1.8" stroke-linecap="round" />
@@ -254,7 +276,6 @@
             </figure>
           </div>
 
-          <!-- Calm factual highlights filling the bottom of the first desktop screen -->
           <div class="hero-highlights" data-rise style="--i:4">
             <div class="hero-stat-item">
               <strong>8.34 / 10</strong>
@@ -276,12 +297,12 @@
         </div>
 
         <svg class="section-hills" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 66 Q 280 22 580 56 T 1120 44 T 1440 62 L 1440 96 L 0 96 Z" fill="rgba(232, 237, 224, 0.36)" />
-          <path d="M0 84 Q 380 50 740 78 T 1440 68 L 1440 96 L 0 96 Z" fill="rgba(232, 237, 224, 0.56)" />
+          <path class="hill-back" d="M0 66 Q 280 22 580 56 T 1120 44 T 1440 62 L 1440 96 L 0 96 Z" />
+          <path class="hill-front" d="M0 84 Q 380 50 740 78 T 1440 68 L 1440 96 L 0 96 Z" />
         </svg>
       </section>
 
-      <!-- SECTION 1: SELECTED RESUME PROJECTS (SMOOTH STICKY SCROLL SHOWCASE LIKE BEFORE) -->
+      <!-- SECTION 1: SELECTED RESUME PROJECTS (SMOOTH STICKY SCROLL SHOWCASE) -->
       <section class="section projects-section" id="projects">
         <div class="wrap">
           <div class="section-head" data-reveal>
@@ -291,16 +312,11 @@
             </p>
           </div>
 
-          <!-- Desktop Sticky Scroll Layout -->
           <div class="projects-desktop">
             <div class="proj-content-wrapper">
               <div class="proj-cards-column">
                 <!-- Card 1: Veggity -->
-                <div
-                  class="proj-card card-sage"
-                  data-proj-index="0"
-                  data-reveal
-                >
+                <div class="proj-card card-sage" data-proj-index="0" data-reveal>
                   <div class="proj-card-head">
                     <h3>Veggity Marketplace</h3>
                     <a
@@ -359,11 +375,7 @@
                 </div>
 
                 <!-- Card 2: OFFDP -->
-                <div
-                  class="proj-card card-moss"
-                  data-proj-index="1"
-                  data-reveal
-                >
+                <div class="proj-card card-moss" data-proj-index="1" data-reveal>
                   <div class="proj-card-head">
                     <h3>OFFDP Field Platform</h3>
                     <a
@@ -473,7 +485,6 @@
             </div>
           </div>
 
-          <!-- Mobile Stacked Layout -->
           <div class="projects-mobile">
             <article class="mobile-proj-item" data-reveal>
               <div class="proj-card card-sage">
@@ -632,108 +643,103 @@
         </div>
       </section>
 
-      <!-- SECTION 3: SIDE QUESTS & AI-ASSISTED WORKS (CLEAN VISUAL GRID) -->
+      <!-- SECTION 3: SIDE QUESTS & AI-ASSISTED WORKS -->
       <section class="section sidequests-section" id="side-quests">
         <div class="wrap">
-          <div class="sq-header" data-reveal>
-            <div class="section-head">
-              <h2 class="head">Side quests &amp; other works</h2>
-              <p class="lead muted">
-                Independent apps, live local websites, and AI-assisted experiments built outside my core resume, used by real people every day.
-              </p>
-            </div>
-            <div class="sq-filters" role="group" aria-label="Filter side quests">
-              <button type="button" class="filter-btn is-active" data-sq-filter="all">All</button>
-              <button type="button" class="filter-btn" data-sq-filter="users">Live &amp; real users</button>
-              <button type="button" class="filter-btn" data-sq-filter="ai">AI-assisted &amp; bots</button>
-            </div>
+          <div class="section-head" data-reveal>
+            <h2 class="head">Side quests &amp; AI-assisted works</h2>
+            <p class="lead muted">
+              Independent builds and AI-assisted experiments outside my core resume, actively used by real people.
+            </p>
           </div>
 
-          <div class="sq-grid" id="sideQuestGrid">
+          <div class="sq-showcase">
+            <!-- Featured Wide Card: ROSE File Manager with Fanned 3-Screen Stack -->
             <a
               href="https://github.com/NarayanChetri/ROSE"
               target="_blank"
               rel="noopener noreferrer"
-              class="sq-card"
-              data-category="users"
+              class="sq-featured"
               data-reveal
             >
-              <div class="sq-thumb sq-thumb-contain">
-                <img src="1.jpg" alt="ROSE Android File Manager screen" width="600" height="400" loading="lazy" />
-              </div>
-              <div class="sq-body">
-                <div class="sq-card-head">
-                  <h3>ROSE File Manager</h3>
-                  <span class="sq-tag">40+ Stars &middot; Real Users</span>
+              <div class="sq-featured-copy">
+                <h3>ROSE File Manager</h3>
+                <span class="sq-pill">40+ GitHub Stars &middot; Real Android Users</span>
+                <p>
+                  A modern, lightweight, privacy-focused Android file explorer built with Kotlin, Jetpack Compose, and Material 3, powered by Shizuku to manage restricted directories smoothly.
+                </p>
+                <div class="proj-tech-pills">
+                  <span>Kotlin</span>
+                  <span>Jetpack Compose</span>
+                  <span>Material 3</span>
+                  <span>Shizuku</span>
                 </div>
-                <p class="small muted">Privacy-focused Kotlin &amp; Jetpack Compose Android file explorer powered by Shizuku for restricted folders.</p>
+                <span class="sq-cta">Explore repository &rarr;</span>
+              </div>
+              <div class="sq-phone-fan">
+                <img src="1.jpg" alt="ROSE File Manager Home Screen" class="fan-img fan-left" width="240" height="480" />
+                <img src="2.jpg" alt="ROSE File Manager Storage View" class="fan-img fan-center" width="240" height="480" />
+                <img src="3.jpg" alt="ROSE File Manager Categories" class="fan-img fan-right" width="240" height="480" />
               </div>
             </a>
 
-            <a
-              href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="sq-card"
-              data-category="users"
-              data-reveal
-            >
-              <div class="sq-thumb">
-                <img src="theme.webp" alt="The Developer Theme Firefox Add-on screenshot" width="600" height="400" loading="lazy" />
-              </div>
-              <div class="sq-body">
-                <div class="sq-card-head">
-                  <h3>The Developer Theme</h3>
-                  <span class="sq-tag">Firefox Add-on &middot; Live Users</span>
+            <!-- Two Secondary Side Quest Cards -->
+            <div class="sq-pair">
+              <a
+                href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sq-card"
+                data-reveal
+              >
+                <div class="sq-thumb">
+                  <img src="theme.webp" alt="The Developer Theme Firefox Add-on screenshot" width="600" height="375" />
                 </div>
-                <p class="small muted">Productivity new-tab extension with quick tasks, GitHub contribution heatmap, weather, and local custom themes.</p>
-              </div>
-            </a>
+                <div class="sq-body">
+                  <div class="sq-card-head">
+                    <h3>The Developer Theme</h3>
+                    <span class="sq-pill">Firefox Add-on &middot; Live Users</span>
+                  </div>
+                  <p class="small muted">
+                    Productivity-focused browser new tab featuring quick to-dos, GitHub contribution heatmap, live weather, and locally saved themes.
+                  </p>
+                  <div class="sq-card-foot">
+                    <span class="small muted">HTML5 &middot; CSS3 &middot; JavaScript</span>
+                    <span class="sq-cta">View Add-on &rarr;</span>
+                  </div>
+                </div>
+              </a>
 
-            <a
-              href="https://jorhatambulance.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="sq-card"
-              data-category="users"
-              data-reveal
-            >
-              <div class="sq-thumb">
-                <img src="jorhat.png" alt="RS Ambulance Service Portal website" width="600" height="400" loading="lazy" />
-              </div>
-              <div class="sq-body">
-                <div class="sq-card-head">
-                  <h3>RS Ambulance Portal</h3>
-                  <span class="sq-tag">Production Web &middot; Live Service</span>
+              <a
+                href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sq-card"
+                data-reveal
+              >
+                <div class="sq-thumb">
+                  <img src="telegram.png" alt="Telegram PC Remote bot preview" width="600" height="375" />
                 </div>
-                <p class="small muted">Fast, SEO-structured static portal serving real emergency medical transport requests in Jorhat, Assam.</p>
-              </div>
-            </a>
-
-            <a
-              href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="sq-card"
-              data-category="ai"
-              data-reveal
-            >
-              <div class="sq-thumb">
-                <img src="telegram.png" alt="Telegram PC Remote bot preview" width="600" height="400" loading="lazy" />
-              </div>
-              <div class="sq-body">
-                <div class="sq-card-head">
-                  <h3>Telegram PC Remote &amp; AI Tools</h3>
-                  <span class="sq-tag">AI-Assisted &amp; Automation</span>
+                <div class="sq-body">
+                  <div class="sq-card-head">
+                    <h3>Telegram PC Remote &amp; AI Tools</h3>
+                    <span class="sq-pill">AI-Assisted &amp; Automation</span>
+                  </div>
+                  <p class="small muted">
+                    Remote Windows PC controller via Telegram alongside AI-assisted workflow experiments like Auto-Form-Solver and desktop helpers.
+                  </p>
+                  <div class="sq-card-foot">
+                    <span class="small muted">Python &middot; Telegram Bot &middot; Automation</span>
+                    <span class="sq-cta">View on GitHub &rarr;</span>
+                  </div>
                 </div>
-                <p class="small muted">Python remote Windows controller alongside AI-assisted utilities like Windhawk AI Text Assistant (PR #7469) and Auto-Form-Solver.</p>
-              </div>
-            </a>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: EDUCATION, SKILLS & CERTIFICATIONS (CLEAN & BALANCED) -->
+      <!-- SECTION 4: EDUCATION, SKILLS & CERTIFICATIONS -->
       <section class="section about-section" id="about">
         <div class="wrap">
           <div class="section-head" data-reveal>
@@ -824,7 +830,7 @@
         </div>
       </section>
 
-      <!-- SECTION 5: CONTACT (SIMPLE 2-COLUMN LAYOUT) -->
+      <!-- SECTION 5: CONTACT (NO PHONE NUMBER) -->
       <section class="section contact-section" id="contact">
         <div class="wrap">
           <div class="contact-grid" data-reveal>
@@ -838,10 +844,6 @@
                 <p>
                   <span class="small muted">Email</span><br />
                   <a href="mailto:narayanchetri.dev@gmail.com" class="link-plain">narayanchetri.dev@gmail.com</a>
-                </p>
-                <p>
-                  <span class="small muted">Phone</span><br />
-                  <a href="tel:+916000769289" class="link-plain">+91 6000769289</a>
                 </p>
                 <p>
                   <span class="small muted">Location</span><br />
@@ -899,6 +901,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
   </body>
 </html>
