@@ -1,29 +1,32 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 (Sunlit Botanical & Forest Green)
+   Narayan Chetri — Version 2 (5 Switchable Palette + Font Presets)
    ========================================================================== */
 
-:root {
-  --bg: #fafcf9;
-  --surface: #f0f3ec;
-  --surface-tint: rgba(240, 243, 236, 0.62);
-  --surface-alt: #e4ebe0;
-  --card-sage: #e8f3eb;
-  --card-moss: #f6f3e4;
-  --border: rgba(30, 36, 32, 0.085);
-  --ink: #1e2420;
-  --muted: #536057;
+:root,
+html[data-palette="botanical"] {
+  --bg: #f6faf6;
+  --surface: #ffffff;
+  --surface-tint: #ebf3ec;
+  --surface-alt: #e1ece3;
+  --card-sage: #e4f1e7;
+  --card-moss: #f6f2df;
+  --pill-bg: #e1eee4;
+  --pill-ink: #1a472e;
+  --glow-1: rgba(188, 232, 203, 0.42);
+  --glow-2: rgba(250, 238, 196, 0.44);
+
+  --ink: #17211b;
+  --muted: #4b5d52;
   --accent: #2c6e49;
   --accent-hover: #215538;
-  --accent-ink: #f8fbf9;
-  --hill-back: rgba(226, 239, 229, 0.65);
-  --hill-front: rgba(240, 243, 236, 0.88);
+  --accent-ink: #ffffff;
+  --hill-back: rgba(218, 236, 222, 0.65);
+  --hill-front: rgba(235, 243, 236, 0.92);
 
   --sketch-halo: rgba(224, 241, 229, 0.72);
   --sketch-sun-orb: #faefd0;
   --sketch-mint-orb: #dff1e5;
   --sketch-win: #ffffff;
-  --sketch-hill-1: #cde2d3;
-  --sketch-hill-2: #a5cbb2;
   --sketch-screen: #27302b;
   --df-body: #4d7d61;
   --df-head: #2c6e49;
@@ -50,34 +53,274 @@
   --t-reveal: 750ms;
 }
 
-/* ---------- Evening Woodland & Soft Sage Dark Theme ---------- */
-html[data-theme="dark"] {
-  --bg: #0f1612;
-  --surface: #17211b;
-  --surface-tint: rgba(23, 33, 27, 0.76);
-  --surface-alt: #202d25;
-  --card-sage: #15241b;
-  --card-moss: #1f2218;
-  --border: rgba(237, 243, 238, 0.085);
-  --ink: #edf3ee;
-  --muted: #9eb0a3;
+html[data-theme="dark"],
+html[data-theme="dark"][data-palette="botanical"] {
+  --bg: #0c130f;
+  --surface: #15211a;
+  --surface-tint: #111b15;
+  --surface-alt: #1f3026;
+  --card-sage: #182a1f;
+  --card-moss: #232619;
+  --pill-bg: #1e3326;
+  --pill-ink: #b8e8c8;
+  --glow-1: rgba(104, 185, 132, 0.08);
+  --glow-2: rgba(229, 169, 60, 0.05);
+
+  --ink: #edf5ef;
+  --muted: #98aea0;
   --accent: #68b984;
   --accent-hover: #7ec998;
-  --accent-ink: #0b140e;
+  --accent-ink: #0a140d;
   --hill-back: rgba(26, 41, 32, 0.56);
-  --hill-front: rgba(23, 33, 27, 0.88);
+  --hill-front: rgba(17, 27, 21, 0.92);
 
-  --sketch-halo: rgba(31, 49, 38, 0.65);
   --sketch-sun-orb: #272b1d;
   --sketch-mint-orb: #1a2f22;
   --sketch-win: #16221b;
-  --sketch-hill-1: #243b2d;
-  --sketch-hill-2: #1c2e23;
-  --sketch-screen: #27302b;
   --df-body: #6fa882;
   --df-head: #94d1a8;
   --df-wing: #1c2f23;
   --df-wing-stroke: #6fa882;
+}
+
+/* ---------- Palette 2: Nordic Slate (Ice Mist + Cobalt + Space Grotesk / Inter) ---------- */
+html[data-palette="nordic"] {
+  --bg: #eff4fb;
+  --surface: #ffffff;
+  --surface-tint: #e4ecf7;
+  --surface-alt: #d7e3f4;
+  --card-sage: #dce8fa;
+  --card-moss: #e6ecf6;
+  --pill-bg: #dce7f7;
+  --pill-ink: #1e3a8a;
+  --glow-1: rgba(96, 165, 250, 0.18);
+  --glow-2: rgba(191, 219, 254, 0.35);
+
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-ink: #ffffff;
+  --hill-back: rgba(203, 218, 244, 0.55);
+  --hill-front: rgba(228, 236, 247, 0.92);
+
+  --sketch-mint-orb: #dbeafe;
+  --sketch-sun-orb: #e0f2fe;
+  --df-body: #3b82f6;
+  --df-head: #1d4ed8;
+  --df-wing: #eff6ff;
+  --df-wing-stroke: #60a5fa;
+
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-theme="dark"][data-palette="nordic"] {
+  --bg: #080f1d;
+  --surface: #111c33;
+  --surface-tint: #0d1628;
+  --surface-alt: #1a2947;
+  --card-sage: #132240;
+  --card-moss: #18233a;
+  --pill-bg: #1c2e54;
+  --pill-ink: #bfdbfe;
+  --glow-1: rgba(59, 130, 246, 0.12);
+  --glow-2: rgba(147, 197, 253, 0.06);
+
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-ink: #071022;
+  --hill-back: rgba(22, 37, 68, 0.6);
+  --hill-front: rgba(13, 22, 40, 0.92);
+
+  --sketch-mint-orb: #142442;
+  --sketch-sun-orb: #1b2844;
+  --df-body: #60a5fa;
+  --df-head: #93c5fd;
+  --df-wing: #172745;
+  --df-wing-stroke: #60a5fa;
+}
+
+/* ---------- Palette 3: Atelier (Gallery Bone + Burgundy + Cormorant / DM Sans) ---------- */
+html[data-palette="atelier"] {
+  --bg: #f6f4f0;
+  --surface: #ffffff;
+  --surface-tint: #ede9e2;
+  --surface-alt: #e3ded4;
+  --card-sage: #f3e8eb;
+  --card-moss: #ece7df;
+  --pill-bg: #f2e4e8;
+  --pill-ink: #7a1431;
+  --glow-1: rgba(244, 180, 198, 0.24);
+  --glow-2: rgba(229, 217, 200, 0.35);
+
+  --ink: #1c1917;
+  --muted: #57534e;
+  --accent: #881337;
+  --accent-hover: #6d0e2b;
+  --accent-ink: #ffffff;
+  --hill-back: rgba(226, 217, 210, 0.6);
+  --hill-front: rgba(237, 233, 226, 0.92);
+
+  --sketch-mint-orb: #fce7f3;
+  --sketch-sun-orb: #fef3c7;
+  --df-body: #9f1239;
+  --df-head: #881337;
+  --df-wing: #fff1f2;
+  --df-wing-stroke: #be123c;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-text: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-theme="dark"][data-palette="atelier"] {
+  --bg: #130e10;
+  --surface: #1f171a;
+  --surface-tint: #191215;
+  --surface-alt: #2b2024;
+  --card-sage: #2b1820;
+  --card-moss: #231e1b;
+  --pill-bg: #361d27;
+  --pill-ink: #fbcfe8;
+  --glow-1: rgba(232, 121, 155, 0.08);
+  --glow-2: rgba(251, 207, 232, 0.04);
+
+  --ink: #f5f2f0;
+  --muted: #a89f9b;
+  --accent: #e8799b;
+  --accent-hover: #f49bb6;
+  --accent-ink: #17090e;
+  --hill-back: rgba(46, 30, 36, 0.56);
+  --hill-front: rgba(25, 18, 21, 0.92);
+
+  --sketch-mint-orb: #321b24;
+  --sketch-sun-orb: #2b221e;
+  --df-body: #f472b6;
+  --df-head: #fbcfe8;
+  --df-wing: #301a22;
+  --df-wing-stroke: #e8799b;
+}
+
+/* ---------- Palette 4: Kyoto Matcha (Bamboo Ash + Moss Olive + Syne / Outfit) ---------- */
+html[data-palette="matcha"] {
+  --bg: #f3f4ec;
+  --surface: #ffffff;
+  --surface-tint: #e8ebde;
+  --surface-alt: #dce1ce;
+  --card-sage: #e4ead6;
+  --card-moss: #efe9d4;
+  --pill-bg: #e2e8d2;
+  --pill-ink: #364715;
+  --glow-1: rgba(190, 212, 140, 0.28);
+  --glow-2: rgba(240, 224, 165, 0.32);
+
+  --ink: #1c2015;
+  --muted: #545c44;
+  --accent: #4d641d;
+  --accent-hover: #3b4e14;
+  --accent-ink: #ffffff;
+  --hill-back: rgba(214, 222, 194, 0.62);
+  --hill-front: rgba(232, 235, 222, 0.92);
+
+  --sketch-mint-orb: #ecfccb;
+  --sketch-sun-orb: #fef9c3;
+  --df-body: #65a30d;
+  --df-head: #4d641d;
+  --df-wing: #f7fee7;
+  --df-wing-stroke: #84cc16;
+
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-theme="dark"][data-palette="matcha"] {
+  --bg: #10130c;
+  --surface: #1a1f14;
+  --surface-tint: #151910;
+  --surface-alt: #242b1c;
+  --card-sage: #202817;
+  --card-moss: #262516;
+  --pill-bg: #29331d;
+  --pill-ink: #d9ebaf;
+  --glow-1: rgba(163, 201, 86, 0.08);
+  --glow-2: rgba(234, 216, 128, 0.04);
+
+  --ink: #f0f2ea;
+  --muted: #9ea68e;
+  --accent: #a3c956;
+  --accent-hover: #b6d86e;
+  --accent-ink: #0f1407;
+  --hill-back: rgba(34, 42, 24, 0.6);
+  --hill-front: rgba(21, 25, 16, 0.92);
+
+  --sketch-mint-orb: #242e18;
+  --sketch-sun-orb: #2a2717;
+  --df-body: #a3c956;
+  --df-head: #d9f99d;
+  --df-wing: #212a16;
+  --df-wing-stroke: #a3c956;
+}
+
+/* ---------- Palette 5: Coastal Horizon (Ocean Mist + Lagoon Teal + Lora / Nunito Sans) ---------- */
+html[data-palette="coastal"] {
+  --bg: #f0f7f8;
+  --surface: #ffffff;
+  --surface-tint: #e2eff1;
+  --surface-alt: #d2e6e9;
+  --card-sage: #d9eff0;
+  --card-moss: #f7ece4;
+  --pill-bg: #d9eef0;
+  --pill-ink: #0c524d;
+  --glow-1: rgba(153, 246, 228, 0.34);
+  --glow-2: rgba(254, 215, 170, 0.32);
+
+  --ink: #0f2023;
+  --muted: #466166;
+  --accent: #0f766e;
+  --accent-hover: #0b5c55;
+  --accent-ink: #ffffff;
+  --hill-back: rgba(196, 228, 232, 0.6);
+  --hill-front: rgba(226, 239, 241, 0.92);
+
+  --sketch-mint-orb: #ccfbf1;
+  --sketch-sun-orb: #ffedd5;
+  --df-body: #0d9488;
+  --df-head: #0f766e;
+  --df-wing: #f0fdfa;
+  --df-wing-stroke: #14b8a6;
+
+  --font-display: 'Lora', Georgia, serif;
+  --font-text: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-theme="dark"][data-palette="coastal"] {
+  --bg: #081416;
+  --surface: #102226;
+  --surface-tint: #0c1b1e;
+  --surface-alt: #183237;
+  --card-sage: #112a2e;
+  --card-moss: #241f1b;
+  --pill-bg: #16363c;
+  --pill-ink: #99f6e4;
+  --glow-1: rgba(45, 212, 191, 0.08);
+  --glow-2: rgba(251, 146, 60, 0.05);
+
+  --ink: #ebf5f6;
+  --muted: #90afb4;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-ink: #051514;
+  --hill-back: rgba(21, 46, 51, 0.6);
+  --hill-front: rgba(12, 27, 30, 0.92);
+
+  --sketch-mint-orb: #112d32;
+  --sketch-sun-orb: #28211b;
+  --df-body: #2dd4bf;
+  --df-head: #99f6e4;
+  --df-wing: #132d32;
+  --df-wing-stroke: #2dd4bf;
 }
 
 /* ---------- Reset ---------- */
@@ -95,8 +338,8 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(62rem 40rem at 12% 16%, rgba(188, 232, 203, 0.42), transparent 64%),
-    radial-gradient(56rem 38rem at 88% 22%, rgba(250, 238, 196, 0.44), transparent 66%);
+    radial-gradient(62rem 40rem at 12% 16%, var(--glow-1), transparent 64%),
+    radial-gradient(56rem 38rem at 88% 22%, var(--glow-2), transparent 66%);
   color: var(--ink);
   font-family: var(--font-text);
   font-size: var(--step-body);
@@ -106,12 +349,6 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   transition: background-color 320ms ease, color 320ms ease;
-}
-
-html[data-theme="dark"] body {
-  background-image:
-    radial-gradient(60rem 36rem at 12% 16%, rgba(104, 185, 132, 0.07), transparent 66%),
-    radial-gradient(56rem 36rem at 88% 20%, rgba(229, 169, 60, 0.05), transparent 68%);
 }
 
 /* Ultra-fine handmade cotton paper grain */
@@ -536,6 +773,59 @@ h1, h2, h3 {
   transform: scale(0.96);
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.palette-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--surface);
+  box-shadow: none;
+  padding: 0.26rem;
+  border-radius: 999px;
+}
+
+.palette-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.3rem 0.62rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease, transform 140ms var(--ease-out);
+}
+
+.palette-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.palette-btn.is-active {
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .palette-btn:hover {
+    color: var(--ink);
+    background: var(--surface-tint);
+  }
+  .palette-btn.is-active:hover {
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+  }
+}
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -546,6 +836,7 @@ h1, h2, h3 {
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
   background: var(--surface);
+  box-shadow: none;
   white-space: nowrap;
   transition:
     background-color var(--t-hover) ease,
@@ -625,8 +916,25 @@ html[data-theme="dark"] .theme-icon-sun {
   margin-top: 1.4rem;
 }
 
+.hero-pills {
+  margin-top: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-pills span {
+  font-size: var(--step-small);
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+}
+
 .hero-actions {
-  margin-top: 1.9rem;
+  margin-top: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -642,6 +950,7 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-stat-item {
   background: var(--surface);
+  box-shadow: none;
   border-radius: 16px;
   padding: 0.95rem 1.15rem;
   display: grid;
@@ -671,8 +980,33 @@ html[data-theme="dark"] .theme-icon-sun {
 }
 
 .sketch-desk-art {
-  width: min(330px, 100%);
+  width: min(400px, 100%);
   height: auto;
+}
+
+.hoodie-main {
+  fill: var(--accent);
+  transition: fill 280ms ease;
+}
+
+.hoodie-inner {
+  fill: var(--accent-hover);
+  transition: fill 280ms ease;
+}
+
+.hoodie-fold {
+  fill: var(--accent-hover);
+  transition: fill 280ms ease;
+}
+
+.sketch-sneaker {
+  fill: var(--accent);
+  transition: fill 280ms ease;
+}
+
+.sketch-dot-accent {
+  fill: var(--accent);
+  transition: fill 280ms ease;
 }
 
 .sketch-halo {
@@ -1088,9 +1422,9 @@ html[data-theme="dark"] .night-sky-marks {
 
 .proj-tech-pills span {
   font-size: var(--step-small);
-  background: var(--bg);
-  color: var(--ink);
-  padding: 0.28rem 0.78rem;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
+  padding: 0.3rem 0.82rem;
   border-radius: 999px;
   font-weight: 500;
 }
@@ -1123,6 +1457,7 @@ html[data-theme="dark"] .night-sky-marks {
 .os-card {
   grid-column: span 2;
   background: var(--surface);
+  box-shadow: none;
   border-radius: 20px;
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
   text-decoration: none;
@@ -1163,11 +1498,11 @@ html[data-theme="dark"] .night-sky-marks {
 
 .os-badge {
   font-size: var(--step-small);
-  color: var(--accent);
-  background: var(--bg);
+  color: var(--pill-ink);
+  background: var(--pill-bg);
   padding: 0.28rem 0.75rem;
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .os-card h3 {
@@ -1218,7 +1553,8 @@ html[data-theme="dark"] .night-sky-marks {
   grid-template-columns: minmax(0, 1fr) minmax(280px, 1.05fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: center;
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: none;
   border-radius: 24px;
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
   text-decoration: none;
@@ -1247,16 +1583,17 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .sq-featured-copy .proj-tech-pills span {
-  background: var(--surface);
+  background: var(--pill-bg);
+  color: var(--pill-ink);
 }
 
 .sq-pill {
   font-size: var(--step-small);
-  color: var(--accent);
-  background: var(--surface);
+  color: var(--pill-ink);
+  background: var(--pill-bg);
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sq-cta {
@@ -1323,7 +1660,8 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .sq-card {
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: none;
   border-radius: 22px;
   overflow: hidden;
   text-decoration: none;
@@ -1412,6 +1750,7 @@ html[data-theme="dark"] .night-sky-marks {
 
 .edu-list li {
   background: var(--surface);
+  box-shadow: none;
   border-radius: 14px;
   padding: 1rem 1.25rem;
   display: grid;
@@ -1447,14 +1786,18 @@ html[data-theme="dark"] .night-sky-marks {
 .skill-pills span {
   font-size: var(--step-small);
   background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
-  transition: background-color var(--t-hover) ease;
+  font-weight: 500;
+  transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .skill-pills span:hover {
-    background: var(--surface-alt);
+    background: var(--pill-bg);
+    color: var(--pill-ink);
   }
 }
 
@@ -1470,6 +1813,7 @@ html[data-theme="dark"] .night-sky-marks {
 
 .cert-card {
   background: var(--surface);
+  box-shadow: none;
   border-radius: 14px;
   padding: 0.75rem;
   text-decoration: none;
@@ -1520,7 +1864,8 @@ html[data-theme="dark"] .night-sky-marks {
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: none;
   border-radius: 16px;
   padding: 0.95rem 1.2rem;
   text-decoration: none;
@@ -1531,8 +1876,8 @@ html[data-theme="dark"] .night-sky-marks {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 12px;
-  background: var(--surface);
-  color: var(--accent);
+  background: var(--pill-bg);
+  color: var(--pill-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1587,7 +1932,8 @@ html[data-theme="dark"] .night-sky-marks {
   font-weight: 500;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: none;
   color: var(--ink);
   text-decoration: none;
   transition:
@@ -1609,7 +1955,8 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .contact-form {
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: none;
   border-radius: 20px;
   padding: clamp(1.5rem, 3vw, 2.25rem);
   display: grid;
@@ -1631,7 +1978,7 @@ html[data-theme="dark"] .night-sky-marks {
   width: 100%;
   min-height: 2.9rem;
   padding: 0.65rem 0.95rem;
-  background: var(--surface);
+  background: var(--surface-tint);
   border: 0;
   border-radius: 10px;
 }
@@ -1769,10 +2116,20 @@ html[data-theme="dark"] .night-sky-marks {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
+@media (max-width: 1120px) {
+  .palette-name {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .header-inner {
     flex-wrap: wrap;
     gap: 0.75rem 1rem;
+  }
+
+  .header-controls {
+    order: 2;
   }
 
   .site-nav {
@@ -1842,7 +2199,7 @@ html[data-theme="dark"] .night-sky-marks {
   }
 
   .sketch-desk-art {
-    width: 220px;
+    width: 265px;
   }
 
   .carousel-bar {

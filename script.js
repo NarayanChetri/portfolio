@@ -54,10 +54,52 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Dark / Light Nature Theme Toggle
+  // 2. Dark / Light Mode & 5-Preset Palette + Typography Switcher
   // ------------------------------------------------------------------------
   var themeToggle = document.getElementById('themeToggle');
   var themeLabel = document.getElementById('themeLabel');
+  var paletteBtns = document.querySelectorAll('#palettePicker .palette-btn[data-palette]');
+
+  var paletteLeafColors = {
+    botanical: ['#4e9468', '#6cb382', '#d4a94d', '#82be94', '#4e9468'],
+    nordic: ['#3b82f6', '#60a5fa', '#64748b', '#93c5fd', '#3b82f6'],
+    atelier: ['#be123c', '#e11d48', '#a89f9b', '#fb7185', '#9f1239'],
+    matcha: ['#65a30d', '#84cc16', '#ca8a04', '#a3c956', '#4d641d'],
+    coastal: ['#0d9488', '#14b8a6', '#f59e0b', '#5eead4', '#0f766e']
+  };
+
+  var syncLeavesForPalette = function (name) {
+    var colors = paletteLeafColors[name] || paletteLeafColors.botanical;
+    var leafPaths = document.querySelectorAll('#leafLayer .botanical-leaf svg path:first-child');
+    leafPaths.forEach(function (pathEl, i) {
+      pathEl.setAttribute('fill', colors[i % colors.length]);
+    });
+  };
+
+  var syncPaletteButtons = function (activeName) {
+    paletteBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-palette') === activeName;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  };
+
+  var initialPalette = document.documentElement.getAttribute('data-palette') || 'botanical';
+  syncPaletteButtons(initialPalette);
+  syncLeavesForPalette(initialPalette);
+
+  paletteBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextPalette = btn.getAttribute('data-palette');
+      if (!nextPalette) return;
+      document.documentElement.setAttribute('data-palette', nextPalette);
+      try {
+        localStorage.setItem('nc-palette', nextPalette);
+      } catch (e) {}
+      syncPaletteButtons(nextPalette);
+      syncLeavesForPalette(nextPalette);
+    });
+  });
 
   var syncThemeButton = function () {
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
