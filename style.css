@@ -1,44 +1,45 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 (Handmade Raw-Paper, River Indigo & Driftwood)
+   Narayan Chetri — Version 2 (Morning Mist, Sea-Glass & Alpine Stream)
    ========================================================================== */
 
 :root {
-  --bg: #ede7dc;
-  --surface: #e2d9c9;
-  --surface-tint: rgba(226, 217, 201, 0.62);
-  --surface-alt: #d5cab6;
-  --card-sage: #dce1df;
-  --card-moss: #e3dacb;
-  --ink: #1f1b17;
-  --muted: #574d43;
-  --accent: #2c5263;
-  --accent-hover: #213f4d;
-  --accent-ink: #f6f4ef;
-  --hill-back: rgba(226, 217, 201, 0.42);
-  --hill-front: rgba(226, 217, 201, 0.65);
+  --bg: #f4f7f9;
+  --surface: #e8eff3;
+  --surface-tint: rgba(232, 239, 243, 0.56);
+  --surface-alt: #dce6ec;
+  --card-sage: #e4f0ed;
+  --card-moss: #e6ecf5;
+  --border: rgba(19, 32, 40, 0.085);
+  --ink: #132028;
+  --muted: #4a5e6b;
+  --accent: #186475;
+  --accent-hover: #114d5b;
+  --accent-ink: #f7fafb;
+  --hill-back: rgba(214, 229, 236, 0.52);
+  --hill-front: rgba(232, 239, 243, 0.85);
 
-  --sketch-halo: rgba(226, 217, 201, 0.55);
-  --sketch-win: #e3dfd6;
-  --sketch-hill-1: #c2b6a3;
-  --sketch-hill-2: #a89984;
-  --sketch-screen: #ebe7de;
-  --df-body: #53666c;
-  --df-head: #2c434d;
-  --df-wing: #e3e6e4;
-  --df-wing-stroke: #5b7178;
+  --sketch-halo: rgba(218, 232, 238, 0.72);
+  --sketch-win: #dce8ee;
+  --sketch-hill-1: #b8cbd4;
+  --sketch-hill-2: #8daab6;
+  --sketch-screen: #f4f7f9;
+  --df-body: #3e6b75;
+  --df-head: #18515e;
+  --df-wing: #e8f3f4;
+  --df-wing-stroke: #4c7d88;
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-text: 'Source Serif 4', Georgia, serif;
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-text: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --step-small: 0.875rem;
-  --step-body: clamp(1.0625rem, 1.03rem + 0.14vw, 1.125rem);
-  --step-lead: clamp(1.2rem, 1.08rem + 0.55vw, 1.4rem);
+  --step-body: clamp(1rem, 0.98rem + 0.14vw, 1.08rem);
+  --step-lead: clamp(1.15rem, 1.06rem + 0.45vw, 1.32rem);
   --step-head: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
-  --step-display: clamp(2.35rem, 1.5rem + 4vw, 4.35rem);
+  --step-display: clamp(2.35rem, 1.55rem + 4vw, 4.35rem);
 
   --margin: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(4rem, 7vw, 6.5rem);
-  --radius: 16px;
+  --radius: 18px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -47,31 +48,32 @@
   --t-reveal: 750ms;
 }
 
-/* ---------- Evening River-Slate & Parchment Dark Theme ---------- */
+/* ---------- Midnight Pine-Slate & Sea-Glass Dark Theme ---------- */
 html[data-theme="dark"] {
-  --bg: #141618;
-  --surface: #1d2023;
-  --surface-tint: rgba(29, 32, 35, 0.78);
-  --surface-alt: #272c30;
-  --card-sage: #1a2124;
-  --card-moss: #22201d;
-  --ink: #efeae1;
-  --muted: #aba397;
-  --accent: #74a9bc;
-  --accent-hover: #88bad0;
-  --accent-ink: #101417;
-  --hill-back: rgba(29, 32, 35, 0.48);
-  --hill-front: rgba(29, 32, 35, 0.78);
+  --bg: #0c1317;
+  --surface: #131e24;
+  --surface-tint: rgba(19, 30, 36, 0.72);
+  --surface-alt: #1b2a32;
+  --card-sage: #142428;
+  --card-moss: #15212b;
+  --border: rgba(237, 244, 247, 0.085);
+  --ink: #edf4f7;
+  --muted: #98aeb9;
+  --accent: #63c2cf;
+  --accent-hover: #7bd1dd;
+  --accent-ink: #091317;
+  --hill-back: rgba(24, 40, 48, 0.56);
+  --hill-front: rgba(19, 30, 36, 0.88);
 
-  --sketch-halo: #d6d0c4;
-  --sketch-win: #1d2428;
-  --sketch-hill-1: #2b383f;
-  --sketch-hill-2: #1f2a30;
-  --sketch-screen: #ebe7de;
-  --df-body: #85a9b5;
-  --df-head: #a8c9d4;
-  --df-wing: #27343a;
-  --df-wing-stroke: #85a9b5;
+  --sketch-halo: rgba(31, 51, 61, 0.65);
+  --sketch-win: #172730;
+  --sketch-hill-1: #253d49;
+  --sketch-hill-2: #1c2f39;
+  --sketch-screen: #edf4f7;
+  --df-body: #6fa8b3;
+  --df-head: #96ced8;
+  --df-wing: #1c313b;
+  --df-wing-stroke: #6fa8b3;
 }
 
 /* ---------- Reset ---------- */
@@ -87,11 +89,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 36rem at 88% 8%, rgba(99, 194, 207, 0.09), transparent 70%),
+    radial-gradient(50rem 32rem at 12% 38%, rgba(87, 150, 131, 0.06), transparent 70%);
   color: var(--ink);
   font-family: var(--font-text);
   font-size: var(--step-body);
-  line-height: 1.55;
+  line-height: 1.58;
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -99,14 +104,14 @@ body {
   transition: background-color 320ms ease, color 320ms ease;
 }
 
-/* Subtle tactile cotton-paper grain overlay for handmade feel */
+/* Ultra-fine handmade cotton paper grain */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 30;
-  opacity: 0.032;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -186,8 +191,7 @@ a {
 /* ---------- Typography ---------- */
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-variation-settings: "SOFT" 65, "WONK" 1;
+  font-weight: 700;
   text-wrap: balance;
 }
 
@@ -628,7 +632,7 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-stat-item {
   background: var(--surface);
-  border-radius: 18px 12px 20px 14px;
+  border-radius: 16px;
   padding: 0.95rem 1.15rem;
   display: grid;
   gap: 0.15rem;
@@ -645,7 +649,7 @@ html[data-theme="dark"] .theme-icon-sun {
 .hero-stat-item strong {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -1099,7 +1103,7 @@ html[data-theme="dark"] .night-sky-marks {
 .os-card {
   grid-column: span 2;
   background: var(--surface);
-  border-radius: 24px 16px 22px 18px;
+  border-radius: 20px;
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
   text-decoration: none;
   display: flex;

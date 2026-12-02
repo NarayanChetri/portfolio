@@ -11,11 +11,11 @@
   var leafLayer = document.getElementById('leafLayer');
   if (leafLayer) {
     var leafSpecs = [
-      { left: '10%', size: 15, dur: '24s', delay: '-3s', swayA: '34px', swayB: '-24px', swayC: '20px', color: '#b36a48', op: '0.38' },
-      { left: '29%', size: 13, dur: '28s', delay: '-11s', swayA: '-28px', swayB: '22px', swayC: '-16px', color: '#c29b5b', op: '0.36' },
-      { left: '54%', size: 16, dur: '25s', delay: '-7s', swayA: '38px', swayB: '-30px', swayC: '24px', color: '#8b7a5e', op: '0.36' },
-      { left: '76%', size: 14, dur: '27s', delay: '-16s', swayA: '-32px', swayB: '26px', swayC: '-18px', color: '#7c8669', op: '0.35' },
-      { left: '90%', size: 15, dur: '23s', delay: '-14s', swayA: '26px', swayB: '-22px', swayC: '18px', color: '#b36a48', op: '0.34' }
+      { left: '10%', size: 15, dur: '24s', delay: '-3s', swayA: '34px', swayB: '-24px', swayC: '20px', color: '#5fa395', op: '0.34' },
+      { left: '29%', size: 13, dur: '28s', delay: '-11s', swayA: '-28px', swayB: '22px', swayC: '-16px', color: '#7ab5a6', op: '0.32' },
+      { left: '54%', size: 16, dur: '25s', delay: '-7s', swayA: '38px', swayB: '-30px', swayC: '24px', color: '#4f8a92', op: '0.34' },
+      { left: '76%', size: 14, dur: '27s', delay: '-16s', swayA: '-32px', swayB: '26px', swayC: '-18px', color: '#8ec2b6', op: '0.32' },
+      { left: '90%', size: 15, dur: '23s', delay: '-14s', swayA: '26px', swayB: '-22px', swayC: '18px', color: '#5fa395', op: '0.30' }
     ];
 
     var svgNS = 'http://www.w3.org/2000/svg';
@@ -42,7 +42,7 @@
       var vein = document.createElementNS(svgNS, 'path');
       vein.setAttribute('d', 'M4 20 Q11 13 18 6');
       vein.setAttribute('fill', 'none');
-      vein.setAttribute('stroke', '#3b2e22');
+      vein.setAttribute('stroke', '#1f424a');
       vein.setAttribute('stroke-width', '0.8');
       vein.setAttribute('stroke-opacity', '0.45');
 
