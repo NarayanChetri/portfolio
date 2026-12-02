@@ -306,115 +306,126 @@
         </svg>
       </section>
 
-      <!-- SECTION 1: SELECTED RESUME PROJECTS (LARGER VISUAL CAROUSELS + COMPACT STICKY DESCRIPTION) -->
+      <!-- SECTION 1: SELECTED RESUME PROJECTS (SELECTOR STRIP + UNIFIED SHOWCASE STAGE) -->
       <section class="section projects-section" id="projects">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <h2 class="head">Selected projects</h2>
-            <p class="lead muted">
-              Core engineering projects from my resume, built end to end and deployed for real use.
-            </p>
+          <div class="projects-top" data-reveal>
+            <div class="section-head">
+              <h2 class="head">Selected projects</h2>
+              <p class="lead muted">
+                Core engineering projects from my resume. Select a project to inspect screenshots, live deployment, or repository details.
+              </p>
+            </div>
           </div>
 
-          <div class="projects-desktop">
-            <div class="proj-content-wrapper">
-              <div class="proj-cards-column">
-                <!-- Card 1: Veggity Carousel (4 real screenshots) -->
-                <div class="proj-card card-sage" data-proj-index="0" data-reveal>
-                  <div class="proj-card-head">
-                    <h3>Veggity Marketplace</h3>
-                    <a
-                      href="https://veggity.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="proj-visit-link"
-                    >
-                      Live Demo &rarr;
-                    </a>
-                  </div>
+          <!-- Project Selector Strip -->
+          <div class="proj-selector" role="tablist" aria-label="Select resume project" data-reveal>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="proj-tab is-active"
+              data-project-tab="0"
+            >
+              <div class="proj-tab-top">
+                <span class="proj-tab-badge">Live on Vercel</span>
+                <svg class="proj-tab-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </div>
+              <strong class="proj-tab-name">Veggity Marketplace</strong>
+              <span class="proj-tab-sub small muted">MERN Stack &middot; 2026 to Present</span>
+            </button>
 
-                  <div class="proj-carousel" data-carousel tabindex="0" aria-label="Veggity project screenshots">
-                    <div class="carousel-stage">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="proj-tab"
+              data-project-tab="1"
+            >
+              <div class="proj-tab-top">
+                <span class="proj-tab-badge">Expo / React Native</span>
+                <svg class="proj-tab-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </div>
+              <strong class="proj-tab-name">OFFDP (Census 2026)</strong>
+              <span class="proj-tab-sub small muted">React Native, Expo, Supabase &middot; Nov 2026</span>
+            </button>
+          </div>
+
+          <!-- Unified Showcase Card -->
+          <div class="proj-stage-card" data-reveal>
+            <!-- Project Panel 0: Veggity -->
+            <div class="proj-panel is-active" data-project-panel="0">
+              <div class="proj-stage-header">
+                <div class="proj-stage-title-wrap">
+                  <h3>Veggity &mdash; Hyperlocal Vegetable Marketplace</h3>
+                  <div class="proj-stage-meta">
+                    <span class="proj-status-pill">Live on Vercel</span>
+                    <span class="small muted">Full-Stack Web App &middot; MERN Stack</span>
+                  </div>
+                </div>
+
+                <div class="proj-mode-switch" role="tablist" aria-label="Veggity view mode">
+                  <button type="button" class="mode-btn is-active" data-mode-btn="overview">Overview</button>
+                  <button type="button" class="mode-btn" data-mode-btn="live">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />
+                    </svg>
+                    <span>Live View</span>
+                  </button>
+                  <button type="button" class="mode-btn" data-mode-btn="repo">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </svg>
+                    <span>Repository</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mode: Overview -->
+              <div class="proj-mode-pane is-active" data-mode-pane="overview">
+                <div class="proj-overview-grid">
+                  <div class="proj-carousel-box" data-carousel tabindex="0" aria-label="Veggity screenshots">
+                    <div class="carousel-viewport">
                       <img src="veggity1.png" alt="Veggity hyperlocal vegetable marketplace proximity discovery" class="carousel-img is-active" width="900" height="620" data-caption="Radius discovery &amp; OpenStreetMap location filter" />
                       <img src="veggity2.png" alt="Veggity surplus produce listing form with shelf life and Cloudinary upload" class="carousel-img" width="900" height="620" data-caption="Seller produce listing &amp; perishable shelf-life cap" />
                       <img src="veggity3.png" alt="Veggity produce detail modal with grower ratings and delivery notes" class="carousel-img" width="900" height="620" data-caption="Produce detail modal &amp; verified grower rating" />
                       <img src="veggity4.png" alt="Veggity login screen for local buyers and growers" class="carousel-img" width="900" height="620" data-caption="Multi-role JWT &amp; OTP authentication view" />
+                      <button type="button" class="carousel-overlay-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m15 18-6-6 6-6" />
+                        </svg>
+                      </button>
+                      <button type="button" class="carousel-overlay-btn carousel-next" data-carousel-next aria-label="Next screenshot">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </button>
                     </div>
-                    <div class="carousel-bar">
+                    <div class="carousel-footer">
                       <span class="carousel-caption small muted" data-carousel-caption>Radius discovery &amp; OpenStreetMap location filter</span>
-                      <div class="carousel-controls">
-                        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous Veggity screenshot">
-                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="15 18 9 12 15 6" />
-                          </svg>
-                        </button>
-                        <span class="carousel-count small" data-carousel-count>1 / 4</span>
-                        <button type="button" class="carousel-btn" data-carousel-next aria-label="Next Veggity screenshot">
-                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="9 18 15 12 9 6" />
-                          </svg>
-                        </button>
-                      </div>
+                      <div class="carousel-dots" data-carousel-dots aria-label="Slide pagination"></div>
                     </div>
                   </div>
-                </div>
 
-                <!-- Card 2: OFFDP Carousel (5 real screenshots) -->
-                <div class="proj-card card-moss" data-proj-index="1" data-reveal>
-                  <div class="proj-card-head">
-                    <h3>OFFDP Field Platform</h3>
-                    <a
-                      href="https://github.com/NarayanChetri/OFFDP"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="proj-visit-link"
-                    >
-                      GitHub &rarr;
-                    </a>
-                  </div>
-
-                  <div class="proj-carousel" data-carousel tabindex="0" aria-label="OFFDP mobile app screenshots">
-                    <div class="carousel-stage carousel-stage-mobile">
-                      <img src="offdp.jpg" alt="OFFDP Offline-First Field Data Platform splash screen" class="carousel-img is-active" width="900" height="620" data-caption="Offline-first census platform splash screen" />
-                      <img src="offdp2.jpg" alt="OFFDP Field Worker and Supervisor role-based login with offline credential cache" class="carousel-img" width="900" height="620" data-caption="Supervisor &amp; Field Worker RBAC with offline cache" />
-                      <img src="offdp3.jpg" alt="OFFDP Field Worker dashboard with survey counts and sync queue" class="carousel-img" width="900" height="620" data-caption="Field Worker dashboard &amp; live storage sync status" />
-                      <img src="offdp4.jpg" alt="OFFDP delta sync queue with background and Wi-Fi only toggles" class="carousel-img" width="900" height="620" data-caption="Delta sync queue with Wi-Fi-only NetInfo control" />
-                      <img src="offdp5.jpg" alt="OFFDP household census survey form with GPS lock and 12-digit Aadhaar field" class="carousel-img" width="900" height="620" data-caption="Household survey with GPS lock &amp; Aadhaar check" />
-                    </div>
-                    <div class="carousel-bar">
-                      <span class="carousel-caption small muted" data-carousel-caption>Offline-first census platform splash screen</span>
-                      <div class="carousel-controls">
-                        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous OFFDP screenshot">
-                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="15 18 9 12 15 6" />
-                          </svg>
-                        </button>
-                        <span class="carousel-count small" data-carousel-count>1 / 5</span>
-                        <button type="button" class="carousel-btn" data-carousel-next aria-label="Next OFFDP screenshot">
-                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="9 18 15 12 9 6" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Sticky Compact Description Column -->
-              <div class="proj-desc-column">
-                <div class="proj-desc-sticky">
-                  <div class="proj-desc is-active" data-desc-index="0">
-                    <h3 class="proj-desc-title">Veggity</h3>
-                    <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
-                    <p class="proj-desc-summary">
-                      Multi-role Buyer and Seller hyperlocal marketplace connecting nearby growers with local households.
+                  <div class="proj-details-col">
+                    <p class="proj-overview-summary">
+                      A multi-role Buyer and Seller hyperlocal marketplace connecting nearby growers with local households using geospatial proximity search and freshness-aware produce listings.
                     </p>
-                    <ul class="proj-desc-bullets">
-                      <li>JWT auth, OTP-verified signup &amp; password reset, validation middleware, and Mongoose schemas.</li>
-                      <li>MongoDB <code>2dsphere</code> GeoJSON proximity queries, <code>expiresAt</code> perishable expiry engine, ratings, and Cloudinary uploads on Render &amp; Vercel.</li>
-                      <li>React frontend with OpenStreetMap search, debounced filters, persistent cart, and buyer/seller order tracking.</li>
-                    </ul>
+
+                    <div class="highlights-box">
+                      <h4 class="highlights-heading">Key Engineering Highlights</h4>
+                      <ul class="highlights-list">
+                        <li>Multi-role (Buyer/Seller) marketplace with JWT authentication, OTP-verified signup and password reset flows, validation middleware, and Mongoose schemas.</li>
+                        <li>RESTful APIs with MongoDB <code>2dsphere</code> GeoJSON proximity queries, category-capped perishable expiry engine (<code>expiresAt</code> filtering), ratings, and Cloudinary uploads on Render &amp; Vercel.</li>
+                        <li>Responsive React frontend with OpenStreetMap location search &amp; auto-detection, debounced filtering, persistent cart state, and buyer/seller order tracking views.</li>
+                      </ul>
+                    </div>
+
                     <div class="proj-tech-pills" aria-label="Veggity tech stack">
                       <span>React.js</span>
                       <span>Node.js</span>
@@ -425,23 +436,130 @@
                       <span>Cloudinary</span>
                       <span>OpenStreetMap</span>
                     </div>
-                    <div class="proj-desc-actions">
-                      <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button">Live Demo</a>
-                      <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub Repo</a>
+
+                    <div class="proj-stage-actions">
+                      <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="action-pill action-pill-primary">
+                        <span>Live Site</span>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                        </svg>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="action-pill">
+                        <span>GitHub Repo</span>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode: Live View -->
+              <div class="proj-mode-pane" data-mode-pane="live">
+                <div class="live-view-box">
+                  <div class="live-view-bar">
+                    <span class="small muted">https://veggity.vercel.app</span>
+                    <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="action-pill action-pill-primary">Open Full App &rarr;</a>
+                  </div>
+                  <iframe
+                    data-src="https://veggity.vercel.app"
+                    title="Veggity Live Deployment Preview"
+                    class="live-iframe"
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </div>
+
+              <!-- Mode: Repository -->
+              <div class="proj-mode-pane" data-mode-pane="repo">
+                <div class="repo-view-box">
+                  <div class="repo-card-item">
+                    <span class="small muted">Frontend &amp; Deployment</span>
+                    <strong>React.js + OpenStreetMap + Vercel</strong>
+                    <p class="small muted">Location auto-detection, debounced category &amp; radius filtering, persistent cart, and role-based buyer/seller order tracking.</p>
+                  </div>
+                  <div class="repo-card-item">
+                    <span class="small muted">Backend &amp; Geospatial API</span>
+                    <strong>Node.js + Express + MongoDB 2dsphere</strong>
+                    <p class="small muted">JWT + OTP verification flows, Cloudinary produce image uploads, rating endpoints, and Render API hosting.</p>
+                  </div>
+                  <div class="proj-stage-actions">
+                    <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="action-pill action-pill-primary">
+                      <span>Open NarayanChetri/veggity on GitHub</span>
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project Panel 1: OFFDP -->
+            <div class="proj-panel" data-project-panel="1">
+              <div class="proj-stage-header">
+                <div class="proj-stage-title-wrap">
+                  <h3>OFFDP &mdash; Offline-First Field Data Platform</h3>
+                  <div class="proj-stage-meta">
+                    <span class="proj-status-pill">Expo / React Native</span>
+                    <span class="small muted">Offline-First Mobile Platform &middot; TypeScript &amp; Supabase</span>
+                  </div>
+                </div>
+
+                <div class="proj-mode-switch" role="tablist" aria-label="OFFDP view mode">
+                  <button type="button" class="mode-btn is-active" data-mode-btn="overview">Overview</button>
+                  <button type="button" class="mode-btn" data-mode-btn="repo">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                      <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </svg>
+                    <span>Repository</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mode: Overview -->
+              <div class="proj-mode-pane is-active" data-mode-pane="overview">
+                <div class="proj-overview-grid">
+                  <div class="proj-carousel-box" data-carousel tabindex="0" aria-label="OFFDP screenshots">
+                    <div class="carousel-viewport carousel-viewport-mobile">
+                      <img src="offdp.jpg" alt="OFFDP Offline-First Field Data Platform splash screen" class="carousel-img is-active" width="900" height="620" data-caption="Offline-first census platform splash screen" />
+                      <img src="offdp2.jpg" alt="OFFDP Field Worker and Supervisor role-based login with offline credential cache" class="carousel-img" width="900" height="620" data-caption="Supervisor &amp; Field Worker RBAC with offline cache" />
+                      <img src="offdp3.jpg" alt="OFFDP Field Worker dashboard with survey counts and sync queue" class="carousel-img" width="900" height="620" data-caption="Field Worker dashboard &amp; live storage sync status" />
+                      <img src="offdp4.jpg" alt="OFFDP delta sync queue with background and Wi-Fi only toggles" class="carousel-img" width="900" height="620" data-caption="Delta sync queue with Wi-Fi-only NetInfo control" />
+                      <img src="offdp5.jpg" alt="OFFDP household census survey form with GPS lock and 12-digit Aadhaar field" class="carousel-img" width="900" height="620" data-caption="Household survey with GPS lock &amp; Aadhaar check" />
+                      <button type="button" class="carousel-overlay-btn carousel-prev" data-carousel-prev aria-label="Previous screenshot">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m15 18-6-6 6-6" />
+                        </svg>
+                      </button>
+                      <button type="button" class="carousel-overlay-btn carousel-next" data-carousel-next aria-label="Next screenshot">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m9 18 6-6-6-6" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="carousel-footer">
+                      <span class="carousel-caption small muted" data-carousel-caption>Offline-first census platform splash screen</span>
+                      <div class="carousel-dots" data-carousel-dots aria-label="Slide pagination"></div>
                     </div>
                   </div>
 
-                  <div class="proj-desc" data-desc-index="1">
-                    <h3 class="proj-desc-title">OFFDP</h3>
-                    <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
-                    <p class="proj-desc-summary">
-                      Offline-first field census platform in TypeScript for household surveys without continuous internet.
+                  <div class="proj-details-col">
+                    <p class="proj-overview-summary">
+                      An offline-first field census platform built in TypeScript to collect, deduplicate, sync, and review household survey records reliably without continuous internet access.
                     </p>
-                    <ul class="proj-desc-bullets">
-                      <li><code>AsyncStorage</code> persistence, CREATE/UPDATE/DELETE delta sync queue with versioning, and 15s / NetInfo Wi-Fi-only sync to Supabase.</li>
-                      <li>Draft saving, GPS coordinate &amp; camera capture, plus local 12-digit Aadhaar de-duplication.</li>
-                      <li>Supervisor &amp; Field Worker RBAC with hashed offline credential caching and inline approve/reject review.</li>
-                    </ul>
+
+                    <div class="highlights-box">
+                      <h4 class="highlights-heading">Key Engineering Highlights</h4>
+                      <ul class="highlights-list">
+                        <li>Local persistence via <code>AsyncStorage</code>, persistent CREATE/UPDATE/DELETE delta sync queue with retry tracking &amp; versioning, and automatic 15s / NetInfo Wi-Fi-only sync to Supabase.</li>
+                        <li>Household survey workflows with draft saving, GPS coordinate &amp; camera photo capture, and local 12-digit Aadhaar de-duplication.</li>
+                        <li>Supervisor &amp; Field Worker RBAC with hashed offline credential caching, worker-isolated syncing, and an inline edit, approve, and reject review pipeline.</li>
+                      </ul>
+                    </div>
+
                     <div class="proj-tech-pills" aria-label="OFFDP tech stack">
                       <span>React Native</span>
                       <span>Expo</span>
@@ -451,92 +569,43 @@
                       <span>NetInfo</span>
                       <span>GPS &amp; Camera</span>
                     </div>
-                    <div class="proj-desc-actions">
-                      <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button">View on GitHub</a>
+
+                    <div class="proj-stage-actions">
+                      <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="action-pill action-pill-primary">
+                        <span>GitHub Repo</span>
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                        </svg>
+                      </a>
                     </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode: Repository -->
+              <div class="proj-mode-pane" data-mode-pane="repo">
+                <div class="repo-view-box">
+                  <div class="repo-card-item">
+                    <span class="small muted">Offline Sync Engine</span>
+                    <strong>AsyncStorage + Delta Queue + NetInfo</strong>
+                    <p class="small muted">Persistent CREATE/UPDATE/DELETE mutation queue with record versioning, retry counters, and 15-second Wi-Fi-only synchronization.</p>
+                  </div>
+                  <div class="repo-card-item">
+                    <span class="small muted">Role-Based Review &amp; Auth</span>
+                    <strong>Supabase + Hashed Offline Credentials</strong>
+                    <p class="small muted">Worker-isolated record syncing, local 12-digit Aadhaar deduplication, and Supervisor inline approve/reject review pipeline.</p>
+                  </div>
+                  <div class="proj-stage-actions">
+                    <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="action-pill action-pill-primary">
+                      <span>Open NarayanChetri/OFFDP on GitHub</span>
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Mobile Stacked Layout with Carousels -->
-          <div class="projects-mobile">
-            <article class="mobile-proj-item" data-reveal>
-              <div class="proj-card card-sage">
-                <div class="proj-card-head">
-                  <h3>Veggity Marketplace</h3>
-                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-visit-link">Live Demo &rarr;</a>
-                </div>
-                <div class="proj-carousel" data-carousel tabindex="0" aria-label="Veggity screenshots">
-                  <div class="carousel-stage">
-                    <img src="veggity1.png" alt="Veggity marketplace discovery" class="carousel-img is-active" width="720" height="500" data-caption="Radius discovery &amp; OpenStreetMap filter" />
-                    <img src="veggity2.png" alt="Veggity surplus listing form" class="carousel-img" width="720" height="500" data-caption="Seller listing &amp; shelf-life cap" />
-                    <img src="veggity3.png" alt="Veggity produce details" class="carousel-img" width="720" height="500" data-caption="Produce modal &amp; grower rating" />
-                    <img src="veggity4.png" alt="Veggity login screen" class="carousel-img" width="720" height="500" data-caption="Multi-role JWT &amp; OTP login" />
-                  </div>
-                  <div class="carousel-bar">
-                    <span class="carousel-caption small muted" data-carousel-caption>Radius discovery &amp; OpenStreetMap filter</span>
-                    <div class="carousel-controls">
-                      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous Veggity image">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
-                      </button>
-                      <span class="carousel-count small" data-carousel-count>1 / 4</span>
-                      <button type="button" class="carousel-btn" data-carousel-next aria-label="Next Veggity image">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
-                <p>Multi-role Buyer/Seller marketplace with JWT &amp; OTP auth, MongoDB <code>2dsphere</code> proximity discovery, perishable <code>expiresAt</code> filtering, Cloudinary uploads, and OpenStreetMap search.</p>
-                <div class="proj-tech-pills">
-                  <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span>
-                </div>
-                <div class="proj-desc-actions">
-                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button">Live Demo</a>
-                  <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="mobile-proj-item" data-reveal>
-              <div class="proj-card card-moss">
-                <div class="proj-card-head">
-                  <h3>OFFDP Field Platform</h3>
-                  <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="proj-visit-link">GitHub &rarr;</a>
-                </div>
-                <div class="proj-carousel" data-carousel tabindex="0" aria-label="OFFDP screenshots">
-                  <div class="carousel-stage carousel-stage-mobile">
-                    <img src="offdp.jpg" alt="OFFDP splash screen" class="carousel-img is-active" width="720" height="500" data-caption="Offline-first census splash" />
-                    <img src="offdp2.jpg" alt="OFFDP login screen" class="carousel-img" width="720" height="500" data-caption="Supervisor &amp; Field Worker RBAC" />
-                    <img src="offdp3.jpg" alt="OFFDP dashboard" class="carousel-img" width="720" height="500" data-caption="Field Worker dashboard" />
-                    <img src="offdp4.jpg" alt="OFFDP delta sync" class="carousel-img" width="720" height="500" data-caption="Wi-Fi delta sync queue" />
-                    <img src="offdp5.jpg" alt="OFFDP survey form" class="carousel-img" width="720" height="500" data-caption="GPS &amp; Aadhaar survey form" />
-                  </div>
-                  <div class="carousel-bar">
-                    <span class="carousel-caption small muted" data-carousel-caption>Offline-first census splash</span>
-                    <div class="carousel-controls">
-                      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous OFFDP image">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
-                      </button>
-                      <span class="carousel-count small" data-carousel-count>1 / 5</span>
-                      <button type="button" class="carousel-btn" data-carousel-next aria-label="Next OFFDP image">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-                <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
-                <p>Offline-first census platform in TypeScript with <code>AsyncStorage</code> delta sync queue, 15s NetInfo Wi-Fi sync to Supabase, GPS/camera capture, 12-digit Aadhaar de-duplication, and Supervisor RBAC review.</p>
-                <div class="proj-tech-pills">
-                  <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>AsyncStorage</span>
-                </div>
-                <div class="proj-desc-actions">
-                  <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button">View on GitHub</a>
-                </div>
-              </div>
-            </article>
           </div>
         </div>
       </section>
@@ -680,7 +749,7 @@
             >
               <div class="sq-featured-copy">
                 <h3>ROSE File Manager</h3>
-                <span class="sq-pill">40+ GitHub Stars &middot; Real Android Users</span>
+                <span class="sq-pill">~3k downloads &middot; 40+ GitHub Stars </span>
                 <p>
                   A modern, lightweight, privacy-focused Android file explorer built with Kotlin, Jetpack Compose, and Material 3, powered by Shizuku to manage restricted directories smoothly.
                 </p>
