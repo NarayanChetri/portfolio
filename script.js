@@ -87,7 +87,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 3. Scroll Reveal Observer
+  // 3. Smooth Scroll-In & Scroll-Out Reveal Observer
   // ------------------------------------------------------------------------
   var revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length) {
@@ -97,11 +97,12 @@
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-in');
-              revealObs.unobserve(entry.target);
+            } else {
+              entry.target.classList.remove('is-in');
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.06, rootMargin: '30px 0px -24px 0px' }
       );
       revealEls.forEach(function (el) {
         revealObs.observe(el);
@@ -111,6 +112,43 @@
         el.classList.add('is-in');
       });
     }
+  }
+
+  // ------------------------------------------------------------------------
+  // 4. OFFDP Interactive Mobile Interface Walkthrough
+  // ------------------------------------------------------------------------
+  var offdpBox = document.getElementById('offdpWalkthrough');
+  if (offdpBox) {
+    var offdpSteps = Array.prototype.slice.call(offdpBox.querySelectorAll('[data-offdp-step]'));
+    var offdpScreens = Array.prototype.slice.call(offdpBox.querySelectorAll('.offdp-screen-img'));
+    var offdpCountEl = document.getElementById('offdpScreenCount');
+    var offdpCaptionEl = document.getElementById('offdpScreenCaption');
+
+    var selectOffdpScreen = function (idx) {
+      offdpSteps.forEach(function (btn, i) {
+        var active = i === idx;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      offdpScreens.forEach(function (img, i) {
+        img.classList.toggle('is-active', i === idx);
+      });
+      if (offdpCountEl) {
+        offdpCountEl.textContent = (idx + 1) + ' / ' + offdpSteps.length + ' Screens';
+      }
+      var activeBtn = offdpSteps[idx];
+      if (offdpCaptionEl && activeBtn) {
+        var title = activeBtn.getAttribute('data-title') || '';
+        var desc = activeBtn.getAttribute('data-caption') || '';
+        offdpCaptionEl.innerHTML = '<strong>' + title + ':</strong> ' + desc;
+      }
+    };
+
+    offdpSteps.forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        selectOffdpScreen(i);
+      });
+    });
   }
 
   // ------------------------------------------------------------------------
