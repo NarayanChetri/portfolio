@@ -1,37 +1,40 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 (5 Switchable Palette + Font Presets)
+   Narayan Chetri — Version 2 ("Lagoon & Clay")
    ========================================================================== */
 
-:root,
-html[data-palette="botanical"] {
-  --bg: #f6faf6;
-  --surface: #ffffff;
-  --surface-tint: #ebf3ec;
-  --surface-alt: #e1ece3;
-  --card-sage: #e4f1e7;
-  --card-moss: #f6f2df;
-  --pill-bg: #e1eee4;
-  --pill-ink: #1a472e;
-  --glow-1: rgba(188, 232, 203, 0.42);
-  --glow-2: rgba(250, 238, 196, 0.44);
+:root {
+  --bg: #F6F1E9;
+  --surface: #FFFFFF;
+  --surface-tint: #EAF1F1;
+  --surface-alt: #E1EAE9;
+  --card-sage: #FFFFFF;
+  --card-moss: #FFFFFF;
+  --pill-bg: #E3EEEC;
+  --pill-ink: #2D5F63;
+  --border: #DDD5C8;
+  --sec-border: #CFDCDC;
+  --clay: #C2674A;
+  --glow-1: rgba(207, 227, 226, 0.55);
+  --glow-2: rgba(243, 217, 198, 0.52);
 
-  --ink: #17211b;
-  --muted: #4b5d52;
-  --accent: #2c6e49;
-  --accent-hover: #215538;
-  --accent-ink: #ffffff;
-  --hill-back: rgba(218, 236, 222, 0.65);
-  --hill-front: rgba(235, 243, 236, 0.92);
+  --ink: #172B33;
+  --body: #46585E;
+  --muted: #46585E;
+  --accent: #1F4E5A;
+  --accent-hover: #173C46;
+  --accent-ink: #FFFFFF;
+  --hill-back: rgba(207, 227, 226, 0.55);
+  --hill-front: rgba(234, 241, 241, 0.94);
 
-  --sketch-halo: rgba(224, 241, 229, 0.72);
-  --sketch-sun-orb: #faefd0;
-  --sketch-mint-orb: #dff1e5;
-  --sketch-win: #ffffff;
-  --sketch-screen: #27302b;
-  --df-body: #4d7d61;
-  --df-head: #2c6e49;
-  --df-wing: #edf7f0;
-  --df-wing-stroke: #5b8c6f;
+  --sketch-halo: rgba(207, 227, 226, 0.65);
+  --sketch-sun-orb: #F3D9C6;
+  --sketch-mint-orb: #CFE3E2;
+  --sketch-win: #FFFFFF;
+  --sketch-screen: #172B33;
+  --df-body: #2D5F63;
+  --df-head: #172B33;
+  --df-wing: #E3EEEC;
+  --df-wing-stroke: #46585E;
 
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-text: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -53,274 +56,38 @@ html[data-palette="botanical"] {
   --t-reveal: 750ms;
 }
 
-html[data-theme="dark"],
-html[data-theme="dark"][data-palette="botanical"] {
-  --bg: #0c130f;
-  --surface: #15211a;
-  --surface-tint: #111b15;
-  --surface-alt: #1f3026;
-  --card-sage: #182a1f;
-  --card-moss: #232619;
-  --pill-bg: #1e3326;
-  --pill-ink: #b8e8c8;
-  --glow-1: rgba(104, 185, 132, 0.08);
-  --glow-2: rgba(229, 169, 60, 0.05);
+/* ---------- Deep Lagoon & Warm Clay Dark Theme ---------- */
+html[data-theme="dark"] {
+  --bg: #0E171A;
+  --surface: #18272C;
+  --surface-tint: #132024;
+  --surface-alt: #1F3238;
+  --card-sage: #18272C;
+  --card-moss: #18272C;
+  --pill-bg: #1D353B;
+  --pill-ink: #9CD5DA;
+  --border: #25373D;
+  --sec-border: #2A4249;
+  --clay: #DF8566;
+  --glow-1: rgba(45, 95, 99, 0.2);
+  --glow-2: rgba(194, 103, 74, 0.1);
 
-  --ink: #edf5ef;
-  --muted: #98aea0;
-  --accent: #68b984;
-  --accent-hover: #7ec998;
-  --accent-ink: #0a140d;
-  --hill-back: rgba(26, 41, 32, 0.56);
-  --hill-front: rgba(17, 27, 21, 0.92);
+  --ink: #EDF3F3;
+  --body: #9CB1B6;
+  --muted: #9CB1B6;
+  --accent: #4CA6B8;
+  --accent-hover: #64B9CA;
+  --accent-ink: #0A1316;
+  --hill-back: rgba(24, 39, 44, 0.65);
+  --hill-front: rgba(19, 32, 36, 0.94);
 
-  --sketch-sun-orb: #272b1d;
-  --sketch-mint-orb: #1a2f22;
-  --sketch-win: #16221b;
-  --df-body: #6fa882;
-  --df-head: #94d1a8;
-  --df-wing: #1c2f23;
-  --df-wing-stroke: #6fa882;
-}
-
-/* ---------- Palette 2: Nordic Slate (Ice Mist + Cobalt + Space Grotesk / Inter) ---------- */
-html[data-palette="nordic"] {
-  --bg: #eff4fb;
-  --surface: #ffffff;
-  --surface-tint: #e4ecf7;
-  --surface-alt: #d7e3f4;
-  --card-sage: #dce8fa;
-  --card-moss: #e6ecf6;
-  --pill-bg: #dce7f7;
-  --pill-ink: #1e3a8a;
-  --glow-1: rgba(96, 165, 250, 0.18);
-  --glow-2: rgba(191, 219, 254, 0.35);
-
-  --ink: #0f172a;
-  --muted: #475569;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-ink: #ffffff;
-  --hill-back: rgba(203, 218, 244, 0.55);
-  --hill-front: rgba(228, 236, 247, 0.92);
-
-  --sketch-mint-orb: #dbeafe;
-  --sketch-sun-orb: #e0f2fe;
-  --df-body: #3b82f6;
-  --df-head: #1d4ed8;
-  --df-wing: #eff6ff;
-  --df-wing-stroke: #60a5fa;
-
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-text: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html[data-theme="dark"][data-palette="nordic"] {
-  --bg: #080f1d;
-  --surface: #111c33;
-  --surface-tint: #0d1628;
-  --surface-alt: #1a2947;
-  --card-sage: #132240;
-  --card-moss: #18233a;
-  --pill-bg: #1c2e54;
-  --pill-ink: #bfdbfe;
-  --glow-1: rgba(59, 130, 246, 0.12);
-  --glow-2: rgba(147, 197, 253, 0.06);
-
-  --ink: #f1f5f9;
-  --muted: #94a3b8;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-ink: #071022;
-  --hill-back: rgba(22, 37, 68, 0.6);
-  --hill-front: rgba(13, 22, 40, 0.92);
-
-  --sketch-mint-orb: #142442;
-  --sketch-sun-orb: #1b2844;
-  --df-body: #60a5fa;
-  --df-head: #93c5fd;
-  --df-wing: #172745;
-  --df-wing-stroke: #60a5fa;
-}
-
-/* ---------- Palette 3: Atelier (Gallery Bone + Burgundy + Cormorant / DM Sans) ---------- */
-html[data-palette="atelier"] {
-  --bg: #f6f4f0;
-  --surface: #ffffff;
-  --surface-tint: #ede9e2;
-  --surface-alt: #e3ded4;
-  --card-sage: #f3e8eb;
-  --card-moss: #ece7df;
-  --pill-bg: #f2e4e8;
-  --pill-ink: #7a1431;
-  --glow-1: rgba(244, 180, 198, 0.24);
-  --glow-2: rgba(229, 217, 200, 0.35);
-
-  --ink: #1c1917;
-  --muted: #57534e;
-  --accent: #881337;
-  --accent-hover: #6d0e2b;
-  --accent-ink: #ffffff;
-  --hill-back: rgba(226, 217, 210, 0.6);
-  --hill-front: rgba(237, 233, 226, 0.92);
-
-  --sketch-mint-orb: #fce7f3;
-  --sketch-sun-orb: #fef3c7;
-  --df-body: #9f1239;
-  --df-head: #881337;
-  --df-wing: #fff1f2;
-  --df-wing-stroke: #be123c;
-
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-text: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html[data-theme="dark"][data-palette="atelier"] {
-  --bg: #130e10;
-  --surface: #1f171a;
-  --surface-tint: #191215;
-  --surface-alt: #2b2024;
-  --card-sage: #2b1820;
-  --card-moss: #231e1b;
-  --pill-bg: #361d27;
-  --pill-ink: #fbcfe8;
-  --glow-1: rgba(232, 121, 155, 0.08);
-  --glow-2: rgba(251, 207, 232, 0.04);
-
-  --ink: #f5f2f0;
-  --muted: #a89f9b;
-  --accent: #e8799b;
-  --accent-hover: #f49bb6;
-  --accent-ink: #17090e;
-  --hill-back: rgba(46, 30, 36, 0.56);
-  --hill-front: rgba(25, 18, 21, 0.92);
-
-  --sketch-mint-orb: #321b24;
-  --sketch-sun-orb: #2b221e;
-  --df-body: #f472b6;
-  --df-head: #fbcfe8;
-  --df-wing: #301a22;
-  --df-wing-stroke: #e8799b;
-}
-
-/* ---------- Palette 4: Kyoto Matcha (Bamboo Ash + Moss Olive + Syne / Outfit) ---------- */
-html[data-palette="matcha"] {
-  --bg: #f3f4ec;
-  --surface: #ffffff;
-  --surface-tint: #e8ebde;
-  --surface-alt: #dce1ce;
-  --card-sage: #e4ead6;
-  --card-moss: #efe9d4;
-  --pill-bg: #e2e8d2;
-  --pill-ink: #364715;
-  --glow-1: rgba(190, 212, 140, 0.28);
-  --glow-2: rgba(240, 224, 165, 0.32);
-
-  --ink: #1c2015;
-  --muted: #545c44;
-  --accent: #4d641d;
-  --accent-hover: #3b4e14;
-  --accent-ink: #ffffff;
-  --hill-back: rgba(214, 222, 194, 0.62);
-  --hill-front: rgba(232, 235, 222, 0.92);
-
-  --sketch-mint-orb: #ecfccb;
-  --sketch-sun-orb: #fef9c3;
-  --df-body: #65a30d;
-  --df-head: #4d641d;
-  --df-wing: #f7fee7;
-  --df-wing-stroke: #84cc16;
-
-  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-text: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html[data-theme="dark"][data-palette="matcha"] {
-  --bg: #10130c;
-  --surface: #1a1f14;
-  --surface-tint: #151910;
-  --surface-alt: #242b1c;
-  --card-sage: #202817;
-  --card-moss: #262516;
-  --pill-bg: #29331d;
-  --pill-ink: #d9ebaf;
-  --glow-1: rgba(163, 201, 86, 0.08);
-  --glow-2: rgba(234, 216, 128, 0.04);
-
-  --ink: #f0f2ea;
-  --muted: #9ea68e;
-  --accent: #a3c956;
-  --accent-hover: #b6d86e;
-  --accent-ink: #0f1407;
-  --hill-back: rgba(34, 42, 24, 0.6);
-  --hill-front: rgba(21, 25, 16, 0.92);
-
-  --sketch-mint-orb: #242e18;
-  --sketch-sun-orb: #2a2717;
-  --df-body: #a3c956;
-  --df-head: #d9f99d;
-  --df-wing: #212a16;
-  --df-wing-stroke: #a3c956;
-}
-
-/* ---------- Palette 5: Coastal Horizon (Ocean Mist + Lagoon Teal + Lora / Nunito Sans) ---------- */
-html[data-palette="coastal"] {
-  --bg: #f0f7f8;
-  --surface: #ffffff;
-  --surface-tint: #e2eff1;
-  --surface-alt: #d2e6e9;
-  --card-sage: #d9eff0;
-  --card-moss: #f7ece4;
-  --pill-bg: #d9eef0;
-  --pill-ink: #0c524d;
-  --glow-1: rgba(153, 246, 228, 0.34);
-  --glow-2: rgba(254, 215, 170, 0.32);
-
-  --ink: #0f2023;
-  --muted: #466166;
-  --accent: #0f766e;
-  --accent-hover: #0b5c55;
-  --accent-ink: #ffffff;
-  --hill-back: rgba(196, 228, 232, 0.6);
-  --hill-front: rgba(226, 239, 241, 0.92);
-
-  --sketch-mint-orb: #ccfbf1;
-  --sketch-sun-orb: #ffedd5;
-  --df-body: #0d9488;
-  --df-head: #0f766e;
-  --df-wing: #f0fdfa;
-  --df-wing-stroke: #14b8a6;
-
-  --font-display: 'Lora', Georgia, serif;
-  --font-text: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-html[data-theme="dark"][data-palette="coastal"] {
-  --bg: #081416;
-  --surface: #102226;
-  --surface-tint: #0c1b1e;
-  --surface-alt: #183237;
-  --card-sage: #112a2e;
-  --card-moss: #241f1b;
-  --pill-bg: #16363c;
-  --pill-ink: #99f6e4;
-  --glow-1: rgba(45, 212, 191, 0.08);
-  --glow-2: rgba(251, 146, 60, 0.05);
-
-  --ink: #ebf5f6;
-  --muted: #90afb4;
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-ink: #051514;
-  --hill-back: rgba(21, 46, 51, 0.6);
-  --hill-front: rgba(12, 27, 30, 0.92);
-
-  --sketch-mint-orb: #112d32;
-  --sketch-sun-orb: #28211b;
-  --df-body: #2dd4bf;
-  --df-head: #99f6e4;
-  --df-wing: #132d32;
-  --df-wing-stroke: #2dd4bf;
+  --sketch-sun-orb: #2E231D;
+  --sketch-mint-orb: #1A3136;
+  --sketch-win: #18272C;
+  --df-body: #6CA9B0;
+  --df-head: #9CD5DA;
+  --df-wing: #1D353B;
+  --df-wing-stroke: #6CA9B0;
 }
 
 /* ---------- Reset ---------- */
@@ -340,7 +107,7 @@ body {
   background-image:
     radial-gradient(62rem 40rem at 12% 16%, var(--glow-1), transparent 64%),
     radial-gradient(56rem 38rem at 88% 22%, var(--glow-2), transparent 66%);
-  color: var(--ink);
+  color: var(--body);
   font-family: var(--font-text);
   font-size: var(--step-body);
   line-height: 1.58;
@@ -436,6 +203,10 @@ a {
 }
 
 /* ---------- Typography ---------- */
+h1, h2, h3, strong {
+  color: var(--ink);
+}
+
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -521,14 +292,16 @@ h1, h2, h3 {
   min-height: 3rem;
   padding: 0 1.35rem;
   background: var(--surface);
-  color: var(--ink);
+  color: var(--accent);
+  border: 1.5px solid var(--sec-border);
   border-radius: 999px;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   transition:
     transform var(--t-press) var(--ease-out),
     background-color var(--t-hover) ease,
+    border-color var(--t-hover) ease,
     color var(--t-hover) ease;
 }
 
@@ -538,8 +311,9 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .button-secondary:hover {
-    background: var(--surface-alt);
-    color: var(--accent);
+    background: var(--surface-tint);
+    border-color: var(--clay);
+    color: var(--clay);
     transform: translateY(-2px);
   }
   .button-secondary:hover svg {
@@ -561,8 +335,8 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
-    text-decoration-color: currentColor;
-    color: var(--accent);
+    text-decoration-color: var(--clay);
+    color: var(--clay);
   }
 }
 
@@ -570,12 +344,13 @@ h1, h2, h3 {
   text-decoration: underline;
   text-underline-offset: 0.22em;
   text-decoration-thickness: 0.07em;
+  color: var(--ink);
   transition: color var(--t-hover) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .link-plain:hover {
-    color: var(--accent);
+    color: var(--clay);
   }
 }
 
@@ -705,6 +480,8 @@ h1, h2, h3 {
 .wordmark {
   font-family: var(--font-display);
   font-size: var(--step-lead);
+  font-weight: 700;
+  color: var(--ink);
   text-decoration: none;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -713,7 +490,7 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .wordmark:hover {
-    color: var(--accent);
+    color: var(--clay);
     transform: translateY(-1px);
   }
 }
@@ -722,14 +499,17 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: clamp(0.35rem, 1vw, 0.75rem);
+  background: var(--surface);
+  padding: 0.28rem 0.45rem;
+  border-radius: 999px;
 }
 
 .nav-link {
   position: relative;
   font-size: var(--step-small);
   text-decoration: none;
-  color: var(--muted);
-  padding: 0.45rem 0.9rem;
+  color: var(--body);
+  padding: 0.42rem 0.88rem;
   border-radius: 999px;
   white-space: nowrap;
   transition:
@@ -750,7 +530,7 @@ h1, h2, h3 {
   right: 0;
   bottom: -2px;
   height: 1.8px;
-  background: var(--accent);
+  background: var(--clay);
   border-radius: 99px;
   transform: scaleX(0);
   transform-origin: center;
@@ -759,8 +539,8 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .nav-link:hover {
-    color: var(--ink);
-    background: var(--surface);
+    color: var(--clay);
+    background: var(--surface-tint);
     transform: translateY(-1.5px);
   }
 
@@ -773,59 +553,6 @@ h1, h2, h3 {
   transform: scale(0.96);
 }
 
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.palette-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  background: var(--surface);
-  box-shadow: none;
-  padding: 0.26rem;
-  border-radius: 999px;
-}
-
-.palette-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--muted);
-  padding: 0.3rem 0.62rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  transition: background-color 200ms ease, color 200ms ease, transform 140ms var(--ease-out);
-}
-
-.palette-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.palette-btn.is-active {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  font-weight: 600;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .palette-btn:hover {
-    color: var(--ink);
-    background: var(--surface-tint);
-  }
-  .palette-btn.is-active:hover {
-    background: var(--pill-bg);
-    color: var(--pill-ink);
-  }
-}
-
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -836,11 +563,12 @@ h1, h2, h3 {
   padding: 0.45rem 0.95rem;
   border-radius: 999px;
   background: var(--surface);
-  box-shadow: none;
+  border: 1px solid var(--border);
   white-space: nowrap;
   transition:
     background-color var(--t-hover) ease,
     color var(--t-hover) ease,
+    border-color var(--t-hover) ease,
     transform var(--t-press) var(--ease-out);
 }
 
@@ -925,10 +653,9 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-pills span {
   font-size: var(--step-small);
-  font-weight: 500;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: none;
+  font-weight: 600;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
   padding: 0.36rem 0.9rem;
   border-radius: 999px;
 }
@@ -969,7 +696,7 @@ html[data-theme="dark"] .theme-icon-sun {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--clay);
 }
 
 .hero-sketch {
@@ -1220,7 +947,7 @@ html[data-theme="dark"] .night-sky-marks {
 .proj-visit-link {
   font-size: var(--step-small);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--clay);
   text-decoration: none;
   white-space: nowrap;
   transition: transform var(--t-hover) var(--ease-out);
@@ -1365,8 +1092,8 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .proj-desc-meta {
-  color: var(--accent);
-  font-weight: 500;
+  color: var(--clay);
+  font-weight: 600;
   margin-top: 0.3rem;
 }
 
@@ -1407,8 +1134,9 @@ html[data-theme="dark"] .night-sky-marks {
 .os-desc code {
   font-family: inherit;
   font-size: 0.94em;
-  font-weight: 500;
-  background: var(--bg);
+  font-weight: 600;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
   padding: 0.06em 0.35em;
   border-radius: 4px;
 }
@@ -1530,7 +1258,7 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .os-link-text {
-  color: var(--accent);
+  color: var(--clay);
   font-weight: 600;
   white-space: nowrap;
   transition: transform var(--t-hover) var(--ease-out);
@@ -1599,7 +1327,7 @@ html[data-theme="dark"] .night-sky-marks {
 .sq-cta {
   font-size: var(--step-small);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--clay);
   transition: transform var(--t-hover) var(--ease-out);
 }
 
@@ -1898,7 +1626,7 @@ html[data-theme="dark"] .night-sky-marks {
 
 .contact-card-arrow {
   margin-left: auto;
-  color: var(--accent);
+  color: var(--clay);
   font-weight: 600;
   transition: transform 240ms var(--ease-out);
 }
@@ -1978,8 +1706,8 @@ html[data-theme="dark"] .night-sky-marks {
   width: 100%;
   min-height: 2.9rem;
   padding: 0.65rem 0.95rem;
-  background: var(--surface-tint);
-  border: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 10px;
 }
 
@@ -2053,8 +1781,8 @@ html[data-theme="dark"] .night-sky-marks {
 
 .footer-bottom {
   margin-top: clamp(2.25rem, 4vw, 3.25rem);
-  padding-top: 1.5rem;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 1rem 1.35rem;
   display: flex;
@@ -2116,20 +1844,10 @@ html[data-theme="dark"] .night-sky-marks {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1120px) {
-  .palette-name {
-    display: none;
-  }
-}
-
 @media (max-width: 960px) {
   .header-inner {
     flex-wrap: wrap;
     gap: 0.75rem 1rem;
-  }
-
-  .header-controls {
-    order: 2;
   }
 
   .site-nav {

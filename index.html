@@ -23,10 +23,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="style.css?v=13" />
     <script>
       document.documentElement.classList.add('js');
       try {
@@ -34,8 +34,6 @@
         if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
-        var savedPalette = localStorage.getItem('nc-palette') || 'botanical';
-        document.documentElement.setAttribute('data-palette', savedPalette);
       } catch (e) {}
     </script>
   </head>
@@ -65,45 +63,21 @@
           <a href="#about" class="nav-link"><span>About</span></a>
           <a href="#contact" class="nav-link"><span>Contact</span></a>
         </nav>
-        <div class="header-controls">
-          <div class="palette-picker" id="palettePicker" role="group" aria-label="Color palette and typography presets">
-            <button type="button" class="palette-btn is-active" data-palette="botanical" title="Sunlit Botanical (Bricolage + Jakarta)">
-              <span class="palette-swatch" style="background:#2c6e49"></span>
-              <span class="palette-name">Botanical</span>
-            </button>
-            <button type="button" class="palette-btn" data-palette="nordic" title="Nordic Slate (Space Grotesk + Inter)">
-              <span class="palette-swatch" style="background:#1d4ed8"></span>
-              <span class="palette-name">Nordic</span>
-            </button>
-            <button type="button" class="palette-btn" data-palette="atelier" title="Atelier Burgundy (Cormorant + DM Sans)">
-              <span class="palette-swatch" style="background:#881337"></span>
-              <span class="palette-name">Atelier</span>
-            </button>
-            <button type="button" class="palette-btn" data-palette="matcha" title="Kyoto Matcha (Syne + Outfit)">
-              <span class="palette-swatch" style="background:#4d641d"></span>
-              <span class="palette-name">Matcha</span>
-            </button>
-            <button type="button" class="palette-btn" data-palette="coastal" title="Coastal Lagoon (Lora + Nunito Sans)">
-              <span class="palette-swatch" style="background:#0f766e"></span>
-              <span class="palette-name">Coastal</span>
-            </button>
-          </div>
-          <button
-            type="button"
-            class="theme-toggle"
-            id="themeToggle"
-            aria-label="Switch to dark mode"
-          >
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
-            </svg>
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-            <span class="theme-label" id="themeLabel">Dark mode</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+        >
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="theme-label" id="themeLabel">Dark mode</span>
+        </button>
       </div>
     </header>
 

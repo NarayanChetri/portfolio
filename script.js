@@ -11,11 +11,11 @@
   var leafLayer = document.getElementById('leafLayer');
   if (leafLayer) {
     var leafSpecs = [
-      { left: '10%', size: 15, dur: '24s', delay: '-3s', swayA: '34px', swayB: '-24px', swayC: '20px', color: '#4e9468', op: '0.34' },
-      { left: '29%', size: 13, dur: '28s', delay: '-11s', swayA: '-28px', swayB: '22px', swayC: '-16px', color: '#6cb382', op: '0.32' },
-      { left: '54%', size: 16, dur: '25s', delay: '-7s', swayA: '38px', swayB: '-30px', swayC: '24px', color: '#d4a94d', op: '0.30' },
-      { left: '76%', size: 14, dur: '27s', delay: '-16s', swayA: '-32px', swayB: '26px', swayC: '-18px', color: '#82be94', op: '0.32' },
-      { left: '90%', size: 15, dur: '23s', delay: '-14s', swayA: '26px', swayB: '-22px', swayC: '18px', color: '#4e9468', op: '0.30' }
+      { left: '10%', size: 15, dur: '24s', delay: '-3s', swayA: '34px', swayB: '-24px', swayC: '20px', color: '#2d5f63', op: '0.32' },
+      { left: '29%', size: 13, dur: '28s', delay: '-11s', swayA: '-28px', swayB: '22px', swayC: '-16px', color: '#588a8e', op: '0.30' },
+      { left: '54%', size: 16, dur: '25s', delay: '-7s', swayA: '38px', swayB: '-30px', swayC: '24px', color: '#c2674a', op: '0.32' },
+      { left: '76%', size: 14, dur: '27s', delay: '-16s', swayA: '-32px', swayB: '26px', swayC: '-18px', color: '#4c7c80', op: '0.30' },
+      { left: '90%', size: 15, dur: '23s', delay: '-14s', swayA: '26px', swayB: '-22px', swayC: '18px', color: '#2d5f63', op: '0.28' }
     ];
 
     var svgNS = 'http://www.w3.org/2000/svg';
@@ -42,7 +42,7 @@
       var vein = document.createElementNS(svgNS, 'path');
       vein.setAttribute('d', 'M4 20 Q11 13 18 6');
       vein.setAttribute('fill', 'none');
-      vein.setAttribute('stroke', '#1f442e');
+      vein.setAttribute('stroke', '#172b33');
       vein.setAttribute('stroke-width', '0.8');
       vein.setAttribute('stroke-opacity', '0.45');
 
@@ -54,52 +54,10 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Dark / Light Mode & 5-Preset Palette + Typography Switcher
+  // 2. Dark / Light Mode Toggle
   // ------------------------------------------------------------------------
   var themeToggle = document.getElementById('themeToggle');
   var themeLabel = document.getElementById('themeLabel');
-  var paletteBtns = document.querySelectorAll('#palettePicker .palette-btn[data-palette]');
-
-  var paletteLeafColors = {
-    botanical: ['#4e9468', '#6cb382', '#d4a94d', '#82be94', '#4e9468'],
-    nordic: ['#3b82f6', '#60a5fa', '#64748b', '#93c5fd', '#3b82f6'],
-    atelier: ['#be123c', '#e11d48', '#a89f9b', '#fb7185', '#9f1239'],
-    matcha: ['#65a30d', '#84cc16', '#ca8a04', '#a3c956', '#4d641d'],
-    coastal: ['#0d9488', '#14b8a6', '#f59e0b', '#5eead4', '#0f766e']
-  };
-
-  var syncLeavesForPalette = function (name) {
-    var colors = paletteLeafColors[name] || paletteLeafColors.botanical;
-    var leafPaths = document.querySelectorAll('#leafLayer .botanical-leaf svg path:first-child');
-    leafPaths.forEach(function (pathEl, i) {
-      pathEl.setAttribute('fill', colors[i % colors.length]);
-    });
-  };
-
-  var syncPaletteButtons = function (activeName) {
-    paletteBtns.forEach(function (btn) {
-      var isMatch = btn.getAttribute('data-palette') === activeName;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-    });
-  };
-
-  var initialPalette = document.documentElement.getAttribute('data-palette') || 'botanical';
-  syncPaletteButtons(initialPalette);
-  syncLeavesForPalette(initialPalette);
-
-  paletteBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var nextPalette = btn.getAttribute('data-palette');
-      if (!nextPalette) return;
-      document.documentElement.setAttribute('data-palette', nextPalette);
-      try {
-        localStorage.setItem('nc-palette', nextPalette);
-      } catch (e) {}
-      syncPaletteButtons(nextPalette);
-      syncLeavesForPalette(nextPalette);
-    });
-  });
 
   var syncThemeButton = function () {
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
