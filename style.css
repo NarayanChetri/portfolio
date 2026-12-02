@@ -1100,7 +1100,8 @@ html[data-theme="dark"] .night-sky-marks {
 .proj-desc-column {
   flex: 0.72;
   position: sticky;
-  top: 13vh;
+  top: clamp(6.5rem, 20vh, 11rem);
+  padding-top: 0.5rem;
 }
 
 .proj-desc-sticky {
