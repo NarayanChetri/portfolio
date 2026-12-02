@@ -12,19 +12,30 @@
   --pill-bg: #E3EEEC;
   --pill-ink: #2D5F63;
   --border: #DDD5C8;
+  --stat-border: #E6DED1;
   --sec-border: #CFDCDC;
   --clay: #C2674A;
+  --clay-text: #A9553A;
+  --placeholder: #7A8A8E;
   --glow-1: rgba(207, 227, 226, 0.55);
   --glow-2: rgba(243, 217, 198, 0.52);
 
   --ink: #172B33;
-  --body: #46585E;
-  --muted: #46585E;
+  --body: #3F5258;
+  --muted: #3F5258;
   --accent: #1F4E5A;
   --accent-hover: #173C46;
   --accent-ink: #FFFFFF;
   --hill-back: rgba(207, 227, 226, 0.55);
   --hill-front: rgba(234, 241, 241, 0.94);
+
+  --footer-bg: #12333C;
+  --footer-ink: #F6F1E9;
+  --footer-muted: #CFE3E2;
+  --footer-accent: #E28869;
+  --footer-surface: #1A434E;
+  --footer-bottom-bg: #0E2830;
+  --footer-border: #1F4D59;
 
   --sketch-halo: rgba(207, 227, 226, 0.65);
   --sketch-sun-orb: #F3D9C6;
@@ -34,10 +45,11 @@
   --df-body: #2D5F63;
   --df-head: #172B33;
   --df-wing: #E3EEEC;
-  --df-wing-stroke: #46585E;
+  --df-wing-stroke: #3F5258;
 
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-text: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --step-small: 0.875rem;
   --step-body: clamp(1rem, 0.98rem + 0.14vw, 1.08rem);
@@ -67,19 +79,30 @@ html[data-theme="dark"] {
   --pill-bg: #1D353B;
   --pill-ink: #9CD5DA;
   --border: #25373D;
+  --stat-border: #25373D;
   --sec-border: #2A4249;
   --clay: #DF8566;
+  --clay-text: #E59275;
+  --placeholder: #7A9197;
   --glow-1: rgba(45, 95, 99, 0.2);
   --glow-2: rgba(194, 103, 74, 0.1);
 
   --ink: #EDF3F3;
-  --body: #9CB1B6;
-  --muted: #9CB1B6;
+  --body: #B2C4C8;
+  --muted: #B2C4C8;
   --accent: #4CA6B8;
   --accent-hover: #64B9CA;
   --accent-ink: #0A1316;
   --hill-back: rgba(24, 39, 44, 0.65);
   --hill-front: rgba(19, 32, 36, 0.94);
+
+  --footer-bg: #080F11;
+  --footer-ink: #EDF3F3;
+  --footer-muted: #9CB1B6;
+  --footer-accent: #E59275;
+  --footer-surface: #142227;
+  --footer-bottom-bg: #0E181B;
+  --footer-border: #1C2E34;
 
   --sketch-sun-orb: #2E231D;
   --sketch-mint-orb: #1A3136;
@@ -109,6 +132,7 @@ body {
     radial-gradient(56rem 38rem at 88% 22%, var(--glow-2), transparent 66%);
   color: var(--body);
   font-family: var(--font-text);
+  font-weight: 400;
   font-size: var(--step-body);
   line-height: 1.58;
   font-kerning: normal;
@@ -210,18 +234,20 @@ h1, h2, h3, strong {
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;
+  font-optical-sizing: auto;
   text-wrap: balance;
 }
 
 .head {
   font-size: var(--step-head);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .lead {
   font-size: var(--step-lead);
-  line-height: 1.44;
+  font-weight: 400;
+  line-height: 1.46;
   max-width: 50ch;
 }
 
@@ -312,8 +338,8 @@ h1, h2, h3 {
 @media (hover: hover) and (pointer: fine) {
   .button-secondary:hover {
     background: var(--surface-tint);
-    border-color: var(--clay);
-    color: var(--clay);
+    border-color: var(--clay-text);
+    color: var(--clay-text);
     transform: translateY(-2px);
   }
   .button-secondary:hover svg {
@@ -335,8 +361,8 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
-    text-decoration-color: var(--clay);
-    color: var(--clay);
+    text-decoration-color: var(--clay-text);
+    color: var(--clay-text);
   }
 }
 
@@ -350,7 +376,7 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .link-plain:hover {
-    color: var(--clay);
+    color: var(--clay-text);
   }
 }
 
@@ -490,7 +516,7 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .wordmark:hover {
-    color: var(--clay);
+    color: var(--clay-text);
     transform: translateY(-1px);
   }
 }
@@ -539,7 +565,7 @@ h1, h2, h3 {
 
 @media (hover: hover) and (pointer: fine) {
   .nav-link:hover {
-    color: var(--clay);
+    color: var(--clay-text);
     background: var(--surface-tint);
     transform: translateY(-1.5px);
   }
@@ -652,8 +678,10 @@ html[data-theme="dark"] .theme-icon-sun {
 }
 
 .hero-pills span {
+  font-family: var(--font-mono);
   font-size: var(--step-small);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   background: var(--pill-bg);
   color: var(--pill-ink);
   padding: 0.36rem 0.9rem;
@@ -677,7 +705,7 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-stat-item {
   background: var(--surface);
-  box-shadow: none;
+  border: 1px solid var(--stat-border);
   border-radius: 16px;
   padding: 0.95rem 1.15rem;
   display: grid;
@@ -694,9 +722,11 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-stat-item strong {
   font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--clay);
+  letter-spacing: -0.015em;
+  color: var(--clay-text);
 }
 
 .hero-sketch {
@@ -947,7 +977,7 @@ html[data-theme="dark"] .night-sky-marks {
 .proj-visit-link {
   font-size: var(--step-small);
   font-weight: 600;
-  color: var(--clay);
+  color: var(--clay-text);
   text-decoration: none;
   white-space: nowrap;
   transition: transform var(--t-hover) var(--ease-out);
@@ -1089,12 +1119,16 @@ html[data-theme="dark"] .night-sky-marks {
 .proj-desc-title {
   font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
   line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 
 .proj-desc-meta {
-  color: var(--clay);
-  font-weight: 600;
-  margin-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+  letter-spacing: -0.01em;
+  color: var(--clay-text);
+  font-weight: 500;
+  margin-top: 0.35rem;
 }
 
 .proj-desc-summary {
@@ -1132,12 +1166,12 @@ html[data-theme="dark"] .night-sky-marks {
 .proj-desc-bullets code,
 .projects-mobile code,
 .os-desc code {
-  font-family: inherit;
-  font-size: 0.94em;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
   background: var(--pill-bg);
   color: var(--pill-ink);
-  padding: 0.06em 0.35em;
+  padding: 0.08em 0.36em;
   border-radius: 4px;
 }
 
@@ -1149,10 +1183,12 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .proj-tech-pills span {
+  font-family: var(--font-mono);
   font-size: var(--step-small);
+  letter-spacing: -0.01em;
   background: var(--pill-bg);
   color: var(--pill-ink);
-  padding: 0.3rem 0.82rem;
+  padding: 0.3rem 0.8rem;
   border-radius: 999px;
   font-weight: 500;
 }
@@ -1219,28 +1255,33 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .os-repo {
+  font-family: var(--font-mono);
   font-size: var(--step-small);
-  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .os-badge {
+  font-family: var(--font-mono);
   font-size: var(--step-small);
+  letter-spacing: -0.01em;
   color: var(--pill-ink);
   background: var(--pill-bg);
   padding: 0.28rem 0.75rem;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .os-card h3 {
   font-size: 1.35rem;
   line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .os-desc {
   font-size: var(--step-body);
-  color: var(--ink);
+  color: var(--body);
   flex: 1;
 }
 
@@ -1254,11 +1295,14 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .os-tech {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+  letter-spacing: -0.01em;
   color: var(--muted);
 }
 
 .os-link-text {
-  color: var(--clay);
+  color: var(--clay-text);
   font-weight: 600;
   white-space: nowrap;
   transition: transform var(--t-hover) var(--ease-out);
@@ -1316,18 +1360,20 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .sq-pill {
+  font-family: var(--font-mono);
   font-size: var(--step-small);
+  letter-spacing: -0.01em;
   color: var(--pill-ink);
   background: var(--pill-bg);
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .sq-cta {
   font-size: var(--step-small);
   font-weight: 600;
-  color: var(--clay);
+  color: var(--clay-text);
   transition: transform var(--t-hover) var(--ease-out);
 }
 
@@ -1489,6 +1535,11 @@ html[data-theme="dark"] .night-sky-marks {
   font-weight: 600;
 }
 
+.edu-list li .small {
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
+}
+
 .skill-categories {
   display: grid;
   gap: 1.25rem;
@@ -1512,7 +1563,9 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .skill-pills span {
+  font-family: var(--font-mono);
   font-size: var(--step-small);
+  letter-spacing: -0.01em;
   background: var(--surface);
   color: var(--ink);
   box-shadow: none;
@@ -1626,7 +1679,7 @@ html[data-theme="dark"] .night-sky-marks {
 
 .contact-card-arrow {
   margin-left: auto;
-  color: var(--clay);
+  color: var(--clay-text);
   font-weight: 600;
   transition: transform 240ms var(--ease-out);
 }
@@ -1707,8 +1760,14 @@ html[data-theme="dark"] .night-sky-marks {
   min-height: 2.9rem;
   padding: 0.65rem 0.95rem;
   background: var(--bg);
+  color: var(--ink);
   border: 1px solid var(--border);
   border-radius: 10px;
+}
+
+.field::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
 }
 
 .field:focus {
@@ -1734,14 +1793,31 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 /* ==========================================================================
-   Footer (Structured Credits, Navigation & Light-hearted Sign-off)
+   Footer (Deep Lagoon Dark Anchor with Warm Sand & Clay Links)
    ========================================================================== */
 .site-footer {
-  background: transparent;
-  padding-top: clamp(3rem, 6vw, 4.5rem);
+  background: var(--footer-bg);
+  color: var(--footer-muted);
+  padding-top: clamp(3.5rem, 6vw, 4.75rem);
   padding-bottom: 2.5rem;
   position: relative;
   z-index: 2;
+}
+
+.site-footer .wordmark,
+.site-footer .footer-heading {
+  color: var(--footer-ink);
+  letter-spacing: -0.015em;
+}
+
+.site-footer .muted {
+  color: var(--footer-muted);
+}
+
+.site-footer .link:hover,
+.site-footer .wordmark:hover {
+  color: var(--footer-accent);
+  text-decoration-color: var(--footer-accent);
 }
 
 .footer-grid {
@@ -1762,7 +1838,15 @@ html[data-theme="dark"] .night-sky-marks {
 }
 
 .footer-brand .social-pill {
-  background: var(--surface);
+  background: var(--footer-surface);
+  color: var(--footer-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-brand .social-pill:hover {
+    background: var(--footer-accent);
+    color: #0E171A;
+  }
 }
 
 .footer-note {
@@ -1781,8 +1865,8 @@ html[data-theme="dark"] .night-sky-marks {
 
 .footer-bottom {
   margin-top: clamp(2.25rem, 4vw, 3.25rem);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--footer-bottom-bg);
+  border: 1px solid var(--footer-border);
   border-radius: 16px;
   padding: 1rem 1.35rem;
   display: flex;
