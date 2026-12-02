@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 Interactions, Dark Mode & Gentle Nature Leaves
+   Narayan Chetri — Version 2 Interactions, Dark Mode, Carousels & Leaves
    ========================================================================== */
 
 (function () {
@@ -146,64 +146,59 @@
   }
 
   // ------------------------------------------------------------------------
-  // 5. Interactive Veggity GeoJSON Proximity Preview
+  // 5. Project Screenshot Carousels (Previous / Next + Keyboard Arrows)
   // ------------------------------------------------------------------------
-  var radiusBtns = document.querySelectorAll('[data-radius]');
-  var veggityRows = document.querySelectorAll('#veggityPreviewList .ui-row');
-  var veggityNote = document.getElementById('veggityPreviewNote');
+  var carousels = document.querySelectorAll('[data-carousel]');
+  carousels.forEach(function (carousel) {
+    var imgs = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-img'));
+    var prevBtn = carousel.querySelector('[data-carousel-prev]');
+    var nextBtn = carousel.querySelector('[data-carousel-next]');
+    var countEl = carousel.querySelector('[data-carousel-count]');
+    var captionEl = carousel.querySelector('[data-carousel-caption]');
 
-  if (radiusBtns.length && veggityRows.length && veggityNote) {
-    var applyRadius = function (maxKm) {
-      var shown = 0;
-      veggityRows.forEach(function (row) {
-        var km = parseFloat(row.getAttribute('data-km') || '0');
-        var visible = km <= maxKm;
-        row.classList.toggle('is-hidden', !visible);
-        if (visible) shown += 1;
+    if (!imgs.length) return;
+    var index = 0;
+
+    var renderSlide = function (nextIndex) {
+      index = (nextIndex + imgs.length) % imgs.length;
+      imgs.forEach(function (img, i) {
+        img.classList.toggle('is-active', i === index);
       });
-      veggityNote.textContent =
-        'Showing ' + shown + ' active listing' + (shown === 1 ? '' : 's') +
-        ' within ' + maxKm + ' km (expired produce filtered via expiresAt).';
+      if (countEl) {
+        countEl.textContent = (index + 1) + ' / ' + imgs.length;
+      }
+      if (captionEl) {
+        captionEl.textContent = imgs[index].getAttribute('data-caption') || imgs[index].alt || '';
+      }
     };
 
-    radiusBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        radiusBtns.forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        applyRadius(parseFloat(btn.getAttribute('data-radius') || '3'));
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        renderSlide(index - 1);
       });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        renderSlide(index + 1);
+      });
+    }
+
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        renderSlide(index - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        renderSlide(index + 1);
+      }
     });
 
-    applyRadius(3);
-  }
+    renderSlide(0);
+  });
 
   // ------------------------------------------------------------------------
-  // 6. Interactive OFFDP Sync Queue Preview
-  // ------------------------------------------------------------------------
-  var netBtns = document.querySelectorAll('[data-net]');
-  var netState = document.getElementById('offdpNetState');
-  var syncLabels = document.querySelectorAll('[data-sync-label]');
-  var offdpNote = document.getElementById('offdpSyncNote');
-
-  if (netBtns.length && netState && offdpNote) {
-    netBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        netBtns.forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        var isWifi = btn.getAttribute('data-net') === 'wifi';
-        netState.textContent = isWifi ? 'Supabase Synced' : 'Offline Cache';
-        syncLabels.forEach(function (lbl, idx) {
-          lbl.textContent = isWifi ? 'Synced' : idx === 0 ? 'Queued (v1)' : 'Queued (v2)';
-        });
-        offdpNote.textContent = isWifi
-          ? 'NetInfo Wi-Fi reconnection detected — delta queue pushed to Supabase with zero duplicates.'
-          : 'Persisted in AsyncStorage; syncs every 15s on NetInfo Wi-Fi reconnection.';
-      });
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 7. Contact Form (Web3Forms) & Footer Year
+  // 6. Contact Form (Web3Forms) & Footer Year
   // ------------------------------------------------------------------------
   var form = document.getElementById('contactform');
   if (form) {
