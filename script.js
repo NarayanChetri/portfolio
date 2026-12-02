@@ -102,7 +102,7 @@
             }
           });
         },
-        { threshold: 0.06, rootMargin: '30px 0px -24px 0px' }
+        { threshold: 0.02, rootMargin: '40px 0px -10px 0px' }
       );
       revealEls.forEach(function (el) {
         revealObs.observe(el);
@@ -152,35 +152,113 @@
   });
 
   // ------------------------------------------------------------------------
-  // 4. Sticky Project Scroll Spy (Smooth Crossfade Between Resume Projects)
+  // 4. Sticky Project Scroll Spy (Deterministic Position + Hysteresis)
   // ------------------------------------------------------------------------
-  var projCards = document.querySelectorAll('.projects-desktop .proj-card[data-proj-index]');
-  var projDescs = document.querySelectorAll('.proj-desc-sticky .proj-desc[data-desc-index]');
+  var desktopProjects = document.querySelector('.projects-desktop');
+  var projCards = Array.prototype.slice.call(
+    document.querySelectorAll('.projects-desktop .proj-card[data-proj-index]')
+  );
+  var projDescs = Array.prototype.slice.call(
+    document.querySelectorAll('.proj-desc-sticky .proj-desc[data-desc-index]')
+  );
 
-  if (projCards.length && projDescs.length && 'IntersectionObserver' in window) {
+  if (desktopProjects && projCards.length && projDescs.length) {
+    var activeProjIndex = projCards[0].getAttribute('data-proj-index') || '0';
+    var spyRaf = 0;
+
     var setActiveProject = function (index) {
+      if (!index) {
+        return;
+      }
+      activeProjIndex = index;
       projDescs.forEach(function (desc) {
         desc.classList.toggle('is-active', desc.getAttribute('data-desc-index') === index);
       });
     };
 
-    var projObs = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActiveProject(entry.target.getAttribute('data-proj-index'));
+    var updateActiveProject = function () {
+      spyRaf = 0;
+      if (window.getComputedStyle(desktopProjects).display === 'none') {
+        return;
+      }
+
+      var focusY = window.innerHeight * 0.42;
+      var entries = projCards.map(function (card) {
+        var r = card.getBoundingClientRect();
+        var dist = 0;
+        if (focusY < r.top) {
+          dist = r.top - focusY;
+        } else if (focusY > r.bottom) {
+          dist = focusY - r.bottom;
+        }
+        return {
+          index: card.getAttribute('data-proj-index'),
+          rect: r,
+          dist: dist
+        };
+      });
+
+      // Clamp cleanly above first card and below last card
+      var first = entries[0];
+      var last = entries[entries.length - 1];
+      if (focusY <= first.rect.top) {
+        if (activeProjIndex !== first.index) {
+          setActiveProject(first.index);
+        }
+        return;
+      }
+      if (focusY >= last.rect.bottom) {
+        if (activeProjIndex !== last.index) {
+          setActiveProject(last.index);
+        }
+        return;
+      }
+
+      // Direct hit inside a card wins immediately
+      for (var i = 0; i < entries.length; i += 1) {
+        if (entries[i].dist === 0) {
+          if (activeProjIndex !== entries[i].index) {
+            setActiveProject(entries[i].index);
           }
-        });
-      },
-      { root: null, rootMargin: '-28% 0px -42% 0px', threshold: 0 }
-    );
+          return;
+        }
+      }
+
+      // In the gap between cards: pick nearest edge with 14px hysteresis to avoid micro-scroll flicker
+      var best = entries[0];
+      var currentEntry = entries[0];
+      entries.forEach(function (item) {
+        if (item.dist < best.dist) {
+          best = item;
+        }
+        if (item.index === activeProjIndex) {
+          currentEntry = item;
+        }
+      });
+
+      if (best.index !== activeProjIndex && best.dist + 14 < currentEntry.dist) {
+        setActiveProject(best.index);
+      }
+    };
+
+    var scheduleProjectSpy = function () {
+      if (!spyRaf) {
+        spyRaf = window.requestAnimationFrame(updateActiveProject);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleProjectSpy, { passive: true });
+    window.addEventListener('resize', scheduleProjectSpy, { passive: true });
+    window.addEventListener('load', updateActiveProject);
 
     projCards.forEach(function (card) {
-      projObs.observe(card);
-      card.addEventListener('mouseenter', function () {
+      card.addEventListener('click', function () {
         setActiveProject(card.getAttribute('data-proj-index'));
       });
     });
+
+    setActiveProject(activeProjIndex);
+    updateActiveProject();
   }
 
   // ------------------------------------------------------------------------
