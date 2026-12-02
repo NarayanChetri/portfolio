@@ -117,12 +117,12 @@
   // ------------------------------------------------------------------------
   // 4. OFFDP Interactive Mobile Interface Walkthrough
   // ------------------------------------------------------------------------
-  var offdpBox = document.getElementById('offdpWalkthrough');
-  if (offdpBox) {
+  var offdpWalkthroughs = document.querySelectorAll('[data-offdp-walkthrough]');
+  offdpWalkthroughs.forEach(function (offdpBox) {
     var offdpSteps = Array.prototype.slice.call(offdpBox.querySelectorAll('[data-offdp-step]'));
     var offdpScreens = Array.prototype.slice.call(offdpBox.querySelectorAll('.offdp-screen-img'));
-    var offdpCountEl = document.getElementById('offdpScreenCount');
-    var offdpCaptionEl = document.getElementById('offdpScreenCaption');
+    var offdpCountEl = offdpBox.querySelector('[data-offdp-count]');
+    var offdpCaptionEl = offdpBox.querySelector('[data-offdp-caption]');
 
     var selectOffdpScreen = function (idx) {
       offdpSteps.forEach(function (btn, i) {
@@ -149,7 +149,7 @@
         selectOffdpScreen(i);
       });
     });
-  }
+  });
 
   // ------------------------------------------------------------------------
   // 4. Sticky Project Scroll Spy (Smooth Crossfade Between Resume Projects)
