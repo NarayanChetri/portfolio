@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 Interactions, Dark Mode, Project Catalog & Leaves
+   Narayan Chetri — Version 2 Interactions, Dark Mode, Carousels & Leaves
    ========================================================================== */
 
 (function () {
@@ -114,87 +114,59 @@
   }
 
   // ------------------------------------------------------------------------
-  // 4. Project Catalog Selector + Overview / Live View / Repository Modes
+  // 4. Sticky Project Scroll Spy (Smooth Crossfade Between Resume Projects)
   // ------------------------------------------------------------------------
-  var projectTabs = document.querySelectorAll('[data-project-tab]');
-  var projectPanels = document.querySelectorAll('[data-project-panel]');
+  var projCards = document.querySelectorAll('.projects-desktop .proj-card[data-proj-index]');
+  var projDescs = document.querySelectorAll('.proj-desc-sticky .proj-desc[data-desc-index]');
 
-  if (projectTabs.length && projectPanels.length) {
-    projectTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var targetId = tab.getAttribute('data-project-tab');
-        projectTabs.forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        projectPanels.forEach(function (panel) {
-          panel.classList.toggle('is-active', panel.getAttribute('data-project-panel') === targetId);
-        });
+  if (projCards.length && projDescs.length && 'IntersectionObserver' in window) {
+    var setActiveProject = function (index) {
+      projDescs.forEach(function (desc) {
+        desc.classList.toggle('is-active', desc.getAttribute('data-desc-index') === index);
       });
-    });
+    };
 
-    projectPanels.forEach(function (panel) {
-      var modeBtns = panel.querySelectorAll('[data-mode-btn]');
-      var modePanes = panel.querySelectorAll('[data-mode-pane]');
-
-      modeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var mode = btn.getAttribute('data-mode-btn');
-          modeBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-          modePanes.forEach(function (pane) {
-            var isMatch = pane.getAttribute('data-mode-pane') === mode;
-            pane.classList.toggle('is-active', isMatch);
-            if (isMatch && mode === 'live') {
-              var iframe = pane.querySelector('iframe[data-src]');
-              if (iframe && !iframe.getAttribute('src')) {
-                iframe.setAttribute('src', iframe.getAttribute('data-src'));
-              }
-            }
-          });
+    var projObs = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActiveProject(entry.target.getAttribute('data-proj-index'));
+          }
         });
+      },
+      { root: null, rootMargin: '-28% 0px -42% 0px', threshold: 0 }
+    );
+
+    projCards.forEach(function (card) {
+      projObs.observe(card);
+      card.addEventListener('mouseenter', function () {
+        setActiveProject(card.getAttribute('data-proj-index'));
       });
     });
   }
 
   // ------------------------------------------------------------------------
-  // 5. Project Screenshot Carousels (Arrows + Dots + Keyboard)
+  // 5. Project Screenshot Carousels (Previous / Next + Keyboard Arrows)
   // ------------------------------------------------------------------------
   var carousels = document.querySelectorAll('[data-carousel]');
   carousels.forEach(function (carousel) {
     var imgs = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-img'));
     var prevBtn = carousel.querySelector('[data-carousel-prev]');
     var nextBtn = carousel.querySelector('[data-carousel-next]');
-    var dotsWrap = carousel.querySelector('[data-carousel-dots]');
+    var countEl = carousel.querySelector('[data-carousel-count]');
     var captionEl = carousel.querySelector('[data-carousel-caption]');
 
     if (!imgs.length) return;
     var index = 0;
-    var dots = [];
-
-    if (dotsWrap) {
-      dotsWrap.innerHTML = '';
-      imgs.forEach(function (_, i) {
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'carousel-dot' + (i === 0 ? ' is-active' : '');
-        dot.setAttribute('aria-label', 'View screenshot ' + (i + 1));
-        dot.addEventListener('click', function () {
-          renderSlide(i);
-        });
-        dotsWrap.appendChild(dot);
-        dots.push(dot);
-      });
-    }
 
     var renderSlide = function (nextIndex) {
       index = (nextIndex + imgs.length) % imgs.length;
       imgs.forEach(function (img, i) {
         img.classList.toggle('is-active', i === index);
       });
-      dots.forEach(function (dot, i) {
-        dot.classList.toggle('is-active', i === index);
-      });
+      if (countEl) {
+        countEl.textContent = (index + 1) + ' / ' + imgs.length;
+      }
       if (captionEl) {
         captionEl.textContent = imgs[index].getAttribute('data-caption') || imgs[index].alt || '';
       }
