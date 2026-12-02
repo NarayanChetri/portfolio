@@ -943,6 +943,7 @@ html[data-theme="dark"] .night-sky-marks {
 
 .proj-card {
   border-radius: 22px;
+  border: 1px solid var(--border);
   padding: clamp(1.35rem, 2.5vw, 2rem);
   transition: transform 0.4s var(--ease-out), background-color 320ms ease;
 }
@@ -992,6 +993,7 @@ html[data-theme="dark"] .night-sky-marks {
 /* Interactive Screenshot Carousel */
 .proj-carousel {
   background: var(--bg);
+  border: 1px solid var(--stat-border);
   border-radius: 16px;
   padding: 0.9rem;
 }
@@ -1139,6 +1141,10 @@ html[data-theme="dark"] .night-sky-marks {
 
 .proj-desc-bullets {
   margin-top: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.05rem 1.25rem;
   display: grid;
   gap: 0.65rem;
   max-width: 46ch;
@@ -1148,7 +1154,7 @@ html[data-theme="dark"] .night-sky-marks {
   position: relative;
   padding-left: 1.05rem;
   font-size: 0.97rem;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink);
 }
 
@@ -1160,7 +1166,7 @@ html[data-theme="dark"] .night-sky-marks {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--clay-text);
 }
 
 .proj-desc-bullets code,
@@ -1198,7 +1204,17 @@ html[data-theme="dark"] .night-sky-marks {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.85rem;
+}
+
+.proj-action-btn .arrow-tr {
+  transition: transform 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proj-action-btn:hover .arrow-tr {
+    transform: translate(3px, -3px);
+  }
 }
 
 .projects-mobile {
