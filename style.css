@@ -1,33 +1,33 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 (Light & Moonlit Dark Nature Theme)
+   Narayan Chetri — Version 2 (Handmade Raw-Paper, River Indigo & Driftwood)
    ========================================================================== */
 
 :root {
-  --bg: #f3f6ee;
-  --surface: #e8ede0;
-  --surface-tint: rgba(232, 237, 224, 0.56);
-  --surface-alt: #dfe6d4;
-  --card-sage: #d9e3cf;
-  --card-moss: #e4e2d3;
-  --ink: #1b261e;
-  --muted: #4b5b4e;
-  --accent: #2e6045;
-  --accent-hover: #234c36;
-  --accent-ink: #f7f9f3;
-  --hill-back: rgba(232, 237, 224, 0.36);
-  --hill-front: rgba(232, 237, 224, 0.56);
+  --bg: #ede7dc;
+  --surface: #e2d9c9;
+  --surface-tint: rgba(226, 217, 201, 0.62);
+  --surface-alt: #d5cab6;
+  --card-sage: #dce1df;
+  --card-moss: #e3dacb;
+  --ink: #1f1b17;
+  --muted: #574d43;
+  --accent: #2c5263;
+  --accent-hover: #213f4d;
+  --accent-ink: #f6f4ef;
+  --hill-back: rgba(226, 217, 201, 0.42);
+  --hill-front: rgba(226, 217, 201, 0.65);
 
-  --sketch-halo: rgba(232, 237, 224, 0.45);
-  --sketch-win: #e4ebe0;
-  --sketch-hill-1: #c7d5c0;
-  --sketch-hill-2: #adc0a7;
-  --sketch-screen: #dbe6d6;
-  --df-body: #45644e;
-  --df-head: #2e4d39;
-  --df-wing: #dbe5d5;
-  --df-wing-stroke: #4c6b53;
+  --sketch-halo: rgba(226, 217, 201, 0.55);
+  --sketch-win: #e3dfd6;
+  --sketch-hill-1: #c2b6a3;
+  --sketch-hill-2: #a89984;
+  --sketch-screen: #ebe7de;
+  --df-body: #53666c;
+  --df-head: #2c434d;
+  --df-wing: #e3e6e4;
+  --df-wing-stroke: #5b7178;
 
-  --font-display: 'Young Serif', Georgia, serif;
+  --font-display: 'Fraunces', Georgia, serif;
   --font-text: 'Source Serif 4', Georgia, serif;
 
   --step-small: 0.875rem;
@@ -47,31 +47,31 @@
   --t-reveal: 750ms;
 }
 
-/* ---------- Moonlit Dark Nature Theme ---------- */
+/* ---------- Evening River-Slate & Parchment Dark Theme ---------- */
 html[data-theme="dark"] {
-  --bg: #111713;
-  --surface: #1a231d;
-  --surface-tint: rgba(26, 35, 29, 0.72);
-  --surface-alt: #233027;
-  --card-sage: #1a261f;
-  --card-moss: #21261e;
-  --ink: #edf2e8;
-  --muted: #a6b6a5;
-  --accent: #6da883;
-  --accent-hover: #7fb994;
-  --accent-ink: #0f1712;
-  --hill-back: rgba(26, 35, 29, 0.45);
-  --hill-front: rgba(26, 35, 29, 0.72);
+  --bg: #141618;
+  --surface: #1d2023;
+  --surface-tint: rgba(29, 32, 35, 0.78);
+  --surface-alt: #272c30;
+  --card-sage: #1a2124;
+  --card-moss: #22201d;
+  --ink: #efeae1;
+  --muted: #aba397;
+  --accent: #74a9bc;
+  --accent-hover: #88bad0;
+  --accent-ink: #101417;
+  --hill-back: rgba(29, 32, 35, 0.48);
+  --hill-front: rgba(29, 32, 35, 0.78);
 
-  --sketch-halo: #ccd6c5;
-  --sketch-win: #1e2d28;
-  --sketch-hill-1: #2b4238;
-  --sketch-hill-2: #1f332b;
-  --sketch-screen: #d2e4cf;
-  --df-body: #85b897;
-  --df-head: #a8d4b7;
-  --df-wing: #2e4537;
-  --df-wing-stroke: #85b897;
+  --sketch-halo: #d6d0c4;
+  --sketch-win: #1d2428;
+  --sketch-hill-1: #2b383f;
+  --sketch-hill-2: #1f2a30;
+  --sketch-screen: #ebe7de;
+  --df-body: #85a9b5;
+  --df-head: #a8c9d4;
+  --df-wing: #27343a;
+  --df-wing-stroke: #85a9b5;
 }
 
 /* ---------- Reset ---------- */
@@ -97,6 +97,17 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   transition: background-color 320ms ease, color 320ms ease;
+}
+
+/* Subtle tactile cotton-paper grain overlay for handmade feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1, h2, h3, h4, p, figure, blockquote, ul, ol {
@@ -175,7 +186,8 @@ a {
 /* ---------- Typography ---------- */
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 65, "WONK" 1;
   text-wrap: balance;
 }
 
@@ -616,7 +628,7 @@ html[data-theme="dark"] .theme-icon-sun {
 
 .hero-stat-item {
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: 18px 12px 20px 14px;
   padding: 0.95rem 1.15rem;
   display: grid;
   gap: 0.15rem;
@@ -1087,7 +1099,7 @@ html[data-theme="dark"] .night-sky-marks {
 .os-card {
   grid-column: span 2;
   background: var(--surface);
-  border-radius: 20px;
+  border-radius: 24px 16px 22px 18px;
   padding: clamp(1.35rem, 2.5vw, 1.85rem);
   text-decoration: none;
   display: flex;
