@@ -1,32 +1,34 @@
 /* ==========================================================================
-   Narayan Chetri — Version 2 (Morning Mist, Sea-Glass & Alpine Stream)
+   Narayan Chetri — Version 2 (Sunlit Botanical & Forest Green)
    ========================================================================== */
 
 :root {
-  --bg: #f4f7f9;
-  --surface: #e8eff3;
-  --surface-tint: rgba(232, 239, 243, 0.56);
-  --surface-alt: #dce6ec;
-  --card-sage: #e4f0ed;
-  --card-moss: #e6ecf5;
-  --border: rgba(19, 32, 40, 0.085);
-  --ink: #132028;
-  --muted: #4a5e6b;
-  --accent: #186475;
-  --accent-hover: #114d5b;
-  --accent-ink: #f7fafb;
-  --hill-back: rgba(214, 229, 236, 0.52);
-  --hill-front: rgba(232, 239, 243, 0.85);
+  --bg: #fafcf9;
+  --surface: #f0f3ec;
+  --surface-tint: rgba(240, 243, 236, 0.62);
+  --surface-alt: #e4ebe0;
+  --card-sage: #e8f3eb;
+  --card-moss: #f6f3e4;
+  --border: rgba(30, 36, 32, 0.085);
+  --ink: #1e2420;
+  --muted: #536057;
+  --accent: #2c6e49;
+  --accent-hover: #215538;
+  --accent-ink: #f8fbf9;
+  --hill-back: rgba(226, 239, 229, 0.65);
+  --hill-front: rgba(240, 243, 236, 0.88);
 
-  --sketch-halo: rgba(218, 232, 238, 0.72);
-  --sketch-win: #dce8ee;
-  --sketch-hill-1: #b8cbd4;
-  --sketch-hill-2: #8daab6;
-  --sketch-screen: #f4f7f9;
-  --df-body: #3e6b75;
-  --df-head: #18515e;
-  --df-wing: #e8f3f4;
-  --df-wing-stroke: #4c7d88;
+  --sketch-halo: rgba(224, 241, 229, 0.72);
+  --sketch-sun-orb: #faefd0;
+  --sketch-mint-orb: #dff1e5;
+  --sketch-win: #ffffff;
+  --sketch-hill-1: #cde2d3;
+  --sketch-hill-2: #a5cbb2;
+  --sketch-screen: #27302b;
+  --df-body: #4d7d61;
+  --df-head: #2c6e49;
+  --df-wing: #edf7f0;
+  --df-wing-stroke: #5b8c6f;
 
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-text: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,32 +50,34 @@
   --t-reveal: 750ms;
 }
 
-/* ---------- Midnight Pine-Slate & Sea-Glass Dark Theme ---------- */
+/* ---------- Evening Woodland & Soft Sage Dark Theme ---------- */
 html[data-theme="dark"] {
-  --bg: #0c1317;
-  --surface: #131e24;
-  --surface-tint: rgba(19, 30, 36, 0.72);
-  --surface-alt: #1b2a32;
-  --card-sage: #142428;
-  --card-moss: #15212b;
-  --border: rgba(237, 244, 247, 0.085);
-  --ink: #edf4f7;
-  --muted: #98aeb9;
-  --accent: #63c2cf;
-  --accent-hover: #7bd1dd;
-  --accent-ink: #091317;
-  --hill-back: rgba(24, 40, 48, 0.56);
-  --hill-front: rgba(19, 30, 36, 0.88);
+  --bg: #0f1612;
+  --surface: #17211b;
+  --surface-tint: rgba(23, 33, 27, 0.76);
+  --surface-alt: #202d25;
+  --card-sage: #15241b;
+  --card-moss: #1f2218;
+  --border: rgba(237, 243, 238, 0.085);
+  --ink: #edf3ee;
+  --muted: #9eb0a3;
+  --accent: #68b984;
+  --accent-hover: #7ec998;
+  --accent-ink: #0b140e;
+  --hill-back: rgba(26, 41, 32, 0.56);
+  --hill-front: rgba(23, 33, 27, 0.88);
 
-  --sketch-halo: rgba(31, 51, 61, 0.65);
-  --sketch-win: #172730;
-  --sketch-hill-1: #253d49;
-  --sketch-hill-2: #1c2f39;
-  --sketch-screen: #edf4f7;
-  --df-body: #6fa8b3;
-  --df-head: #96ced8;
-  --df-wing: #1c313b;
-  --df-wing-stroke: #6fa8b3;
+  --sketch-halo: rgba(31, 49, 38, 0.65);
+  --sketch-sun-orb: #272b1d;
+  --sketch-mint-orb: #1a2f22;
+  --sketch-win: #16221b;
+  --sketch-hill-1: #243b2d;
+  --sketch-hill-2: #1c2e23;
+  --sketch-screen: #27302b;
+  --df-body: #6fa882;
+  --df-head: #94d1a8;
+  --df-wing: #1c2f23;
+  --df-wing-stroke: #6fa882;
 }
 
 /* ---------- Reset ---------- */
@@ -91,8 +95,8 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(60rem 36rem at 88% 8%, rgba(99, 194, 207, 0.09), transparent 70%),
-    radial-gradient(50rem 32rem at 12% 38%, rgba(87, 150, 131, 0.06), transparent 70%);
+    radial-gradient(62rem 40rem at 12% 16%, rgba(188, 232, 203, 0.42), transparent 64%),
+    radial-gradient(56rem 38rem at 88% 22%, rgba(250, 238, 196, 0.44), transparent 66%);
   color: var(--ink);
   font-family: var(--font-text);
   font-size: var(--step-body);
@@ -102,6 +106,12 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   transition: background-color 320ms ease, color 320ms ease;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(60rem 36rem at 12% 16%, rgba(104, 185, 132, 0.07), transparent 66%),
+    radial-gradient(56rem 36rem at 88% 20%, rgba(229, 169, 60, 0.05), transparent 68%);
 }
 
 /* Ultra-fine handmade cotton paper grain */
@@ -670,20 +680,30 @@ html[data-theme="dark"] .theme-icon-sun {
   transition: fill 320ms ease;
 }
 
-.window-sky {
+.sketch-sun-orb {
+  fill: var(--sketch-sun-orb);
+  transition: fill 320ms ease;
+}
+
+.sketch-mint-orb {
+  fill: var(--sketch-mint-orb);
+  transition: fill 320ms ease;
+}
+
+.day-sun-mark {
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+
+html[data-theme="dark"] .day-sun-mark {
+  opacity: 0;
+}
+
+.sketch-card-frame {
   fill: var(--sketch-win);
-}
-
-.window-hill-far {
-  fill: var(--sketch-hill-1);
-}
-
-.window-hill-near {
-  fill: var(--sketch-hill-2);
-}
-
-.pc-screen-bg {
-  fill: var(--sketch-screen);
+  stroke: var(--border);
+  stroke-width: 1.2;
+  transition: fill 320ms ease;
 }
 
 .night-sky-marks {
