@@ -26,7 +26,7 @@
       href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Young+Serif&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <script>
       document.documentElement.classList.add('js');
     </script>
@@ -34,32 +34,15 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- Peaceful ambient nature stage (wind wisps, falling leaves, gliding dragonflies) -->
+    <!-- Gentle nature atmosphere layered across the entire page (leaves + calm dragonfly) -->
     <div class="nature-stage" id="natureStage" aria-hidden="true">
-      <svg class="wind-wisps" viewBox="0 0 1440 420" preserveAspectRatio="none">
-        <path class="wind-line wind-line-1" d="M-120 90 Q 220 55 460 95 T 980 78 T 1560 92" />
-        <path class="wind-line wind-line-2" d="M-160 195 Q 180 230 520 185 T 1060 205 T 1600 182" />
-        <path class="wind-line wind-line-3" d="M-100 310 Q 280 280 620 318 T 1180 296 T 1560 315" />
-      </svg>
-
       <div class="leaf-layer" id="leafLayer"></div>
-
-      <svg class="dragonfly-layer" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice">
+      <svg class="dragonfly-layer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
         <g class="dragonfly dragonfly-a">
-          <g class="df-body-group">
-            <line x1="-18" y1="0" x2="12" y2="0" stroke="#3c5a46" stroke-width="1.6" stroke-linecap="round" />
-            <circle cx="13" cy="0" r="2.3" fill="#2e4d39" />
-            <ellipse class="df-wing df-wing-top" cx="3" cy="-9" rx="11" ry="3.2" transform="rotate(-22 3 -9)" />
-            <ellipse class="df-wing df-wing-bot" cx="1" cy="9" rx="10" ry="2.8" transform="rotate(24 1 9)" />
-          </g>
-        </g>
-        <g class="dragonfly dragonfly-b">
-          <g class="df-body-group">
-            <line x1="-15" y1="0" x2="10" y2="0" stroke="#5c6e58" stroke-width="1.4" stroke-linecap="round" />
-            <circle cx="11" cy="0" r="2" fill="#3c5a46" />
-            <ellipse class="df-wing df-wing-top" cx="2" cy="-7.5" rx="9" ry="2.6" transform="rotate(-20 2 -7.5)" />
-            <ellipse class="df-wing df-wing-bot" cx="0" cy="7.5" rx="8.2" ry="2.3" transform="rotate(22 0 7.5)" />
-          </g>
+          <line x1="-16" y1="0" x2="11" y2="0" stroke="#45644e" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="12" cy="0" r="2.1" fill="#2e4d39" />
+          <ellipse class="df-wing df-wing-top" cx="2" cy="-8" rx="10" ry="2.8" transform="rotate(-22 2 -8)" />
+          <ellipse class="df-wing df-wing-bot" cx="0" cy="8" rx="9" ry="2.5" transform="rotate(24 0 8)" />
         </g>
       </svg>
     </div>
@@ -78,9 +61,9 @@
           type="button"
           class="breeze-toggle"
           id="breezeToggle"
-          aria-label="Pause ambient nature motion"
+          aria-label="Pause falling leaves and ambient animation"
         >
-          Pause breeze
+          Pause leaves
         </button>
       </div>
     </header>
@@ -122,7 +105,7 @@
                 </clipPath>
               </defs>
 
-              <!-- Arched quiet studio window behind desk -->
+              <!-- Arched studio window -->
               <g class="sketch-window">
                 <path
                   d="M26 146 L26 68 Q26 24 72 24 Q118 24 118 68 L118 146 Z"
@@ -133,7 +116,6 @@
                 <g clip-path="url(#windowClip)">
                   <path d="M22 128 Q54 108 86 122 T126 116 L126 150 L22 150 Z" fill="#c7d5c0" />
                   <path d="M22 138 Q62 126 126 136 L126 150 L22 150 Z" fill="#adc0a7" />
-                  <!-- Tiny drifting leaf outside window -->
                   <path
                     class="window-leaf"
                     d="M52 72 Q58 66 63 72 Q57 78 52 72 Z"
@@ -141,13 +123,12 @@
                     stroke="#362e26"
                     stroke-width="0.7"
                   />
-                  <path class="window-breeze" d="M35 54 Q66 47 104 56" fill="none" stroke="#8aa188" stroke-width="0.9" stroke-linecap="round" />
                 </g>
                 <line x1="72" y1="24" x2="72" y2="146" stroke="#362e26" stroke-width="1" opacity="0.65" />
                 <line x1="26" y1="96" x2="118" y2="96" stroke="#362e26" stroke-width="1" opacity="0.65" />
               </g>
 
-              <!-- Small potted sage plant on desk left -->
+              <!-- Potted sage plant -->
               <g class="sketch-plant">
                 <path d="M40 186 L62 186 L58 206 L44 206 Z" fill="#c9ab88" stroke="#2c241d" stroke-width="1.4" stroke-linejoin="round" />
                 <rect x="38" y="182" width="26" height="5" rx="1.5" fill="#d7be9e" stroke="#2c241d" stroke-width="1.3" />
@@ -161,7 +142,7 @@
                 </g>
               </g>
 
-              <!-- Chair backrest behind figure -->
+              <!-- Chair backrest -->
               <path
                 d="M174 134 Q212 128 228 144 L232 204 L168 204 Z"
                 fill="#d8cebe"
@@ -169,13 +150,11 @@
                 stroke-width="1.5"
                 stroke-linejoin="round"
               />
-              <!-- Sketch shading lines on chair -->
               <path d="M214 142 L222 152 M214 152 L224 164 M215 164 L224 175" stroke="#2c241d" stroke-width="0.8" opacity="0.4" stroke-linecap="round" />
 
-              <!-- Character torso (warm collared cream shirt + rolled sleeves matching profile.png) -->
+              <!-- Developer figure -->
               <g class="sketch-person">
                 <g class="person-breath">
-                  <!-- Torso / shirt -->
                   <path
                     d="M150 205 C148 168 158 134 176 124 L208 124 C228 134 236 168 232 205 Z"
                     fill="#ece6da"
@@ -183,38 +162,27 @@
                     stroke-width="1.6"
                     stroke-linejoin="round"
                   />
-                  <!-- Pencil crosshatch folds on shirt -->
                   <path d="M188 146 L186 200 M162 158 L156 196 M215 152 L222 192" stroke="#2c241d" stroke-width="0.85" opacity="0.38" stroke-linecap="round" />
                   <path d="M168 172 L178 176 M166 180 L176 184 M205 168 L216 172" stroke="#2c241d" stroke-width="0.7" opacity="0.32" stroke-linecap="round" />
-                  <!-- Shirt collar -->
                   <path d="M174 123 L184 138 L192 126" fill="#e5decb" stroke="#2c241d" stroke-width="1.3" stroke-linejoin="round" />
                   <path d="M203 123 L195 137 L189 126" fill="#e5decb" stroke="#2c241d" stroke-width="1.3" stroke-linejoin="round" />
-                  <!-- Neck -->
                   <path d="M180 107 L180 126 Q191 132 201 124 L200 107 Z" fill="#dfc0a1" stroke="#2c241d" stroke-width="1.4" />
                   <path d="M182 114 Q190 120 198 114" fill="none" stroke="#9e7654" stroke-width="1" opacity="0.6" />
 
-                  <!-- Head & tousled dark hair + goatee matching profile.png -->
                   <g class="person-head">
-                    <!-- Ear -->
                     <path d="M206 85 Q214 84 213 94 Q212 101 206 99" fill="#dfc0a1" stroke="#2c241d" stroke-width="1.3" />
-                    <!-- Face -->
                     <path
                       d="M170 76 C168 95 173 111 187 113 C200 114 208 103 208 86 C208 70 196 62 183 64 C174 65 170 70 170 76 Z"
                       fill="#edd2b6"
                       stroke="#2c241d"
                       stroke-width="1.5"
                     />
-                    <!-- Warm cheek/jaw shading -->
                     <path d="M196 92 Q204 98 199 107" fill="none" stroke="#b98a63" stroke-width="1.5" opacity="0.45" stroke-linecap="round" />
-                    <!-- Eyebrows -->
                     <path d="M173 80 Q178 77 183 79" fill="none" stroke="#231d18" stroke-width="1.7" stroke-linecap="round" />
                     <path d="M189 79 Q195 77 200 80" fill="none" stroke="#231d18" stroke-width="1.7" stroke-linecap="round" />
-                    <!-- Eyes (with gentle blink animation) -->
                     <ellipse class="person-eye" cx="178" cy="85" rx="2" ry="2.2" fill="#231d18" />
                     <ellipse class="person-eye" cx="194" cy="85" rx="2" ry="2.2" fill="#231d18" />
-                    <!-- Nose -->
                     <path d="M184 85 L181 95 L186 96" fill="none" stroke="#2c241d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Subtle calm smile & goatee/stubble -->
                     <path d="M179 101 Q185 103 191 101" fill="none" stroke="#2c241d" stroke-width="1.2" stroke-linecap="round" />
                     <path
                       d="M173 99 Q175 113 187 114 Q198 113 201 99 Q196 105 187 106 Q178 105 173 99 Z"
@@ -222,7 +190,6 @@
                       opacity="0.72"
                     />
                     <path d="M178 98 Q185 96 192 98" fill="none" stroke="#2c241d" stroke-width="1.5" stroke-linecap="round" />
-                    <!-- Wavy thick hair -->
                     <path
                       d="M167 80 C163 66 171 52 187 51 C204 50 216 61 214 78 C213 84 210 86 207 84 C205 74 200 68 188 69 C177 70 172 74 169 81 Z"
                       fill="#2a241f"
@@ -233,14 +200,12 @@
                   </g>
                 </g>
 
-                <!-- Forearms & hands typing on keyboard -->
                 <g class="person-arm-back">
                   <path d="M158 144 Q142 172 134 192 L145 196 Q155 180 168 158" fill="#ece6da" stroke="#2c241d" stroke-width="1.4" stroke-linejoin="round" />
                   <path class="hand-type-l" d="M122 197 Q128 190 138 192 L139 201 L122 201 Z" fill="#dfc0a1" stroke="#2c241d" stroke-width="1.3" stroke-linejoin="round" />
                 </g>
                 <g class="person-arm-front">
                   <path d="M214 148 Q206 178 175 194 L165 191 Q188 174 196 148" fill="#ece6da" stroke="#2c241d" stroke-width="1.5" stroke-linejoin="round" />
-                  <!-- Rolled cuff & wristwatch detail from profile.png -->
                   <path d="M172 186 L178 197" stroke="#2c241d" stroke-width="1.5" />
                   <rect x="163" y="189" width="7" height="10" rx="2" fill="#8c6843" stroke="#2c241d" stroke-width="1.1" />
                   <circle cx="166.5" cy="194" r="3" fill="#f5efe4" stroke="#2c241d" stroke-width="0.9" />
@@ -248,11 +213,9 @@
                 </g>
               </g>
 
-              <!-- Sleek Desktop Monitor / Laptop Workstation -->
+              <!-- Desktop Monitor -->
               <g class="sketch-pc">
-                <!-- Monitor stand -->
                 <path d="M96 184 L92 205 M103 184 L106 205 M82 205 L118 205" stroke="#2c241d" stroke-width="1.6" stroke-linecap="round" />
-                <!-- Monitor frame (angled toward him) -->
                 <path
                   d="M66 112 L134 106 L130 185 L68 184 Z"
                   fill="#2d3830"
@@ -260,9 +223,7 @@
                   stroke-width="1.7"
                   stroke-linejoin="round"
                 />
-                <!-- Screen glow area -->
                 <path d="M72 118 L128 113 L125 179 L73 178 Z" fill="#dbe6d6" />
-                <!-- Animated subtle code lines on screen -->
                 <g class="screen-code">
                   <line x1="78" y1="127" x2="104" y2="125" stroke="#39684c" stroke-width="2" stroke-linecap="round" />
                   <line x1="82" y1="135" x2="116" y2="133" stroke="#6c8772" stroke-width="1.8" stroke-linecap="round" />
@@ -271,11 +232,10 @@
                   <line x1="82" y1="159" x2="118" y2="157" stroke="#6c8772" stroke-width="1.8" stroke-linecap="round" />
                   <rect class="screen-cursor" x="103" y="147" width="3" height="7" fill="#2e6045" />
                 </g>
-                <!-- Keyboard -->
                 <path d="M114 201 L154 201 L158 206 L110 206 Z" fill="#d9d4c7" stroke="#2c241d" stroke-width="1.3" stroke-linejoin="round" />
               </g>
 
-              <!-- Warm steaming tea mug on desk right -->
+              <!-- Steaming mug -->
               <g class="sketch-mug">
                 <path d="M244 187 L262 187 L260 206 L246 206 Z" fill="#efe9dc" stroke="#2c241d" stroke-width="1.4" stroke-linejoin="round" />
                 <path d="M262 191 Q269 191 268 197 Q267 202 261 201" fill="none" stroke="#2c241d" stroke-width="1.3" />
@@ -283,15 +243,13 @@
                 <path class="mug-steam mug-steam-2" d="M256 181 Q260 173 255 166 Q252 160 257 153" fill="none" stroke="#6f7b6e" stroke-width="1.1" stroke-linecap="round" />
               </g>
 
-              <!-- Wooden Desk Surface with ink grain lines -->
+              <!-- Wooden Desk -->
               <g class="sketch-desk">
                 <path d="M16 206 L296 206 L296 216 L16 216 Z" fill="#cfa980" stroke="#2c241d" stroke-width="1.6" stroke-linejoin="round" />
                 <line x1="34" y1="211" x2="112" y2="211" stroke="#8a643f" stroke-width="0.9" opacity="0.6" stroke-linecap="round" />
                 <line x1="165" y1="211" x2="256" y2="211" stroke="#8a643f" stroke-width="0.9" opacity="0.6" stroke-linecap="round" />
-                <!-- Desk legs -->
                 <path d="M36 216 L36 266 M276 216 L276 266" stroke="#2c241d" stroke-width="2" stroke-linecap="round" />
                 <path d="M40 216 L40 266 M272 216 L272 266" stroke="#8a643f" stroke-width="1.1" opacity="0.5" />
-                <!-- Ground pencil baseline -->
                 <line x1="22" y1="268" x2="292" y2="268" stroke="#2c241d" stroke-width="1" opacity="0.35" stroke-linecap="round" />
               </g>
             </svg>
@@ -299,137 +257,211 @@
           </figure>
         </div>
 
-        <!-- Soft flat organic hills grounding the hero -->
-        <svg class="hero-hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 78 Q 260 32 540 66 T 1080 54 T 1440 72 L 1440 110 L 0 110 Z" fill="#e8ede0" />
-          <path d="M0 94 Q 360 60 720 88 T 1440 78 L 1440 110 L 0 110 Z" fill="#e1e8d6" />
+        <svg class="section-hills" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 66 Q 280 22 580 56 T 1120 44 T 1440 62 L 1440 96 L 0 96 Z" fill="rgba(232, 237, 224, 0.36)" />
+          <path d="M0 84 Q 380 50 740 78 T 1440 68 L 1440 96 L 0 96 Z" fill="rgba(232, 237, 224, 0.56)" />
         </svg>
       </section>
 
-      <!-- SECTION 1: FEATURED RESUME PROJECTS (ONLY PROJECTS FROM RESUME) -->
+      <!-- SECTION 1: SELECTED RESUME PROJECTS (SMOOTH STICKY SCROLL SHOWCASE LIKE BEFORE) -->
       <section class="section projects-section" id="projects">
         <div class="wrap">
-          <div class="section-intro" data-reveal>
+          <div class="section-head" data-reveal>
             <h2 class="head">Selected projects</h2>
             <p class="lead muted">
-              Core engineering systems from my resume, built from database schema to live deployment.
+              Core engineering projects from my resume, built end to end and deployed for real use.
             </p>
           </div>
 
-          <div class="resume-projects">
-            <!-- Project 1: Veggity -->
-            <article class="feature-project" data-reveal>
-              <div class="feature-copy">
-                <h3 class="project-title">Veggity: Hyperlocal Vegetable Market</h3>
-                <p class="small project-meta">MERN Stack &middot; 2026 to Present</p>
-                <p class="project-summary">
-                  A multi-role Buyer and Seller marketplace connecting neighborhood growers with nearby households using radius-based geospatial discovery and freshness-aware listings.
-                </p>
-                <ul class="project-points">
-                  <li>Built multi-role (Buyer/Seller) marketplace with JWT auth, OTP-verified signup and password reset flows, middleware validation, and structured Mongoose schemas for users, produce listings, and orders.</li>
-                  <li>Engineered RESTful APIs with MongoDB <code>2dsphere</code> GeoJSON proximity queries, a category-capped perishable expiry engine (<code>expiresAt</code> filtering), order lifecycle &amp; rating endpoints, and Cloudinary image uploads on Render &amp; Vercel.</li>
-                  <li>Designed a responsive React frontend with OpenStreetMap location search &amp; auto-detection, debounced filtering, persistent cart state, and dedicated buyer and seller order tracking views.</li>
-                </ul>
-                <div class="project-links">
-                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button">Live Demo</a>
-                  <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub Repository</a>
+          <!-- Desktop Sticky Scroll Layout -->
+          <div class="projects-desktop">
+            <div class="proj-content-wrapper">
+              <div class="proj-cards-column">
+                <!-- Card 1: Veggity -->
+                <div
+                  class="proj-card card-sage"
+                  data-proj-index="0"
+                  data-reveal
+                >
+                  <div class="proj-card-head">
+                    <h3>Veggity Marketplace</h3>
+                    <a
+                      href="https://veggity.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-visit-link"
+                      aria-label="Open Veggity Live Demo"
+                    >
+                      Live Demo &rarr;
+                    </a>
+                  </div>
+
+                  <div class="proj-mockup" data-ui>
+                    <div class="mockup-bar">
+                      <span>GeoJSON Proximity Search</span>
+                      <span class="mockup-status">2dsphere Active</span>
+                    </div>
+                    <div class="ui-controls" role="group" aria-label="Select delivery radius">
+                      <button type="button" class="ui-pill is-active" data-radius="3">3 km</button>
+                      <button type="button" class="ui-pill" data-radius="5">5 km</button>
+                      <button type="button" class="ui-pill" data-radius="10">10 km</button>
+                    </div>
+                    <div class="ui-list" id="veggityPreviewList">
+                      <div class="ui-row" data-km="1.4">
+                        <div>
+                          <strong>Organic Spinach Bunch</strong>
+                          <span>Tezpur University Rd &middot; 1.4 km</span>
+                        </div>
+                        <span class="ui-tag">Fresh &middot; 18h left</span>
+                      </div>
+                      <div class="ui-row" data-km="2.8">
+                        <div>
+                          <strong>Farm Ridge Gourd (500g)</strong>
+                          <span>Napaam Market &middot; 2.8 km</span>
+                        </div>
+                        <span class="ui-tag">Fresh &middot; 2d left</span>
+                      </div>
+                      <div class="ui-row" data-km="4.6">
+                        <div>
+                          <strong>Heirloom Red Tomatoes</strong>
+                          <span>Mission Chariali &middot; 4.6 km</span>
+                        </div>
+                        <span class="ui-tag">Fresh &middot; 3d left</span>
+                      </div>
+                      <div class="ui-row" data-km="8.2">
+                        <div>
+                          <strong>Fresh Ginger &amp; Coriander</strong>
+                          <span>Dekargaon &middot; 8.2 km</span>
+                        </div>
+                        <span class="ui-tag">Fresh &middot; 4d left</span>
+                      </div>
+                    </div>
+                    <p class="ui-foot" id="veggityPreviewNote">Showing 2 active listings within 3 km (expired produce filtered via expiresAt).</p>
+                  </div>
+                </div>
+
+                <!-- Card 2: OFFDP -->
+                <div
+                  class="proj-card card-moss"
+                  data-proj-index="1"
+                  data-reveal
+                >
+                  <div class="proj-card-head">
+                    <h3>OFFDP Field Platform</h3>
+                    <a
+                      href="https://github.com/NarayanChetri/OFFDP"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-visit-link"
+                      aria-label="Open OFFDP on GitHub"
+                    >
+                      GitHub &rarr;
+                    </a>
+                  </div>
+
+                  <div class="proj-mockup" data-ui>
+                    <div class="mockup-bar">
+                      <span>Delta Sync Queue &amp; RBAC</span>
+                      <span class="mockup-status" id="offdpNetState">Offline Cache</span>
+                    </div>
+                    <div class="ui-controls" role="group" aria-label="Simulate network state">
+                      <button type="button" class="ui-pill is-active" data-net="offline">Offline Mode</button>
+                      <button type="button" class="ui-pill" data-net="wifi">Wi-Fi Reconnected</button>
+                    </div>
+                    <div class="ui-list">
+                      <div class="ui-row">
+                        <div>
+                          <strong>Household #TEZ-104 &middot; CREATE</strong>
+                          <span>GPS + camera photo &middot; Aadhaar verified</span>
+                        </div>
+                        <span class="ui-tag" data-sync-label>Queued (v1)</span>
+                      </div>
+                      <div class="ui-row">
+                        <div>
+                          <strong>Household #TEZ-098 &middot; UPDATE</strong>
+                          <span>Draft saved locally &middot; Retry count: 0</span>
+                        </div>
+                        <span class="ui-tag" data-sync-label>Queued (v2)</span>
+                      </div>
+                      <div class="ui-row">
+                        <div>
+                          <strong>Supervisor Review Pipeline</strong>
+                          <span>Inline edit, approve &amp; reject workflow</span>
+                        </div>
+                        <span class="ui-tag">RBAC Ready</span>
+                      </div>
+                    </div>
+                    <p class="ui-foot" id="offdpSyncNote">Persisted in AsyncStorage; syncs every 15s on NetInfo Wi-Fi reconnection.</p>
+                  </div>
                 </div>
               </div>
 
-              <!-- Interactive Live Preview Fragment (data-ui) -->
-              <div class="feature-preview" data-ui aria-label="Interactive Veggity GeoJSON proximity and expiry filter preview">
-                <div class="ui-bar">
-                  <span class="ui-title">Veggity &middot; GeoJSON Proximity Explorer</span>
-                  <span class="ui-state">Live Query</span>
-                </div>
-                <div class="ui-controls" role="group" aria-label="Select delivery radius">
-                  <button type="button" class="ui-pill is-active" data-radius="3">Within 3 km</button>
-                  <button type="button" class="ui-pill" data-radius="5">Within 5 km</button>
-                  <button type="button" class="ui-pill" data-radius="10">Within 10 km</button>
-                </div>
-                <div class="ui-list" id="veggityPreviewList">
-                  <div class="ui-row" data-km="1.4">
-                    <div>
-                      <strong>Organic Spinach Bunch</strong>
-                      <span>Tezpur University Rd &middot; 1.4 km away</span>
+              <!-- Sticky Description Column -->
+              <div class="proj-desc-column">
+                <div class="proj-desc-sticky">
+                  <div class="proj-desc is-active" data-desc-index="0">
+                    <h3 class="proj-desc-title">Veggity</h3>
+                    <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
+                    <p class="proj-desc-summary">
+                      A multi-role Buyer and Seller hyperlocal marketplace connecting nearby vegetable growers with local households.
+                    </p>
+                    <ul class="proj-desc-bullets">
+                      <li>Multi-role (Buyer/Seller) marketplace with JWT authentication, OTP-verified signup and password reset flows, middleware validation, and structured Mongoose schemas.</li>
+                      <li>RESTful APIs with MongoDB <code>2dsphere</code> GeoJSON proximity queries, category-capped perishable expiry engine (<code>expiresAt</code> filtering), order lifecycle &amp; rating endpoints, and Cloudinary uploads on Render &amp; Vercel.</li>
+                      <li>Responsive React frontend with OpenStreetMap location search &amp; auto-detection, debounced filtering, persistent cart state, and buyer/seller order tracking views.</li>
+                    </ul>
+                    <div class="proj-desc-actions">
+                      <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button">Live Demo</a>
+                      <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub Repo</a>
                     </div>
-                    <span class="ui-tag">Fresh &middot; 18h left</span>
                   </div>
-                  <div class="ui-row" data-km="2.8">
-                    <div>
-                      <strong>Farm Ridge Gourd (500g)</strong>
-                      <span>Napaam Market &middot; 2.8 km away</span>
+
+                  <div class="proj-desc" data-desc-index="1">
+                    <h3 class="proj-desc-title">OFFDP</h3>
+                    <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
+                    <p class="proj-desc-summary">
+                      An offline-first field census platform in TypeScript built for reliable household survey collection without continuous internet.
+                    </p>
+                    <ul class="proj-desc-bullets">
+                      <li>Local persistence via <code>AsyncStorage</code>, a persistent CREATE/UPDATE/DELETE delta sync queue with retry tracking and record versioning, and automatic 15-second / NetInfo Wi-Fi-only sync to Supabase.</li>
+                      <li>Household survey workflows with draft saving, GPS coordinate and camera photo capture, plus local 12-digit Aadhaar de-duplication to prevent duplicate submissions.</li>
+                      <li>Supervisor and Field Worker RBAC with hashed offline credential caching, worker-isolated syncing, and an inline edit, approve, and reject review pipeline.</li>
+                    </ul>
+                    <div class="proj-desc-actions">
+                      <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button">View on GitHub</a>
                     </div>
-                    <span class="ui-tag">Fresh &middot; 2d left</span>
-                  </div>
-                  <div class="ui-row" data-km="4.6">
-                    <div>
-                      <strong>Heirloom Red Tomatoes</strong>
-                      <span>Mission Chariali &middot; 4.6 km away</span>
-                    </div>
-                    <span class="ui-tag">Fresh &middot; 3d left</span>
-                  </div>
-                  <div class="ui-row" data-km="8.2">
-                    <div>
-                      <strong>Fresh Ginger &amp; Coriander</strong>
-                      <span>Dekargaon &middot; 8.2 km away</span>
-                    </div>
-                    <span class="ui-tag">Fresh &middot; 4d left</span>
                   </div>
                 </div>
-                <p class="ui-foot" id="veggityPreviewNote">Showing 2 active listings within 3 km (expired items auto-filtered via expiresAt).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Stacked Layout -->
+          <div class="projects-mobile">
+            <article class="mobile-proj-item" data-reveal>
+              <div class="proj-card card-sage">
+                <div class="proj-card-head">
+                  <h3>Veggity Marketplace</h3>
+                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-visit-link">Live Demo &rarr;</a>
+                </div>
+                <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
+                <p>Multi-role Buyer/Seller marketplace with JWT &amp; OTP auth, MongoDB <code>2dsphere</code> proximity discovery, perishable <code>expiresAt</code> filtering, Cloudinary uploads, and OpenStreetMap search.</p>
+                <div class="proj-desc-actions">
+                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button">Live Demo</a>
+                  <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub</a>
+                </div>
               </div>
             </article>
 
-            <!-- Project 2: OFFDP -->
-            <article class="feature-project feature-project-alt" data-reveal>
-              <div class="feature-preview" data-ui aria-label="Interactive OFFDP offline-first sync queue preview">
-                <div class="ui-bar">
-                  <span class="ui-title">OFFDP &middot; Delta Sync Queue</span>
-                  <span class="ui-state" id="offdpNetState">Offline Cache</span>
+            <article class="mobile-proj-item" data-reveal>
+              <div class="proj-card card-moss">
+                <div class="proj-card-head">
+                  <h3>OFFDP Field Platform</h3>
+                  <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="proj-visit-link">GitHub &rarr;</a>
                 </div>
-                <div class="ui-controls" role="group" aria-label="Simulate network state">
-                  <button type="button" class="ui-pill is-active" data-net="offline">Offline Mode</button>
-                  <button type="button" class="ui-pill" data-net="wifi">Wi-Fi Reconnected</button>
-                </div>
-                <div class="ui-list" id="offdpQueueList">
-                  <div class="ui-row">
-                    <div>
-                      <strong>Household #TEZ-104 &middot; CREATE</strong>
-                      <span>GPS + Photo saved &middot; Aadhaar hash verified</span>
-                    </div>
-                    <span class="ui-tag" data-sync-label>Queued (v1)</span>
-                  </div>
-                  <div class="ui-row">
-                    <div>
-                      <strong>Household #TEZ-098 &middot; UPDATE</strong>
-                      <span>Draft updated offline &middot; Retry count: 0</span>
-                    </div>
-                    <span class="ui-tag" data-sync-label>Queued (v2)</span>
-                  </div>
-                  <div class="ui-row">
-                    <div>
-                      <strong>Supervisor Review Pipeline</strong>
-                      <span>Role-isolated RBAC &middot; Inline edit / approve</span>
-                    </div>
-                    <span class="ui-tag">Ready</span>
-                  </div>
-                </div>
-                <p class="ui-foot" id="offdpSyncNote">Stored locally in AsyncStorage; auto-syncs every 15s on NetInfo Wi-Fi reconnection.</p>
-              </div>
-
-              <div class="feature-copy">
-                <h3 class="project-title">OFFDP: Offline Field Data Platform</h3>
-                <p class="small project-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
-                <p class="project-summary">
-                  A field census platform built in TypeScript to collect, deduplicate, sync, and review household survey records reliably without continuous internet access.
-                </p>
-                <ul class="project-points">
-                  <li>Built offline-first persistence with <code>AsyncStorage</code>, a persistent CREATE/UPDATE/DELETE delta sync queue with retry tracking and record versioning, and automatic 15-second / NetInfo reconnection sync (with Wi-Fi-only filtering) to Supabase.</li>
-                  <li>Engineered household survey workflows featuring draft saving, GPS coordinate and camera photo capture, and local 12-digit Aadhaar de-duplication to prevent duplicate submissions.</li>
-                  <li>Implemented Supervisor and Field Worker role-based access control with hashed offline credential caching, worker-isolated syncing, and an inline edit, approve, and reject review pipeline.</li>
-                </ul>
-                <div class="project-links">
+                <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
+                <p>Offline-first census platform in TypeScript with <code>AsyncStorage</code> delta sync queue, 15s NetInfo Wi-Fi sync to Supabase, GPS/camera capture, 12-digit Aadhaar de-duplication, and Supervisor RBAC review.</p>
+                <div class="proj-desc-actions">
                   <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button">View on GitHub</a>
                 </div>
               </div>
@@ -438,257 +470,234 @@
         </div>
       </section>
 
-      <!-- SECTION 2: OPEN SOURCE CONTRIBUTIONS (4-COLUMN SEMANTIC TABLE) -->
+      <!-- SECTION 2: OPEN SOURCE CONTRIBUTIONS (SIMPLE TWO-COLUMN SHOWCASE) -->
       <section class="section opensource-section" id="open-source">
         <div class="wrap">
-          <div class="os-head" data-reveal>
+          <div class="section-head" data-reveal>
             <h2 class="head">Open source</h2>
             <p class="lead muted">
-              Merged features and published community mods shipping to real everyday users.
+              Merged features and published utilities maintained with real community feedback.
             </p>
           </div>
 
-          <div class="table-scroll" data-reveal>
-            <table class="os-table">
-              <thead>
-                <tr>
-                  <th scope="col">Project</th>
-                  <th scope="col">Contribution &amp; Impact</th>
-                  <th scope="col">Pull Requests</th>
-                  <th scope="col" class="num-col">Community</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="Project">
-                    <strong>NextPlayer</strong>
-                    <span class="table-sub">Android Video Player (Kotlin)</span>
-                  </td>
-                  <td data-label="Contribution">
-                    Added an independent Folder Duration visibility toggle in Quick Settings (decoupling folder metadata from video items across list and grid views), plus &ldquo;NEW&rdquo; video tags and folder new-video count badges using a 7-day recency check, domain use-case updates, and unit tests.
-                  </td>
-                  <td data-label="Pull Requests">
-                    <a href="https://github.com/anilbeesetti/nextplayer/pull/1765" target="_blank" rel="noopener noreferrer" class="link-plain">PR #1765</a>,
-                    <a href="https://github.com/anilbeesetti/nextplayer/pull/1922" target="_blank" rel="noopener noreferrer" class="link-plain">PR #1922</a>
-                    <span class="table-sub">3 Merged PRs</span>
-                  </td>
-                  <td data-label="Community" class="num-col nums">4.8k+ Stars</td>
-                </tr>
-                <tr>
-                  <td data-label="Project">
-                    <strong>Windhawk Mods</strong>
-                    <span class="table-sub">Windows Utilities (C++)</span>
-                  </td>
-                  <td data-label="Contribution">
-                    Published and maintained the <strong>Taskbar Network Speed Indicator</strong> mod, shipping visual customization updates driven directly by community feedback.
-                  </td>
-                  <td data-label="Pull Requests">
-                    <a href="https://github.com/ramensoftware/windhawk-mods/pull/5293" target="_blank" rel="noopener noreferrer" class="link-plain">PR #5293</a>,
-                    <a href="https://github.com/ramensoftware/windhawk-mods/pull/7385" target="_blank" rel="noopener noreferrer" class="link-plain">PR #7385</a>
-                    <span class="table-sub">Published</span>
-                  </td>
-                  <td data-label="Community" class="num-col nums">1,400+ active users (4.46/5)</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="os-grid">
+            <article class="os-card" data-reveal>
+              <div class="os-card-top">
+                <div>
+                  <h3>NextPlayer</h3>
+                  <p class="small muted">Android Video Player &middot; Kotlin</p>
+                </div>
+                <span class="os-badge">4.8k+ Stars &middot; 3 Merged PRs</span>
+              </div>
+              <ul class="os-bullets">
+                <li>Added an independent Folder Duration visibility toggle in Quick Settings (<a href="https://github.com/anilbeesetti/nextplayer/pull/1765" target="_blank" rel="noopener noreferrer" class="link-plain">PR #1765</a>), decoupling folder metadata preferences from video items across list and grid views.</li>
+                <li>Implemented &ldquo;NEW&rdquo; video tags and folder new-video count badges (<a href="https://github.com/anilbeesetti/nextplayer/pull/1922" target="_blank" rel="noopener noreferrer" class="link-plain">PR #1922</a>) using a 7-day recency check, domain use-case updates, and unit tests.</li>
+              </ul>
+              <a href="https://github.com/anilbeesetti/nextplayer/pulls?q=author%3ANarayanChetri" target="_blank" rel="noopener noreferrer" class="link-plain os-more">View merged PRs on GitHub &rarr;</a>
+            </article>
+
+            <article class="os-card" data-reveal>
+              <div class="os-card-top">
+                <div>
+                  <h3>Windhawk Mods</h3>
+                  <p class="small muted">Windows Utilities &middot; C++</p>
+                </div>
+                <span class="os-badge">1.1k+ Stars &middot; 1,400+ Active Users</span>
+              </div>
+              <ul class="os-bullets">
+                <li>Published and maintained the <strong>Taskbar Network Speed Indicator</strong> mod (<a href="https://github.com/ramensoftware/windhawk-mods/pull/5293" target="_blank" rel="noopener noreferrer" class="link-plain">PR #5293</a>, <a href="https://github.com/ramensoftware/windhawk-mods/pull/7385" target="_blank" rel="noopener noreferrer" class="link-plain">PR #7385</a>).</li>
+                <li>Adopted by <strong>1,400+ active users (4.46/5 rating)</strong>, shipping visual customization updates driven directly by community feedback.</li>
+              </ul>
+              <a href="https://github.com/ramensoftware/windhawk-mods/pulls?q=author%3ANarayanChetri" target="_blank" rel="noopener noreferrer" class="link-plain os-more">View published mods on GitHub &rarr;</a>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3: SIDE QUESTS & AI-ASSISTED WORKS (QUIET LEDGER + SIDE PREVIEW) -->
+      <!-- SECTION 3: SIDE QUESTS & AI-ASSISTED WORKS (CLEAN VISUAL GRID) -->
       <section class="section sidequests-section" id="side-quests">
         <div class="wrap">
-          <div class="sq-head" data-reveal>
-            <h2 class="head">Side quests</h2>
-            <p class="lead muted">
-              Earlier builds, client sites, and AI-assisted utilities outside my core resume, kept here because real people still use them.
-            </p>
+          <div class="sq-header" data-reveal>
+            <div class="section-head">
+              <h2 class="head">Side quests &amp; other works</h2>
+              <p class="lead muted">
+                Independent apps, live local websites, and AI-assisted experiments built outside my core resume, used by real people every day.
+              </p>
+            </div>
             <div class="sq-filters" role="group" aria-label="Filter side quests">
-              <button type="button" class="filter-btn is-active" data-sq-filter="all">All works</button>
+              <button type="button" class="filter-btn is-active" data-sq-filter="all">All</button>
               <button type="button" class="filter-btn" data-sq-filter="users">Live &amp; real users</button>
               <button type="button" class="filter-btn" data-sq-filter="ai">AI-assisted &amp; bots</button>
             </div>
           </div>
 
-          <div class="ledger-layout" data-reveal>
-            <div class="ledger-list" id="sideQuestList">
-              <a
-                href="https://github.com/NarayanChetri/ROSE"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ledger-row is-active"
-                data-category="users"
-                data-img="1.jpg"
-                data-alt="ROSE Android file manager application screen"
-                data-title="ROSE File Manager"
-                data-note="40+ GitHub Stars &middot; Built with Kotlin, Jetpack Compose, and Shizuku so Android users can browse restricted directories cleanly."
-              >
-                <span class="ledger-name">ROSE File Manager</span>
-                <span class="ledger-kind">Android &middot; Real users (40+ Stars)</span>
-                <span class="ledger-year nums">Kotlin</span>
-              </a>
-
-              <a
-                href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ledger-row"
-                data-category="users"
-                data-img="theme.webp"
-                data-alt="The Developer Theme Firefox new-tab extension screenshot"
-                data-title="The Developer Theme"
-                data-note="Published Firefox Add-on with daily users &middot; Quick to-do list, GitHub contribution heatmap, weather, and privacy-first local themes."
-              >
-                <span class="ledger-name">The Developer Theme</span>
-                <span class="ledger-kind">Firefox Add-on &middot; Live users</span>
-                <span class="ledger-year nums">Extension</span>
-              </a>
-
-              <a
-                href="https://jorhatambulance.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ledger-row"
-                data-category="users"
-                data-img="jorhat.png"
-                data-alt="RS Ambulance Service Portal live website preview"
-                data-title="RS Ambulance Portal"
-                data-note="Production static website serving real emergency medical transport requests in Jorhat, Assam with mobile-first speed and SEO."
-              >
-                <span class="ledger-name">RS Ambulance Portal</span>
-                <span class="ledger-kind">Client site &middot; Live deployment</span>
-                <span class="ledger-year nums">Web</span>
-              </a>
-
-              <a
-                href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ledger-row"
-                data-category="ai"
-                data-img="telegram.png"
-                data-alt="Telegram PC Remote control bot screenshot"
-                data-title="Telegram PC Remote"
-                data-note="Personal Python automation bot for remote file browsing, system monitoring, screenshots, and Windows power management."
-              >
-                <span class="ledger-name">Telegram PC Remote</span>
-                <span class="ledger-kind">Python automation &middot; Utility</span>
-                <span class="ledger-year nums">Bot</span>
-              </a>
-
-              <a
-                href="https://github.com/ramensoftware/windhawk-mods/pull/7469"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ledger-row"
-                data-category="ai"
-                data-img="theme2.webp"
-                data-alt="AI-assisted developer workflow theme preview"
-                data-title="AI Text Assistant &amp; Auto-Form-Solver"
-                data-note="AI-assisted experiments including the Windhawk AI Text Assistant mod (?fix, ?formal, ?emojify, ?undo) and form automation scripts."
-              >
-                <span class="ledger-name">AI Text Assistant &amp; Tools</span>
-                <span class="ledger-kind">AI-assisted &middot; Windhawk &amp; Scripts</span>
-                <span class="ledger-year nums">AI Tooling</span>
-              </a>
-            </div>
-
-            <aside class="ledger-preview" aria-live="polite">
-              <figure class="preview-frame shutter is-in">
-                <img
-                  id="sideQuestImg"
-                  src="1.jpg"
-                  alt="ROSE Android file manager application screen"
-                  width="640"
-                  height="480"
-                />
-              </figure>
-              <div class="preview-caption">
-                <h3 id="sideQuestTitle">ROSE File Manager</h3>
-                <p id="sideQuestNote" class="small muted">
-                  40+ GitHub Stars &middot; Built with Kotlin, Jetpack Compose, and Shizuku so Android users can browse restricted directories cleanly.
-                </p>
+          <div class="sq-grid" id="sideQuestGrid">
+            <a
+              href="https://github.com/NarayanChetri/ROSE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sq-card"
+              data-category="users"
+              data-reveal
+            >
+              <div class="sq-thumb sq-thumb-contain">
+                <img src="1.jpg" alt="ROSE Android File Manager screen" width="600" height="400" loading="lazy" />
               </div>
-            </aside>
+              <div class="sq-body">
+                <div class="sq-card-head">
+                  <h3>ROSE File Manager</h3>
+                  <span class="sq-tag">40+ Stars &middot; Real Users</span>
+                </div>
+                <p class="small muted">Privacy-focused Kotlin &amp; Jetpack Compose Android file explorer powered by Shizuku for restricted folders.</p>
+              </div>
+            </a>
+
+            <a
+              href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sq-card"
+              data-category="users"
+              data-reveal
+            >
+              <div class="sq-thumb">
+                <img src="theme.webp" alt="The Developer Theme Firefox Add-on screenshot" width="600" height="400" loading="lazy" />
+              </div>
+              <div class="sq-body">
+                <div class="sq-card-head">
+                  <h3>The Developer Theme</h3>
+                  <span class="sq-tag">Firefox Add-on &middot; Live Users</span>
+                </div>
+                <p class="small muted">Productivity new-tab extension with quick tasks, GitHub contribution heatmap, weather, and local custom themes.</p>
+              </div>
+            </a>
+
+            <a
+              href="https://jorhatambulance.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sq-card"
+              data-category="users"
+              data-reveal
+            >
+              <div class="sq-thumb">
+                <img src="jorhat.png" alt="RS Ambulance Service Portal website" width="600" height="400" loading="lazy" />
+              </div>
+              <div class="sq-body">
+                <div class="sq-card-head">
+                  <h3>RS Ambulance Portal</h3>
+                  <span class="sq-tag">Production Web &middot; Live Service</span>
+                </div>
+                <p class="small muted">Fast, SEO-structured static portal serving real emergency medical transport requests in Jorhat, Assam.</p>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sq-card"
+              data-category="ai"
+              data-reveal
+            >
+              <div class="sq-thumb">
+                <img src="telegram.png" alt="Telegram PC Remote bot preview" width="600" height="400" loading="lazy" />
+              </div>
+              <div class="sq-body">
+                <div class="sq-card-head">
+                  <h3>Telegram PC Remote &amp; AI Tools</h3>
+                  <span class="sq-tag">AI-Assisted &amp; Automation</span>
+                </div>
+                <p class="small muted">Python remote Windows controller alongside AI-assisted utilities like Windhawk AI Text Assistant (PR #7469) and Auto-Form-Solver.</p>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: EDUCATION, SKILLS & CERTIFICATIONS (SIDE FACTS + WIDE DETAILS) -->
+      <!-- SECTION 4: EDUCATION, SKILLS & CERTIFICATIONS (CLEAN & BALANCED) -->
       <section class="section about-section" id="about">
         <div class="wrap">
-          <div class="about-top" data-reveal>
-            <h2 class="head">Background &amp; craft</h2>
-            <p class="lead">
-              Focused on full-stack web engineering with the MERN stack and TypeScript, backed by merged open-source contributions and strong fundamentals in C++, Data Structures, and DBMS.
+          <div class="section-head" data-reveal>
+            <h2 class="head">Background, skills &amp; certificates</h2>
+            <p class="lead muted">
+              Strong foundation in C++, Data Structures, DBMS, and full-stack TypeScript development.
             </p>
           </div>
 
-          <div class="about-grid" data-reveal>
-            <div class="facts-col">
-              <div class="fact-item">
-                <span class="small muted">Education</span>
-                <strong>MCA &middot; Tezpur University</strong>
-                <span class="small muted">CGPA: 8.34 / 10 (2025&ndash;2027)</span>
-              </div>
-              <div class="fact-item">
-                <span class="small muted">Undergraduate</span>
-                <strong>BCA &middot; Pandu College</strong>
-                <span class="small muted">2021 &ndash; 2024</span>
-              </div>
-              <div class="fact-item">
-                <span class="small muted">Schooling</span>
-                <strong>Higher Secondary (Science)</strong>
-                <span class="small muted">Vivekananda Kendra Vidyalaya (2019&ndash;2021)</span>
-              </div>
-              <div class="fact-item">
-                <span class="small muted">Problem Solving</span>
-                <strong>130+ LeetCode Problems</strong>
-                <span class="small muted">Arrays, trees, graphs &amp; DP</span>
-              </div>
+          <div class="about-columns" data-reveal>
+            <div class="edu-block">
+              <h3 class="sub-heading">Education &amp; Problem Solving</h3>
+              <ul class="edu-list">
+                <li>
+                  <strong>Tezpur University</strong>
+                  <span>Master of Computer Applications (MCA) &middot; CGPA: 8.34 / 10</span>
+                  <span class="small muted">2025 &ndash; 2027 (Expected)</span>
+                </li>
+                <li>
+                  <strong>Pandu College</strong>
+                  <span>Bachelor of Computer Applications (BCA)</span>
+                  <span class="small muted">2021 &ndash; 2024</span>
+                </li>
+                <li>
+                  <strong>Vivekananda Kendra Vidyalaya</strong>
+                  <span>Higher Secondary (Science)</span>
+                  <span class="small muted">2019 &ndash; 2021</span>
+                </li>
+                <li>
+                  <strong>LeetCode Problem Solving</strong>
+                  <span>130+ DSA problems solved across arrays, trees, graphs, and dynamic programming.</span>
+                </li>
+              </ul>
             </div>
 
-            <div class="skills-col">
-              <div class="skill-group">
-                <h3>Languages</h3>
-                <p>C++, JavaScript (ES6+), TypeScript, HTML5, CSS3</p>
-              </div>
-              <div class="skill-group">
-                <h3>Web &amp; Mobile</h3>
-                <p>React.js, React Native, Expo, Node.js, Express.js, RESTful APIs, JWT, Tailwind CSS</p>
-              </div>
-              <div class="skill-group">
-                <h3>Databases</h3>
-                <p>MongoDB, Mongoose, MySQL, Supabase, AsyncStorage</p>
-              </div>
-              <div class="skill-group">
-                <h3>Core CS</h3>
-                <p>Data Structures &amp; Algorithms, OOP, DBMS, Operating Systems, Computer Networks</p>
-              </div>
-              <div class="skill-group">
-                <h3>Tools</h3>
-                <p>Git, GitHub, GitHub Actions, Postman, Vercel, Render</p>
+            <div class="skills-block">
+              <h3 class="sub-heading">Technical Skills</h3>
+              <div class="skill-categories">
+                <div class="skill-cat">
+                  <span class="skill-cat-label">Languages</span>
+                  <div class="skill-pills">
+                    <span>C++</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span>
+                  </div>
+                </div>
+                <div class="skill-cat">
+                  <span class="skill-cat-label">Web &amp; Mobile</span>
+                  <div class="skill-pills">
+                    <span>React.js</span><span>React Native</span><span>Expo</span><span>Node.js</span><span>Express.js</span><span>RESTful APIs</span><span>JWT</span><span>Tailwind CSS</span>
+                  </div>
+                </div>
+                <div class="skill-cat">
+                  <span class="skill-cat-label">Databases</span>
+                  <div class="skill-pills">
+                    <span>MongoDB</span><span>Mongoose</span><span>MySQL</span><span>Supabase</span><span>AsyncStorage</span>
+                  </div>
+                </div>
+                <div class="skill-cat">
+                  <span class="skill-cat-label">Core CS &amp; Tools</span>
+                  <div class="skill-pills">
+                    <span>DSA</span><span>OOP</span><span>DBMS</span><span>OS</span><span>CN</span><span>Git</span><span>GitHub Actions</span><span>Postman</span><span>Vercel</span><span>Render</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Certifications gallery -->
-          <div class="certs-strip" data-reveal>
-            <h3 class="certs-heading">Certifications</h3>
+          <div class="certs-wrap" data-reveal>
+            <h3 class="sub-heading">Certifications</h3>
             <div class="certs-row">
-              <a href="certificates/certificate3.jpg" target="_blank" rel="noopener noreferrer" class="cert-item">
+              <a href="certificates/certificate3.jpg" target="_blank" rel="noopener noreferrer" class="cert-card">
                 <img src="certificates/certificate3.jpg" alt="Apna College DSA in C++ Sigma 7 Certificate" width="420" height="300" loading="lazy" />
                 <span class="small">DSA in C++ (Sigma 7), Apna College</span>
               </a>
-              <a href="certificates/certificate2.jpg" target="_blank" rel="noopener noreferrer" class="cert-item">
-                <img src="certificates/certificate2.jpg" alt="Apna College Full-Stack Web Development Delta Certificate" width="420" height="300" loading="lazy" />
+              <a href="certificates/certificate2.jpg" target="_blank" rel="noopener noreferrer" class="cert-card">
+                <img src="certificates/certificate2.jpg" alt="Apna College Full-Stack Web Development Sigma 7 Certificate" width="420" height="300" loading="lazy" />
                 <span class="small">Full-Stack Web Development, Apna College</span>
               </a>
-              <a href="certificates/certificate1.jpg" target="_blank" rel="noopener noreferrer" class="cert-item">
+              <a href="certificates/certificate1.jpg" target="_blank" rel="noopener noreferrer" class="cert-card">
                 <img src="certificates/certificate1.jpg" alt="Apna College Alpha DSA with Java Certificate" width="420" height="300" loading="lazy" />
                 <span class="small">Alpha (DSA with Java), Apna College</span>
               </a>
-              <a href="certificates/certificate4.jpg" target="_blank" rel="noopener noreferrer" class="cert-item">
+              <a href="certificates/certificate4.jpg" target="_blank" rel="noopener noreferrer" class="cert-card">
                 <img src="certificates/certificate4.jpg" alt="GeeksforGeeks Git Skill Up Certificate" width="420" height="300" loading="lazy" />
                 <span class="small">Git Skill Up, GeeksforGeeks</span>
               </a>
@@ -697,16 +706,17 @@
         </div>
       </section>
 
-      <!-- SECTION 5: CONTACT (3-COLUMN CALM CLOSING BAND) -->
+      <!-- SECTION 5: CONTACT (SIMPLE 2-COLUMN LAYOUT) -->
       <section class="section contact-section" id="contact">
         <div class="wrap">
-          <div class="contact-band" data-reveal>
-            <div class="contact-intro">
+          <div class="contact-grid" data-reveal>
+            <div class="contact-info">
               <h2 class="head">Let&rsquo;s connect</h2>
-              <p class="lead">
+              <p class="lead muted">
                 Looking for a winter software development internship and open to thoughtful full-stack or mobile engineering collaborations.
               </p>
-              <div class="contact-details">
+
+              <div class="contact-items">
                 <p>
                   <span class="small muted">Email</span><br />
                   <a href="mailto:narayanchetri.dev@gmail.com" class="link-plain">narayanchetri.dev@gmail.com</a>
@@ -716,7 +726,11 @@
                   <a href="tel:+916000769289" class="link-plain">+91 6000769289</a>
                 </p>
                 <p>
-                  <span class="small muted">Elsewhere</span><br />
+                  <span class="small muted">Location</span><br />
+                  <span>Tezpur, Assam, India</span>
+                </p>
+                <p>
+                  <span class="small muted">Profiles</span><br />
                   <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener noreferrer" class="link-plain">GitHub</a> &middot;
                   <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener noreferrer" class="link-plain">LinkedIn</a> &middot;
                   <a href="https://www.instagram.com/narayanchetri.dev" target="_blank" rel="noopener noreferrer" class="link-plain">Instagram</a>
@@ -724,30 +738,20 @@
               </div>
             </div>
 
-            <figure class="contact-photo">
-              <img
-                src="https://picsum.photos/id/11/800/1000"
-                alt="Misty green valley and river representing the calm landscape of Assam"
-                width="400"
-                height="500"
-                loading="lazy"
-              />
-              <figcaption class="small muted">Tezpur, Assam, India</figcaption>
-            </figure>
-
             <form id="contactform" class="contact-form">
               <input type="hidden" name="access_key" value="77afba8f-5f47-4ed0-82c1-1f7d86012ccb" />
               <input type="hidden" name="subject" value="New message from portfolio site" />
               <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
 
-              <div class="form-field">
-                <label for="name" class="small">Name</label>
-                <input type="text" name="name" id="name" class="field" placeholder="Your name" required />
-              </div>
-
-              <div class="form-field">
-                <label for="email" class="small">Email</label>
-                <input type="email" name="email" id="email" class="field" placeholder="you@example.com" required />
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name" class="small">Name</label>
+                  <input type="text" name="name" id="name" class="field" placeholder="Your name" required />
+                </div>
+                <div class="form-field">
+                  <label for="email" class="small">Email</label>
+                  <input type="email" name="email" id="email" class="field" placeholder="you@example.com" required />
+                </div>
               </div>
 
               <div class="form-field">
@@ -773,10 +777,10 @@
           <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a>
           <a href="mailto:narayanchetri.dev@gmail.com" class="link">Email</a>
         </div>
-        <span class="muted">&copy; <span id="footerYear">2026</span> &middot; Photo: Paul Jarvis (Unsplash)</span>
+        <span class="muted">&copy; <span id="footerYear">2026</span> Narayan Chetri</span>
       </div>
     </footer>
 
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
   </body>
 </html>
