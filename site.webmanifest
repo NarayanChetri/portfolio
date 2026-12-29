@@ -1,0 +1,16 @@
+{
+  "name": "Narayan Chetri — Software Developer",
+  "short_name": "Narayan Chetri",
+  "description": "Portfolio of Narayan Chetri, MCA student at Tezpur University and software developer building full-stack, mobile, and open-source software.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F6F1E9",
+  "theme_color": "#1F4E5A",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

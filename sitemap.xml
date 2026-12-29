@@ -1,8 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://narayanchetri.dev/</loc>
-    <lastmod>2025-10-25</lastmod> 
+    <loc>https://narayanchetri.tech/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://narayanchetri.tech/og-image.jpg</image:loc>
+      <image:title>Narayan Chetri — Software Developer &amp; MCA Student</image:title>
+      <image:caption>Portfolio of Narayan Chetri, MCA student at Tezpur University and full-stack, Android, and open-source developer.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://narayanchetri.tech/hero-portrait.webp</image:loc>
+      <image:title>Narayan Chetri Portrait</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://narayanchetri.tech/My_Resume.pdf</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
