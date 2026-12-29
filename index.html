@@ -3,8 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Narayan Chetri | Portfolio</title>
-    <meta name="description" content="Welcome to my portfolio. Explore my projects, skills, and resume.">
+    <title>Narayan Chetri</title>
+    <meta
+      name="description"
+      content="Narayan Chetri — MCA student & software developer at Tezpur University who enjoys building useful software, exploring new technologies, and contributing to open source."
+    />
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RL436L9NNG"></script>
@@ -14,670 +17,1214 @@
       gtag('js', new Date());
       gtag('config', 'G-RL436L9NNG');
     </script>
+
     <link rel="canonical" href="https://narayanchetri.tech/" />
-    <link rel="icon" href="icons8-avatar-48.png"/>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=25" />
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        var savedTheme = localStorage.getItem('nc-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    
-    <div class="custom-cursor" id="customCursor">
-      <span class="custom-cursor-text">View</span>
-      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Gentle nature atmosphere layered across the entire page (leaves + 1 dragonfly) -->
+    <div class="nature-stage" id="natureStage" aria-hidden="true">
+      <div class="leaf-layer" id="leafLayer"></div>
+      <svg class="dragonfly-layer" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+        <g class="dragonfly dragonfly-a">
+          <line class="df-body-line" x1="-16" y1="0" x2="11" y2="0" stroke-width="1.5" stroke-linecap="round" />
+          <circle class="df-head-dot" cx="12" cy="0" r="2.1" />
+          <ellipse class="df-wing df-wing-top" cx="2" cy="-8" rx="10" ry="2.8" transform="rotate(-22 2 -8)" />
+          <ellipse class="df-wing df-wing-bot" cx="0" cy="8" rx="9" ry="2.5" transform="rotate(24 0 8)" />
+        </g>
+      </svg>
     </div>
 
-    <main>
-      <div class="bg-grid"></div>
-
-      <div class="bg-ambient" aria-hidden="true">
-        <span class="orb"></span>
-        <span class="orb"></span>
-        <span class="orb"></span>
-        <span class="orb"></span>
-        <span class="orb"></span>
-        <span class="orb"></span>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="#hero" aria-label="Narayan Chetri — Home">
+          <img src="favicon.png" alt="" width="28" height="28" class="wordmark-avatar" />
+          <span>NC</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#projects" class="nav-link"><span>Projects</span></a>
+          <a href="#open-source" class="nav-link"><span>Open Source</span></a>
+          <a href="#side-quests" class="nav-link"><span>Side Quests</span></a>
+          <a href="#about" class="nav-link"><span>About</span></a>
+          <a href="#contact" class="nav-link"><span>Contact</span></a>
+        </nav>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          data-theme-toggle
+          aria-label="Switch to dark mode"
+        >
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="theme-label sr-only" id="themeLabel">Dark mode</span>
+        </button>
       </div>
+    </header>
 
-      <div class="nav-glow" aria-hidden="true">
-        <span class="nav-glow-orb nav-glow-1"></span>
-        <span class="nav-glow-orb nav-glow-2"></span>
-        <span class="nav-glow-orb nav-glow-3"></span>
-      </div>
-
-      <nav class="nav">
-        <div class="nav-greeting" id="navGreeting">
-          <span class="nav-greeting-icon-wrap" id="navGreetingIcon"></span>
-          <span id="navGreetingText">Good Evening</span>
-        </div>
-        <div class="nav-links">
-          <a href="#hero-fixed" class="active nav-item">Home</a>
-          <a href="#about" class="nav-item">ABOUT</a>
-          <a href="#projects" class="nav-item">PROJECTS</a>
-          <a href="#contact" class="nav-item">CONTACT</a>
-        </div>
-      </nav>
-
-      <div class="hero-fixed" id="hero-fixed">
-        <header class="header"></header>
-
-        <div class="social-rail" data-entrance="social-rail">
-          <span class="rail-line"></span>
-          <a href="https://github.com/NarayanChetri" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-          <a href="www.linkedin.com/in/narayan-chetri" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="https://www.instagram.com/narayanchetri.dev" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        </div>
-
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="headline-wrap" data-entrance="headline">
-              <svg class="spark-mark" viewBox="0 0 40 30" width="30" height="22" aria-hidden="true">
-                <path d="M6 22 L2 28" stroke="#e5342e" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M14 18 L11 26" stroke="#e5342e" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M22 16 L21 25" stroke="#e5342e" stroke-width="2.5" stroke-linecap="round" />
-              </svg>
-              <h1 class="headline">
-                <span class="line line-red">
-                  I AM
-                  <svg class="crown-mark" viewBox="0 0 60 40" width="40" height="28" aria-hidden="true">
-                    <path d="M4 34 L9 10 L20 22 L30 4 L40 22 L51 10 L56 34 Z" fill="none" stroke="#e5342e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-                  </svg>
-                </span>
-                <span class="line line-white">A FULL STACK DEVELOPER</span>
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <button
+          type="button"
+          class="theme-toggle mobile-theme-toggle"
+          data-theme-toggle
+          aria-label="Switch to dark mode"
+        >
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="sr-only">Toggle theme</span>
+        </button>
+        <div class="wrap hero-main">
+          <div class="hero-grid">
+            <div class="hero-text">
+              <h1 class="hero-title lines">
+                <span class="line"><span data-line style="--i:0">Hi, I&rsquo;m Narayan Chetri.</span></span>
               </h1>
-              <span class="tape" aria-hidden="true"></span>
-            </div>
-
-            <p class="tagline" data-entrance="tagline">
-              I'm a <strong>MCA Student</strong> at Tezpur University, Learning DSA and Full-Stack Development
-            </p>
-
-            <div class="cta-row" data-entrance="cta">
-              <a href="My_Resume.pdf" download="Narayan Chetri Resume" class="btn-outline">View My Resume<i class="fa-solid fa-arrow-right"></i></a>
-              <span class="handwritten">Let's work together!</span>
-            </div>
-
-            <div class="hero-stats" data-entrance="stats">
-              <div class="hero-stat">
-                <span class="hero-stat-icon">
-                  <svg viewBox="0 0 640 512" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L514.7 256 428.1 342.6c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l109.3-109.3c12.5-12.5 12.5-32.8 0-45.3L473.4 121.3zM168.6 121.3c-12.5-12.5-32.8-12.5-45.3 0L14 230.7c-12.5 12.5-12.5 32.8 0 45.3l109.3 109.3c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L82.7 256l86.6-86.6c12.5-12.5 12.5-32.8 0-45.3z"/>
+              <p class="hero-subtitle" data-rise style="--i:1">
+                MCA student &amp; software developer.
+              </p>
+              <p class="lead hero-lead" data-rise style="--i:2">
+                I&rsquo;m a student at Tezpur University who enjoys building useful software, exploring new technologies, and contributing to open source.
+              </p>
+              <div class="hero-pills" data-rise style="--i:3" aria-label="Focus areas">
+                <span>Full-stack development</span>
+                <span>Android development</span>
+                <span>Open source</span>
+              </div>
+              <div class="hero-actions" data-rise style="--i:4">
+                <a href="My_Resume.pdf" target="_blank" rel="noopener noreferrer" class="button">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
                   </svg>
-                </span>
-                <h3 class="hero-stat-number">+100</h3>
-                <p class="hero-stat-label">DSA Problems</p>
-              </div>
-              <span class="hero-stat-divider"></span>
-              <div class="hero-stat">
-                <span class="hero-stat-icon">
-                  <svg viewBox="0 0 512 512" width="17" height="17" fill="currentColor" aria-hidden="true">
-                    <path d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.6-88.5c18.5-31.1 50.8-51.4 87.1-54.8L270.7 97.4C333.5 28.2 422.3 0 512 0c0 89.7-28.2 178.5-97.4 241.3l-11.2 127.7c-3.4 36.3-23.7 68.6-54.8 87.1L260.1 508.7c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.3-12.1-20.9l0-105.8c-13.3 4.8-24.9 8.8-33.8 11.8c-11.4 3.8-23.7 .8-32.2-7.7l-1.3-1.3zM384 128a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/>
+                  <span>View My Resume</span>
+                </a>
+                <a href="#contact" class="button-secondary">
+                  <span>Get in touch</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
                   </svg>
-                </span>
-                <h3 class="hero-stat-number">+15</h3>
-                <p class="hero-stat-label">Projects Built</p>
-              </div>
-              <span class="hero-stat-divider"></span>
-              <div class="hero-stat">
-                <span class="hero-stat-icon">
-                  <svg viewBox="0 0 512 512" width="17" height="17" fill="currentColor" aria-hidden="true">
-                    <path d="M88 0C74.7 0 64 10.7 64 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C120.5 112.3 128 118.9 128 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C119.5 47.7 112 41.1 112 24c0-13.3-10.7-24-24-24zM32 192c-17.7 0-32 14.3-32 32V352c0 53 43 96 96 96h160c53 0 96-43 96-96h32c44.2 0 80-35.8 80-80s-35.8-80-80-80H32zm352 64h32c8.8 0 16 7.2 16 16s-7.2 16-16 16H384V256zM224 24c0-13.3-10.7-24-24-24s-24 10.7-24 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C232.5 112.3 240 118.9 240 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C231.5 47.7 224 41.1 224 24zm88 0c-13.3 0-24 10.7-24 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C344.5 112.3 352 118.9 352 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C343.5 47.7 336 41.1 336 24c0-13.3-10.7-24-24-24zM32 480c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H32z"/>
-                  </svg>
-                </span>
-                <h3 class="hero-stat-number">+4</h3>
-                <p class="hero-stat-label">Years of Learning</p>
+                </a>
               </div>
             </div>
+
+            <figure class="hero-portrait-wrap" data-rise style="--i:2">
+              <div class="hero-portrait-stage">
+                <svg
+                  class="hero-portrait-backdrop"
+                  viewBox="0 0 490 460"
+                  aria-hidden="true"
+                >
+                  <!-- Organic sage pebble blob behind portrait -->
+                  <path
+                    class="portrait-blob"
+                    d="M104 166 C168 92, 304 68, 366 138 C426 206, 404 334, 294 374 C178 416, 48 380, 26 284 C10 218, 56 220, 104 166 Z"
+                  />
+                </svg>
+
+                <!-- GPU-composited accent layers for jitter-free motion -->
+                <svg
+                  class="portrait-rays"
+                  viewBox="336 46 94 94"
+                  aria-hidden="true"
+                >
+                  <g stroke-linecap="round" stroke-width="5" fill="none">
+                    <line x1="342" y1="88" x2="356" y2="52" />
+                    <line x1="370" y1="104" x2="400" y2="74" />
+                    <line x1="386" y1="134" x2="424" y2="122" />
+                  </g>
+                </svg>
+                <span class="portrait-dot portrait-dot-warm" aria-hidden="true"></span>
+                <span class="portrait-dot portrait-dot-muted" aria-hidden="true"></span>
+
+                <img
+                  src="hero-portrait.webp"
+                  alt="Narayan Chetri in a dark navy shirt with arms crossed"
+                  class="hero-portrait-img"
+                  width="673"
+                  height="920"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </figure>
           </div>
 
-          <div class="hero-photo">
-            <div class="hero-photo-wrapper" data-entrance="photo">
-              <img src="profile.png" alt="Narayan Chetri" id="heroProfileImg" />
-              <div class="hero-photo-shimmer"></div>
+          <div class="hero-highlights" data-rise style="--i:4">
+            <div class="hero-stat-item">
+              <strong>40+ GitHub Stars</strong>
+              <span class="small muted">ROSE Android File Manager</span>
             </div>
-            <div class="floating-chip chip-1" data-entrance="chip-1"><i class="fa-brands fa-android"></i>Android</div>
-            <div class="floating-chip chip-2" data-entrance="chip-2"><i class="fa-brands fa-react"></i>React</div>
-            <div class="floating-chip chip-3" data-entrance="chip-3"><i class="fa-brands fa-github"></i>Open Source</div>
-          </div>
-        </section>
-      </div>
-
-      <div class="hero-spacer"></div>
-
-      <section class="about" id="about">
-        <div class="about-deco" aria-hidden="true">
-          <span class="deco-glow deco-glow-a"></span>
-          <span class="deco-glow deco-glow-b"></span>
-          <span class="deco-corner deco-corner-tl"></span>
-          <span class="deco-corner deco-corner-br"></span>
-          <span class="deco-rail deco-rail-left"><i></i><i></i><i></i></span>
-          <span class="deco-rail deco-rail-right"><i></i><i></i><i></i></span>
-        </div>
-        
-        <div class="about-container">
-          <div class="about-heading" data-anim>
-            <h2 class="about-title-simple">Skills &amp; <span class="text-red">Certifications</span></h2>
-          </div>
-
-          <div class="skills-block">
-            <span class="about-eyebrow">// SKILLS</span>
-            <div class="skills-grid">
-              <div class="skill-card" data-anim>
-                <h3>Frontend</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag"><i class="fa-brands fa-html5 icon-html"></i>HTML5</span>
-                  <span class="skill-tag"><i class="fa-brands fa-css3-alt icon-css"></i>CSS3</span>
-                  <span class="skill-tag"><i class="fa-brands fa-js icon-js"></i>JavaScript</span>
-                  <span class="skill-tag"><i class="fa-brands fa-react icon-react"></i>React</span>
-                </div>
-              </div>
-
-              <div class="skill-card" data-anim>
-                <h3>Backend &amp; Languages</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag"><i class="fa-brands fa-node-js icon-node"></i>Node.js</span>
-                  <span class="skill-tag"><i class="fa-solid fa-server icon-express"></i>Express</span>
-                  <span class="skill-tag"><i class="fa-solid fa-layer-group icon-django"></i>Django</span>
-                  <span class="skill-tag"><i class="fa-brands fa-python icon-python"></i>Python</span>
-                  <span class="skill-tag"><i class="fa-solid fa-code icon-cpp"></i>C++</span>
-                </div>
-              </div>
-
-              <div class="skill-card" data-anim>
-                <h3>Databases</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag"><i class="fa-solid fa-database icon-mongo"></i>MongoDB</span>
-                  <span class="skill-tag"><i class="fa-solid fa-database icon-sqlite"></i>SQL</span>
-                </div>
-              </div>
-
-              <div class="skill-card" data-anim>
-                <h3>Tools &amp; Environment</h3>
-                <div class="skill-tags">
-                  <span class="skill-tag"><i class="fa-brands fa-git-alt icon-git"></i>Git</span>
-                  <span class="skill-tag"><i class="fa-brands fa-github icon-github"></i>GitHub</span>
-                  <span class="skill-tag"><i class="fa-solid fa-code icon-vscode"></i>VS Code</span>
-                  <span class="skill-tag"><i class="fa-brands fa-linux icon-linux"></i>Linux</span>
-                </div>
-              </div>
+            <div class="hero-stat-item">
+              <strong>5 Merged PRs</strong>
+              <span class="small muted">NextPlayer &amp; Windhawk Mods</span>
             </div>
-          </div>
-
-          <div class="certs-block">
-            <span class="about-eyebrow">// CERTIFICATIONS</span>
-            <div class="certs-grid">
-              <a href="certificates/certificate1.jpg" target="_blank" rel="noopener" class="cert-card" data-anim>
-                <img src="certificates/certificate1.jpg" alt="Git Skill Up" />
-                <div class="cert-overlay"></div>
-                <span class="cert-index">01</span>
-              </a>
-              <a href="certificates/certificate2.jpg" target="_blank" rel="noopener" class="cert-card" data-anim>
-                <img src="certificates/certificate2.jpg" alt="Delta Full Stack" />
-                <div class="cert-overlay"></div>
-                <span class="cert-index">02</span>
-              </a>
-              <a href="certificates/certificate3.jpg" target="_blank" rel="noopener" class="cert-card" data-anim>
-                <img src="certificates/certificate3.jpg" alt="Alpha DSA with Java" />
-                <div class="cert-overlay"></div>
-                <span class="cert-index">03</span>
-              </a>
-              <a href="certificates/certificate4.jpg" target="_blank" rel="noopener" class="cert-card" data-anim>
-                <img src="certificates/certificate4.jpg" alt="C++ DSA" />
-                <div class="cert-overlay"></div>
-                <span class="cert-index">04</span>
-              </a>
+            <div class="hero-stat-item">
+              <strong>1,400+ Users</strong>
+              <span class="small muted">4.46/5 rated Windows utility</span>
+            </div>
+            <div class="hero-stat-item">
+              <strong>130+ DSA</strong>
+              <span class="small muted">LeetCode problems solved</span>
             </div>
           </div>
         </div>
+
+        <svg class="section-hills" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true">
+          <path class="hill-back" d="M0 66 Q 280 22 580 56 T 1120 44 T 1440 62 L 1440 96 L 0 96 Z" />
+          <path class="hill-front" d="M0 84 Q 380 50 740 78 T 1440 68 L 1440 96 L 0 96 Z" />
+        </svg>
       </section>
 
-      <section class="projects" id="projects">
-        <div class="projects-layout">
-          
-          <div class="projects-heading-side" data-anim>
-            <span class="about-eyebrow">// PROJECTS</span>
-            <h2 class="about-title-simple">MY <span class="text-red">PROJECTS</span></h2>
+      <!-- SECTION 1: SELECTED RESUME PROJECTS (LARGER VISUAL CAROUSELS + COMPACT STICKY DESCRIPTION) -->
+      <section class="section projects-section" id="projects">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="head">Selected projects</h2>
+            <p class="lead muted">
+              Core engineering projects from my resume, built end to end and deployed for real use.
+            </p>
           </div>
 
-          <!-- DESKTOP LAYOUT (Hidden on mobile) -->
           <div class="projects-desktop">
             <div class="proj-content-wrapper">
-              
               <div class="proj-cards-column">
-                <div id="card1" class="proj-card card-pink" data-index="01" data-link="https://github.com/NarayanChetri/ROSE">
-                  <div class="card-top">
-                    <h3>ROSE — A modern, lightweight, fast and powerful file manager</h3>
-                    <i class="fa-solid fa-arrow-right"></i>
+                <!-- Card 1: Veggity Carousel (4 real screenshots) -->
+                <div class="proj-card card-sage" data-proj-index="0" data-reveal>
+                  <div class="proj-card-head">
+                    <h3>Veggity Marketplace</h3>
+                    <a
+                      href="https://veggity.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-visit-link"
+                    >
+                      Live Demo &rarr;
+                    </a>
                   </div>
-                  <div class="image-stack">
-                    <img src="1.jpg" alt="App screen 1" class="img left" />
-                    <img src="2.jpg" alt="App screen 2" class="img center" />
-                    <img src="3.jpg" alt="App screen 3" class="img right" />
+
+                  <div class="proj-carousel" data-carousel tabindex="0" aria-label="Veggity project screenshots">
+                    <div class="carousel-stage">
+                      <img src="veggity1.png" alt="Veggity hyperlocal vegetable marketplace proximity discovery" class="carousel-img is-active" width="900" height="620" data-caption="Radius discovery &amp; OpenStreetMap location filter" />
+                      <img src="veggity2.png" alt="Veggity surplus produce listing form with shelf life and Cloudinary upload" class="carousel-img" width="900" height="620" data-caption="Seller produce listing &amp; perishable shelf-life cap" />
+                      <img src="veggity3.png" alt="Veggity produce detail modal with grower ratings and delivery notes" class="carousel-img" width="900" height="620" data-caption="Produce detail modal &amp; verified grower rating" />
+                      <img src="veggity4.png" alt="Veggity login screen for local buyers and growers" class="carousel-img" width="900" height="620" data-caption="Multi-role JWT &amp; OTP authentication view" />
+                    </div>
+                    <div class="carousel-bar">
+                      <span class="carousel-caption small muted" data-carousel-caption>Radius discovery &amp; OpenStreetMap location filter</span>
+                      <div class="carousel-controls">
+                        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous Veggity screenshot">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="15 18 9 12 15 6" />
+                          </svg>
+                        </button>
+                        <span class="carousel-count small" data-carousel-count>1 / 4</span>
+                        <button type="button" class="carousel-btn" data-carousel-next aria-label="Next Veggity screenshot">
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div id="card2" class="proj-card card-blue" data-index="02" data-link="https://jorhatambulance.com">
-                  <div class="card-top">
-                    <h3>RS Ambulance Service Portal — High-performance static website</h3>
-                    <i class="fa-solid fa-arrow-right"></i>
+                <!-- Card 2: OFFDP Interactive Workflow Walkthrough (Left Card) -->
+                <div class="proj-card card-moss" data-proj-index="1" data-reveal>
+                  <div class="proj-card-head">
+                    <h3>OFFDP Field Platform</h3>
+                    <a
+                      href="https://github.com/NarayanChetri/OFFDP"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-visit-link"
+                    >
+                      GitHub &rarr;
+                    </a>
                   </div>
-                  <div class="card-img-wrap">
-                    <img src="jorhat.png" alt="Ambulance Service">
+
+                  <div class="offdp-walkthrough-box" data-offdp-walkthrough>
+                    <div class="offdp-walk-top">
+                      <span class="offdp-walk-label">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                          <path d="M12 18h.01" />
+                        </svg>
+                        <span>Mobile Interface Walkthrough</span>
+                      </span>
+                      <span class="offdp-screen-count" data-offdp-count>1 / 5 Screens</span>
+                    </div>
+
+                    <div class="offdp-walk-split">
+                      <div class="offdp-phone-stage">
+                        <div class="offdp-phone-peek" aria-hidden="true">
+                          <img src="offdp2.jpg" alt="" />
+                        </div>
+                        <div class="offdp-phone-frame">
+                          <img src="offdp.jpg" alt="OFFDP Offline-First Launch screen" class="offdp-screen-img is-active" width="320" height="680" />
+                          <img src="offdp2.jpg" alt="OFFDP Role-Based Login screen" class="offdp-screen-img" width="320" height="680" />
+                          <img src="offdp3.jpg" alt="OFFDP Field Worker Hub dashboard" class="offdp-screen-img" width="320" height="680" />
+                          <img src="offdp4.jpg" alt="OFFDP Cloud Sync Queue" class="offdp-screen-img" width="320" height="680" />
+                          <img src="offdp5.jpg" alt="OFFDP GPS Household Survey Form" class="offdp-screen-img" width="320" height="680" />
+                        </div>
+                      </div>
+
+                      <div class="offdp-screen-menu">
+                        <span class="offdp-menu-eyebrow">SELECT WORKFLOW SCREEN</span>
+                        <div class="offdp-screen-list" role="tablist" aria-label="OFFDP workflow screens">
+                          <button type="button" class="offdp-step-btn is-active" role="tab" aria-selected="true" data-offdp-step="0" data-title="Offline-First Launch" data-caption="Branded offline-first entry screen built for low-connectivity field teams.">
+                            <span class="offdp-step-num">01</span>
+                            <span class="offdp-step-text">
+                              <strong>Offline-First Launch</strong>
+                              <span>Collect &middot; Store &middot; Sync</span>
+                            </span>
+                            <span class="offdp-step-chevron" aria-hidden="true">&rsaquo;</span>
+                          </button>
+
+                          <button type="button" class="offdp-step-btn" role="tab" aria-selected="false" data-offdp-step="1" data-title="RBAC Offline Login" data-caption="Supervisor and Field Worker authentication backed by hashed offline credentials.">
+                            <span class="offdp-step-num">02</span>
+                            <span class="offdp-step-text">
+                              <strong>RBAC Offline Login</strong>
+                              <span>Role Auth &middot; Cached Hash</span>
+                            </span>
+                            <span class="offdp-step-chevron" aria-hidden="true">&rsaquo;</span>
+                          </button>
+
+                          <button type="button" class="offdp-step-btn" role="tab" aria-selected="false" data-offdp-step="2" data-title="Field Worker Hub" data-caption="Live count of saved household drafts, queued sync records, and submission status.">
+                            <span class="offdp-step-num">03</span>
+                            <span class="offdp-step-text">
+                              <strong>Field Worker Hub</strong>
+                              <span>Surveys &middot; Queue Status</span>
+                            </span>
+                            <span class="offdp-step-chevron" aria-hidden="true">&rsaquo;</span>
+                          </button>
+
+                          <button type="button" class="offdp-step-btn" role="tab" aria-selected="false" data-offdp-step="3" data-title="Cloud Synchronization" data-caption="15-second delta sync queue with NetInfo Wi-Fi-only switch and conflict-safe versioning.">
+                            <span class="offdp-step-num">04</span>
+                            <span class="offdp-step-text">
+                              <strong>Cloud Synchronization</strong>
+                              <span>Delta Queue &middot; Wi-Fi Sync</span>
+                            </span>
+                            <span class="offdp-step-chevron" aria-hidden="true">&rsaquo;</span>
+                          </button>
+
+                          <button type="button" class="offdp-step-btn" role="tab" aria-selected="false" data-offdp-step="4" data-title="GPS Census Form" data-caption="Household form capturing GPS lock, field photos, and local 12-digit Aadhaar validation.">
+                            <span class="offdp-step-num">05</span>
+                            <span class="offdp-step-text">
+                              <strong>GPS Census Form</strong>
+                              <span>Locality &middot; Aadhaar Check</span>
+                            </span>
+                            <span class="offdp-step-chevron" aria-hidden="true">&rsaquo;</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p class="offdp-walk-caption" data-offdp-caption>
+                      <strong>Offline-First Launch:</strong> Branded offline-first entry screen built for low-connectivity field teams.
+                    </p>
                   </div>
                 </div>
 
-                <div id="card3" class="proj-card card-dark" data-index="03" data-link="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot">
-                  <div class="card-top">
-                    <h3>TELEGRAM PC REMOTE — Monitor and manage your PC remotely</h3>
-                    <i class="fa-solid fa-arrow-right"></i>
+                <!-- Card 3: Jorhat Ambulance Client Website -->
+                <div class="proj-card card-sage" data-proj-index="2" data-reveal>
+                  <div class="proj-card-head">
+                    <h3>Jorhat Ambulance</h3>
+                    <a
+                      href="https://jorhatambulance.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-visit-link"
+                    >
+                      Live Site &rarr;
+                    </a>
                   </div>
-                  <div class="card-img-wrap">
-                    <img src="telegram.png" alt="Telegram Bot">
-                  </div>
-                </div>
 
-                <div id="card4" class="proj-card card-orange" data-index="04" data-link="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/">
-                  <div class="card-top">
-                    <h3>The Developer Theme — Productivity-focused browser new tab</h3>
-                    <i class="fa-solid fa-arrow-right"></i>
-                  </div>
-                  <div class="card-img-wrap">
-                    <img src="theme.webp" alt="Developer Theme">
+                  <div class="proj-preview">
+                    <div class="preview-stage">
+                      <img
+                        src="jorhat.png"
+                        alt="Jorhat Ambulance 24/7 emergency booking website preview"
+                        class="preview-img"
+                        width="1378"
+                        height="948"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="preview-bar">
+                      <span class="carousel-caption small muted">24/7 emergency booking portal &middot; jorhatambulance.com</span>
+                      <span class="preview-live-badge small">
+                        <span class="preview-live-dot" aria-hidden="true"></span>
+                        Live
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
 
+              <!-- Sticky Compact Description Column -->
               <div class="proj-desc-column">
                 <div class="proj-desc-sticky">
-                  
-                  <div id="desc1" class="desc active-desc" data-index="01">
-                    <div class="desc-head">
-                      <span class="desc-dash"></span>
-                      <h2>ROSE</h2>
-                    </div>
-                    <p class="desc-text">A modern, lightweight, fast and powerful file manager built with kotlin and powered by Shizuku.</p>
-                    <ul class="desc-bullets">
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Modern file manager built with Kotlin, Jetpack Compose and Material 3.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Shizuku integration for accessing restricted Android/data and Android/obb folders.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Privacy-focused, open-source file management with a clean interface.</li>
+                  <div class="proj-desc is-active" data-desc-index="0">
+                    <h3 class="proj-desc-title">Veggity</h3>
+                    <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
+                    <p class="proj-desc-summary">
+                      Multi-role Buyer and Seller hyperlocal marketplace connecting nearby growers with local households.
+                    </p>
+                    <ul class="proj-desc-bullets">
+                      <li>JWT auth, OTP-verified signup &amp; password reset, validation middleware, and Mongoose schemas.</li>
+                      <li>MongoDB <code>2dsphere</code> GeoJSON proximity queries, <code>expiresAt</code> perishable expiry engine, ratings, and Cloudinary uploads on Render &amp; Vercel.</li>
+                      <li>React frontend with OpenStreetMap search, debounced filters, persistent cart, and buyer/seller order tracking.</li>
                     </ul>
-                    <div class="desc-tags">
-                      <span class="desc-tag"><i class="fa-brands fa-html5"></i>HTML5</span>
-                      <span class="desc-tag"><i class="fa-brands fa-css3-alt"></i>CSS3</span>
-                      <span class="desc-tag"><i class="fa-brands fa-js"></i>JAVASCRIPT</span>
-                      <span class="desc-tag"><i class="fa-brands fa-github"></i>GITHUB PAGES</span>
+                    <div class="proj-tech-pills" aria-label="Veggity tech stack">
+                      <span>React.js</span>
+                      <span>Node.js</span>
+                      <span>Express.js</span>
+                      <span>MongoDB</span>
+                      <span>Mongoose</span>
+                      <span>JWT</span>
+                      <span>Cloudinary</span>
+                      <span>OpenStreetMap</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Demo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
+                        <span>GitHub Repo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
                     </div>
                   </div>
 
-                  <div id="desc2" class="desc" data-index="02">
-                    <div class="desc-head">
-                      <span class="desc-dash"></span>
-                      <h2>RS Ambulance Service Portal</h2>
-                    </div>
-                    <p class="desc-text">A high-performance, responsive static website built for emergency medical logistics.</p>
-                    <ul class="desc-bullets">
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Mobile-first, optimized asset delivery for fast load times.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Structured, semantic SEO across all pages.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Integrated Google Analytics and Search Console tracking.</li>
+                  <div class="proj-desc" data-desc-index="1">
+                    <h3 class="proj-desc-title">OFFDP</h3>
+                    <p class="small proj-desc-meta">Expo / React Native, Supabase &middot; Nov 2026</p>
+                    <p class="proj-desc-summary">
+                      Offline-first field census platform in TypeScript built for household surveys in low-connectivity regions with deterministic local persistence.
+                    </p>
+                    <ul class="proj-desc-bullets">
+                      <li><code>AsyncStorage</code> persistence, CREATE/UPDATE/DELETE delta sync queue with versioning, and 15s / NetInfo Wi-Fi-only sync to Supabase.</li>
+                      <li>Draft saving, GPS coordinate &amp; camera capture, plus local 12-digit Aadhaar de-duplication.</li>
+                      <li>Supervisor &amp; Field Worker RBAC with hashed offline credential caching and inline approve/reject review.</li>
                     </ul>
-                    <div class="desc-tags">
-                      <span class="desc-tag"><i class="fa-brands fa-html5"></i>HTML5</span>
-                      <span class="desc-tag"><i class="fa-brands fa-css3-alt"></i>CSS3</span>
-                      <span class="desc-tag"><i class="fa-brands fa-js"></i>JAVASCRIPT</span>
-                      <span class="desc-tag"><i class="fa-solid fa-magnifying-glass-chart"></i>SEO</span>
+                    <div class="proj-tech-pills" aria-label="OFFDP tech stack">
+                      <span>React Native</span>
+                      <span>Expo</span>
+                      <span>TypeScript</span>
+                      <span>Supabase</span>
+                      <span>AsyncStorage</span>
+                      <span>NetInfo</span>
+                      <span>GPS &amp; Camera</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://github.com/NarayanChetri/OFFDP/releases" target="_blank" rel="noopener noreferrer" class="button offdp-download-btn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Download App</span>
+                        <span class="offdp-ver-pill">v1.0</span>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
+                        <span>GitHub Repo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
                     </div>
                   </div>
 
-                  <div id="desc3" class="desc" data-index="03">
-                    <div class="desc-head">
-                      <span class="desc-dash"></span>
-                      <h2>TELEGRAM PC REMOTE</h2>
-                    </div>
-                    <p class="desc-text">A Telegram-based Windows PC remote control bot that lets you monitor, manage, and interact with your computer remotely.</p>
-                    <ul class="desc-bullets">
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Remote control for system operations through Telegram.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> File browsing, searching, downloading and uploading.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> System monitoring, screenshots, webcam and mic controls.</li>
+                  <div class="proj-desc" data-desc-index="2">
+                    <h3 class="proj-desc-title">Jorhat Ambulance</h3>
+                    <p class="small proj-desc-meta">Client Website &middot; 2025 to Present</p>
+                    <p class="proj-desc-summary">
+                      Mobile-first, multilingual website for a 24/7 ambulance service in Jorhat, built to get people to a call in one tap.
+                    </p>
+                    <ul class="proj-desc-bullets">
+                      <li>One-tap calling, prefilled WhatsApp booking and location sharing using the browser Geolocation API.</li>
+                      <li>English, Assamese and Hindi support, with a service worker for offline access on weak networks.</li>
+                      <li>JSON-LD local SEO, GA4 event tracking and Lighthouse checks through GitHub Actions on GitHub Pages.</li>
                     </ul>
-                    <div class="desc-tags">
-                      <span class="desc-tag"><i class="fa-brands fa-python"></i>PYTHON</span>
-                      <span class="desc-tag"><i class="fa-brands fa-telegram"></i>TELEGRAM BOT</span>
-                      <span class="desc-tag"><i class="fa-solid fa-desktop"></i>WINDOWS</span>
-                      <span class="desc-tag"><i class="fa-solid fa-gears"></i>PSUTIL</span>
+                    <div class="proj-tech-pills" aria-label="Jorhat Ambulance tech stack">
+                      <span>HTML5</span>
+                      <span>CSS3</span>
+                      <span>JavaScript</span>
+                      <span>Geolocation API</span>
+                      <span>Service Worker</span>
+                      <span>JSON-LD SEO</span>
+                      <span>GA4</span>
+                      <span>GitHub Actions</span>
+                      <span>GitHub Pages</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://jorhatambulance.com" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Website</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
                     </div>
                   </div>
-
-                  <div id="desc4" class="desc" data-index="04">
-                    <div class="desc-head">
-                      <span class="desc-dash"></span>
-                      <h2>The Developer Theme</h2>
-                    </div>
-                    <p class="desc-text">A productivity-focused browser new tab built for developers who want more than a blank page.</p>
-                    <ul class="desc-bullets">
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Quick-add to-do list, GitHub heatmap, weather, and trivia.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Customizable shortcut bar with automatic icons.</li>
-                      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Personalize accent colors, blur, and backgrounds locally.</li>
-                    </ul>
-                    <div class="desc-tags">
-                      <span class="desc-tag"><i class="fa-brands fa-html5"></i>HTML5</span>
-                      <span class="desc-tag"><i class="fa-brands fa-css3-alt"></i>CSS3</span>
-                      <span class="desc-tag"><i class="fa-brands fa-js"></i>JAVASCRIPT</span>
-                      <span class="desc-tag"><i class="fa-solid fa-lock"></i>PRIVACY FIRST</span>
-                    </div>
-                  </div>
-
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- MOBILE LAYOUT (Hidden on desktop) -->
+          <!-- Mobile Stacked Layout with Carousels -->
           <div class="projects-mobile">
-            
-            <div class="project-item-mobile">
-              <div class="proj-card card-pink" onclick="window.open('https://github.com/NarayanChetri/ROSE', '_blank')">
-                <div class="card-top">
-                  <h3>ROSE — A modern, lightweight file manager</h3>
-                  <i class="fa-solid fa-arrow-right"></i>
+            <article class="mobile-proj-item" data-reveal>
+              <div class="proj-card card-sage">
+                <div class="proj-card-head">
+                  <h3>Veggity Marketplace</h3>
+                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-visit-link">Live Demo &rarr;</a>
                 </div>
-                <div class="image-stack">
-                  <img src="1.jpg" alt="App screen 1" class="img left" />
-                  <img src="2.jpg" alt="App screen 2" class="img center" />
-                  <img src="3.jpg" alt="App screen 3" class="img right" />
-                </div>
-              </div>
-              <div class="desc desc-mobile" data-index="01">
-                <div class="desc-head">
-                  <span class="desc-dash"></span>
-                  <h2>ROSE</h2>
-                </div>
-                <p class="desc-text">A modern, lightweight, fast and powerful file manager built with kotlin and powered by Shizuku.</p>
-                <ul class="desc-bullets">
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Modern file manager built with Kotlin and Material 3.</li>
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Shizuku integration for restricted Android/data.</li>
-                </ul>
-                <div class="desc-tags">
-                  <span class="desc-tag"><i class="fa-brands fa-html5"></i>HTML5</span>
-                  <span class="desc-tag"><i class="fa-brands fa-css3-alt"></i>CSS3</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-item-mobile">
-              <div class="proj-card card-blue" onclick="window.open('https://jorhatambulance.com', '_blank')">
-                <div class="card-top">
-                  <h3>RS Ambulance Service Portal</h3>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </div>
-                <div class="card-img-wrap">
-                  <img src="jorhat.png" alt="Ambulance Service">
-                </div>
-              </div>
-              <div class="desc desc-mobile" data-index="02">
-                <div class="desc-head">
-                  <span class="desc-dash"></span>
-                  <h2>RS Ambulance Portal</h2>
-                </div>
-                <p class="desc-text">A high-performance, responsive static website built for emergency medical logistics.</p>
-                <ul class="desc-bullets">
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Mobile-first, optimized asset delivery.</li>
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Structured, semantic SEO across pages.</li>
-                </ul>
-                <div class="desc-tags">
-                  <span class="desc-tag"><i class="fa-brands fa-html5"></i>HTML5</span>
-                  <span class="desc-tag"><i class="fa-brands fa-js"></i>JAVASCRIPT</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-item-mobile">
-              <div class="proj-card card-dark" onclick="window.open('https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot', '_blank')">
-                <div class="card-top">
-                  <h3>TELEGRAM PC REMOTE</h3>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </div>
-                <div class="card-img-wrap">
-                  <img src="telegram.png" alt="Telegram Bot">
-                </div>
-              </div>
-              <div class="desc desc-mobile" data-index="03">
-                <div class="desc-head">
-                  <span class="desc-dash"></span>
-                  <h2>Telegram PC Remote</h2>
-                </div>
-                <p class="desc-text">A Telegram-based Windows PC remote control bot to manage your computer remotely.</p>
-                <ul class="desc-bullets">
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Remote control for system operations.</li>
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> File browsing, downloading and uploading.</li>
-                </ul>
-                <div class="desc-tags">
-                  <span class="desc-tag"><i class="fa-brands fa-python"></i>PYTHON</span>
-                  <span class="desc-tag"><i class="fa-brands fa-telegram"></i>TELEGRAM</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-item-mobile">
-              <div class="proj-card card-orange" onclick="window.open('https://github.com/NarayanChetri', '_blank')">
-                <div class="card-top">
-                  <h3>The Developer Theme</h3>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </div>
-                <div class="card-img-wrap">
-                  <img src="theme.webp" alt="Developer Theme">
-                </div>
-              </div>
-              <div class="desc desc-mobile" data-index="04">
-                <div class="desc-head">
-                  <span class="desc-dash"></span>
-                  <h2>Developer Theme</h2>
-                </div>
-                <p class="desc-text">A productivity-focused browser new tab built for developers.</p>
-                <ul class="desc-bullets">
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Quick-add to-do list and GitHub heatmap.</li>
-                  <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#e5342e"/></svg> Customizable shortcut bar with automatic icons.</li>
-                </ul>
-                <div class="desc-tags">
-                  <span class="desc-tag"><i class="fa-brands fa-html5"></i>HTML5</span>
-                  <span class="desc-tag"><i class="fa-brands fa-css3-alt"></i>CSS3</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      <section class="contact" id="contact">
-        <div class="contact-deco" aria-hidden="true">
-          <span class="deco-glow deco-glow-d"></span>
-          <span class="deco-corner deco-corner-cbl"></span>
-        </div>
-        <div class="contact-container">
-          <div class="contact-heading" data-anim>
-            <span class="about-eyebrow">// GET IN TOUCH</span>
-            <h2 class="about-title-simple">Let's Build <span class="text-red">Something</span></h2>
-            <p class="contact-sub">Have a project in mind, a bug you can't crack, or just want to say hi? My inbox is open.</p>
-          </div>
-
-          <div class="contact-grid">
-            <div class="contact-info" data-anim>
-              <div class="contact-info-item">
-                <span class="contact-info-icon"><i class="fa-solid fa-envelope"></i></span>
-                <div>
-                  <h4>Email</h4>
-                  <a href="mailto:narayanchetri.dev@gmail.com">narayanchetri.dev@gmail.com</a>
-                </div>
-              </div>
-              <div class="contact-info-item">
-                <span class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></span>
-                <div>
-                  <h4>Location</h4>
-                  <p>Tezpur, Assam, India</p>
-                </div>
-              </div>
-              <div class="contact-info-item">
-                <span class="contact-info-icon"><i class="fa-solid fa-circle-check"></i></span>
-                <div>
-                  <h4>Availability</h4>
-                  <p>Open to freelance &amp; collab work</p>
-                </div>
-              </div>
-              <div class="contact-socials">
-                <a href="https://github.com/NarayanChetri" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-              </div>
-            </div>
-
-            <div class="contact-form-wrap" data-anim>
-              <form id="contactform">
-                <input type="hidden" name="access_key" value="77afba8f-5f47-4ed0-82c1-1f7d86012ccb" />
-                <input type="hidden" name="subject" value="New message from portfolio site" />
-                <input type="checkbox" name="botcheck" class="hidden-field" tabindex="-1" autocomplete="off" />
-
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" name="name" id="name" placeholder="Your Name" required />
+                <div class="proj-carousel" data-carousel tabindex="0" aria-label="Veggity screenshots">
+                  <div class="carousel-stage">
+                    <img src="veggity1.png" alt="Veggity marketplace discovery" class="carousel-img is-active" width="720" height="500" data-caption="Radius discovery &amp; OpenStreetMap filter" />
+                    <img src="veggity2.png" alt="Veggity surplus listing form" class="carousel-img" width="720" height="500" data-caption="Seller listing &amp; shelf-life cap" />
+                    <img src="veggity3.png" alt="Veggity produce details" class="carousel-img" width="720" height="500" data-caption="Produce modal &amp; grower rating" />
+                    <img src="veggity4.png" alt="Veggity login screen" class="carousel-img" width="720" height="500" data-caption="Multi-role JWT &amp; OTP login" />
                   </div>
-                  <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" name="email" id="email" placeholder="your@gmail.com" required />
+                  <div class="carousel-bar">
+                    <span class="carousel-caption small muted" data-carousel-caption>Radius discovery &amp; OpenStreetMap filter</span>
+                    <div class="carousel-controls">
+                      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous Veggity image">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                      </button>
+                      <span class="carousel-count small" data-carousel-count>1 / 4</span>
+                      <button type="button" class="carousel-btn" data-carousel-next aria-label="Next Veggity image">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                      </button>
+                    </div>
                   </div>
                 </div>
-
-                <div class="form-group">
-                  <label for="message">Message</label>
-                  <textarea name="message" id="message" placeholder="Tell me about your project..." required></textarea>
-                </div>
-
-                <button type="submit" class="btn-outline form-submit" id="formSubmitBtn">
-                  <span class="btn-text">Send Message</span>
-                  <i class="fa-solid fa-circle-notch btn-spinner" aria-hidden="true"></i>
-                  <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="mobile-proj-veggity-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
                 </button>
-                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-              </form>
+                <div class="mobile-details-panel" id="mobile-proj-veggity-details">
+                  <div class="mobile-details-inner">
+                    <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
+                    <p>Multi-role Buyer/Seller marketplace with JWT &amp; OTP auth, MongoDB <code>2dsphere</code> proximity discovery, perishable <code>expiresAt</code> filtering, Cloudinary uploads, and OpenStreetMap search.</p>
+                    <div class="proj-tech-pills">
+                      <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Demo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
+                        <span>GitHub Repo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="mobile-proj-item" data-reveal>
+              <div class="proj-card card-moss">
+                <div class="proj-card-head">
+                  <h3>OFFDP Field Platform</h3>
+                  <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="proj-visit-link">GitHub &rarr;</a>
+                </div>
+                <div class="proj-carousel" data-carousel tabindex="0" aria-label="OFFDP screenshots">
+                  <div class="carousel-stage carousel-stage-mobile">
+                    <img src="offdp.jpg" alt="OFFDP splash screen" class="carousel-img is-active" width="720" height="500" data-caption="Offline-first census splash" />
+                    <img src="offdp2.jpg" alt="OFFDP login screen" class="carousel-img" width="720" height="500" data-caption="Supervisor &amp; Field Worker RBAC" />
+                    <img src="offdp3.jpg" alt="OFFDP dashboard" class="carousel-img" width="720" height="500" data-caption="Field Worker dashboard" />
+                    <img src="offdp4.jpg" alt="OFFDP delta sync" class="carousel-img" width="720" height="500" data-caption="Wi-Fi delta sync queue" />
+                    <img src="offdp5.jpg" alt="OFFDP survey form" class="carousel-img" width="720" height="500" data-caption="GPS &amp; Aadhaar survey form" />
+                  </div>
+                  <div class="carousel-bar">
+                    <span class="carousel-caption small muted" data-carousel-caption>Offline-first census splash</span>
+                    <div class="carousel-controls">
+                      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous OFFDP image">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                      </button>
+                      <span class="carousel-count small" data-carousel-count>1 / 5</span>
+                      <button type="button" class="carousel-btn" data-carousel-next aria-label="Next OFFDP image">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="mobile-proj-offdp-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="mobile-proj-offdp-details">
+                  <div class="mobile-details-inner">
+                    <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
+                    <p>Offline-first census platform in TypeScript with <code>AsyncStorage</code> delta sync queue, 15s NetInfo Wi-Fi sync to Supabase, GPS/camera capture, 12-digit Aadhaar de-duplication, and Supervisor RBAC review.</p>
+                    <div class="proj-tech-pills">
+                      <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>AsyncStorage</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://github.com/NarayanChetri/OFFDP/releases" target="_blank" rel="noopener noreferrer" class="button offdp-download-btn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Download App</span>
+                        <span class="offdp-ver-pill">v1.0</span>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
+                        <span>GitHub Repo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="mobile-proj-item" data-reveal>
+              <div class="proj-card card-sage">
+                <div class="proj-card-head">
+                  <h3>Jorhat Ambulance</h3>
+                  <a href="https://jorhatambulance.com" target="_blank" rel="noopener noreferrer" class="proj-visit-link">Live Site &rarr;</a>
+                </div>
+                <div class="proj-preview">
+                  <div class="preview-stage">
+                    <img src="jorhat.png" alt="Jorhat Ambulance 24/7 emergency booking website" class="preview-img" width="1378" height="948" loading="lazy" />
+                  </div>
+                  <div class="preview-bar">
+                    <span class="carousel-caption small muted">24/7 emergency booking portal</span>
+                    <span class="preview-live-badge small">
+                      <span class="preview-live-dot" aria-hidden="true"></span>
+                      Live
+                    </span>
+                  </div>
+                </div>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="mobile-proj-jorhat-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="mobile-proj-jorhat-details">
+                  <div class="mobile-details-inner">
+                    <p class="small proj-desc-meta">Client Website &middot; 2025 to Present</p>
+                    <p>Mobile-first, multilingual website for a 24/7 ambulance service in Jorhat, built to get people to a call in one tap.</p>
+                    <ul class="proj-desc-bullets mobile-proj-bullets">
+                      <li>One-tap calling, prefilled WhatsApp booking and location sharing using the browser Geolocation API.</li>
+                      <li>English, Assamese and Hindi support, with a service worker for offline access on weak networks.</li>
+                      <li>JSON-LD local SEO, GA4 event tracking and Lighthouse checks through GitHub Actions on GitHub Pages.</li>
+                    </ul>
+                    <div class="proj-tech-pills">
+                      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Geolocation API</span><span>Service Worker</span><span>JSON-LD SEO</span><span>GA4</span><span>GitHub Actions</span><span>GitHub Pages</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://jorhatambulance.com" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Website</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: OPEN SOURCE CONTRIBUTIONS (5 MERGED PR CARDS) -->
+      <section class="section opensource-section" id="open-source">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="head">Open source</h2>
+            <p class="lead muted">
+              Five merged pull requests across NextPlayer (4.8k+ stars) and Windhawk Mods (1.1k+ stars), shipped to real users.
+            </p>
+          </div>
+
+          <div class="os-bento">
+            <a
+              href="https://github.com/ramensoftware/windhawk-mods/pull/5293"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="os-card os-card-wide"
+              data-reveal
+            >
+              <div class="os-card-top">
+                <span class="os-repo">
+                  <span class="os-desktop-only">Windhawk Mods &middot; PR #5293</span>
+                  <span class="os-mobile-only">Windhawk &middot; #5293</span>
+                </span>
+                <span class="os-badge">
+                  <span class="os-desktop-only">Merged &middot; 1,400+ Active Users (4.46/5)</span>
+                  <span class="os-mobile-only">1.4k+ Users</span>
+                </span>
+              </div>
+              <h3>
+                <span class="os-desktop-only">Taskbar Network Speed Indicator</span>
+                <span class="os-mobile-only">Taskbar Net Speed Mod</span>
+              </h3>
+              <p class="os-desc">
+                <span class="os-desktop-only">Published and maintained a lightweight Windows taskbar network speed mod (<code>net-speed-taskbar</code>) with ongoing visual customization updates from community feedback.</span>
+                <span class="os-mobile-only">Lightweight Windows taskbar network speed mod with custom styling.</span>
+              </p>
+              <div class="os-foot">
+                <span class="os-tech">
+                  <span class="os-desktop-only">C++ &middot; Windows Shell</span>
+                  <span class="os-mobile-only">C++</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #5293 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/anilbeesetti/nextplayer/pull/1745"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="os-card os-card-wide"
+              data-reveal
+            >
+              <div class="os-card-top">
+                <span class="os-repo">
+                  <span class="os-desktop-only">NextPlayer &middot; PR #1745</span>
+                  <span class="os-mobile-only">NextPlayer &middot; #1745</span>
+                </span>
+                <span class="os-badge">
+                  <span class="os-desktop-only">Merged &middot; 4.8k+ Stars</span>
+                  <span class="os-mobile-only">4.8k+ &#9733;</span>
+                </span>
+              </div>
+              <h3>
+                <span class="os-desktop-only">Hide / Unhide Video Vault with PIN Lock</span>
+                <span class="os-mobile-only">Video Vault PIN Lock</span>
+              </h3>
+              <p class="os-desc">
+                <span class="os-desktop-only">Built a private video vault feature enabling users to hide and unhide videos behind a secure PIN lock directly inside the Android video player.</span>
+                <span class="os-mobile-only">Hide and unhide private videos behind a secure PIN lock.</span>
+              </p>
+              <div class="os-foot">
+                <span class="os-tech">
+                  <span class="os-desktop-only">Kotlin &middot; Jetpack Compose</span>
+                  <span class="os-mobile-only">Kotlin</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #1745 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/anilbeesetti/nextplayer/pull/1765"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="os-card"
+              data-reveal
+            >
+              <div class="os-card-top">
+                <span class="os-repo">
+                  <span class="os-desktop-only">NextPlayer &middot; PR #1765</span>
+                  <span class="os-mobile-only">NextPlayer &middot; #1765</span>
+                </span>
+                <span class="os-badge">Merged</span>
+              </div>
+              <h3>Folder Duration Toggle</h3>
+              <p class="os-desc">
+                <span class="os-desktop-only">Added an independent Folder Duration visibility toggle in Quick Settings, decoupling folder metadata preferences across list and grid views.</span>
+                <span class="os-mobile-only">Quick Settings toggle for folder duration in list &amp; grid views.</span>
+              </p>
+              <div class="os-foot">
+                <span class="os-tech">
+                  <span class="os-desktop-only">Kotlin &middot; Quick Settings</span>
+                  <span class="os-mobile-only">Kotlin</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #1765 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/anilbeesetti/nextplayer/pull/1922"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="os-card"
+              data-reveal
+            >
+              <div class="os-card-top">
+                <span class="os-repo">
+                  <span class="os-desktop-only">NextPlayer &middot; PR #1922</span>
+                  <span class="os-mobile-only">NextPlayer &middot; #1922</span>
+                </span>
+                <span class="os-badge">Merged</span>
+              </div>
+              <h3>
+                <span class="os-desktop-only">&ldquo;NEW&rdquo; Tags &amp; Folder Badges</span>
+                <span class="os-mobile-only">&ldquo;NEW&rdquo; Tags &amp; Badges</span>
+              </h3>
+              <p class="os-desc">
+                <span class="os-desktop-only">Implemented &ldquo;NEW&rdquo; video tags and folder new-video count badges using a 7-day recency check, domain use-cases, and unit tests.</span>
+                <span class="os-mobile-only">7-day recency tags and folder new-video count badges.</span>
+              </p>
+              <div class="os-foot">
+                <span class="os-tech">
+                  <span class="os-desktop-only">Kotlin &middot; Unit Tests</span>
+                  <span class="os-mobile-only">Kotlin</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #1922 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
+              </div>
+            </a>
+
+            <a
+              href="https://github.com/ramensoftware/windhawk-mods/pull/7469"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="os-card os-card-span-mobile"
+              data-reveal
+            >
+              <div class="os-card-top">
+                <span class="os-repo">
+                  <span class="os-desktop-only">Windhawk Mods &middot; PR #7469</span>
+                  <span class="os-mobile-only">Windhawk &middot; #7469</span>
+                </span>
+                <span class="os-badge">Merged</span>
+              </div>
+              <h3>AI Text Assistant Mod</h3>
+              <p class="os-desc">
+                <span class="os-desktop-only">Built a Windows inline AI text assistant triggered with quick commands (<code>?fix</code>, <code>?formal</code>, <code>?emojify</code>, <code>?undo</code>) across desktop apps.</span>
+                <span class="os-mobile-only">Inline AI commands (<code>?fix</code>, <code>?formal</code>, <code>?emojify</code>, <code>?undo</code>) for Windows apps.</span>
+              </p>
+              <div class="os-foot">
+                <span class="os-tech">
+                  <span class="os-desktop-only">C++ &middot; AI Workflow</span>
+                  <span class="os-mobile-only">C++ &middot; AI</span>
+                </span>
+                <span class="os-link-text">View PR #7469 &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SIDE QUESTS & AI-ASSISTED WORKS -->
+      <section class="section sidequests-section" id="side-quests">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="head">Side quests &amp; AI-assisted works</h2>
+            <p class="lead muted">
+              Independent builds and AI-assisted experiments outside my core resume, actively used by real people.
+            </p>
+          </div>
+
+          <div class="sq-showcase">
+            <article class="sq-featured" data-reveal>
+              <div class="sq-featured-copy">
+                <div class="sq-mobile-head">
+                  <h3>
+                    <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="sq-title-link">ROSE File Manager</a>
+                  </h3>
+                  <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="proj-visit-link sq-mobile-link">GitHub &rarr;</a>
+                </div>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="sq-rose-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="sq-rose-details">
+                  <div class="mobile-details-inner sq-details-inner">
+                    <span class="sq-pill">40+ GitHub Stars &middot; Real Android Users</span>
+                    <p>
+                      A modern, lightweight, privacy-focused Android file explorer built with Kotlin, Jetpack Compose, and Material 3, powered by Shizuku to manage restricted directories smoothly.
+                    </p>
+                    <div class="proj-tech-pills">
+                      <span>Kotlin</span>
+                      <span>Jetpack Compose</span>
+                      <span>Material 3</span>
+                      <span>Shizuku</span>
+                    </div>
+                    <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="sq-cta">Explore repository &rarr;</a>
+                  </div>
+                </div>
+              </div>
+              <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="sq-phone-fan" aria-label="View ROSE File Manager repository">
+                <img src="1.jpg" alt="ROSE File Manager Home Screen" class="fan-img fan-left" width="240" height="480" />
+                <img src="2.jpg" alt="ROSE File Manager Storage View" class="fan-img fan-center" width="240" height="480" />
+                <img src="3.jpg" alt="ROSE File Manager Categories" class="fan-img fan-right" width="240" height="480" />
+              </a>
+            </article>
+
+            <div class="sq-pair">
+              <article class="sq-card" data-reveal>
+                <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="sq-thumb">
+                  <img src="theme.webp" alt="The Developer Theme Firefox Add-on screenshot" width="600" height="375" />
+                </a>
+                <div class="sq-body">
+                  <div class="sq-card-head">
+                    <h3>
+                      <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="sq-title-link">The Developer Theme</a>
+                    </h3>
+                    <span class="sq-pill sq-desktop-pill">Firefox Add-on &middot; Live Users</span>
+                    <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="proj-visit-link sq-mobile-link">Add-on &rarr;</a>
+                  </div>
+                  <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="sq-theme-details">
+                    <span data-toggle-label>Show details</span>
+                    <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                  </button>
+                  <div class="mobile-details-panel" id="sq-theme-details">
+                    <div class="mobile-details-inner sq-details-inner">
+                      <span class="sq-pill sq-mobile-pill">Firefox Add-on &middot; Live Users</span>
+                      <p class="small muted">
+                        Productivity-focused browser new tab featuring quick to-dos, GitHub contribution heatmap, live weather, and locally saved themes.
+                      </p>
+                      <div class="sq-card-foot">
+                        <span class="small muted">HTML5 &middot; CSS3 &middot; JavaScript</span>
+                        <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="sq-cta">View Add-on &rarr;</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sq-card" data-reveal>
+                <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="sq-thumb">
+                  <img src="telegram.png" alt="Telegram PC Remote bot preview" width="600" height="375" />
+                </a>
+                <div class="sq-body">
+                  <div class="sq-card-head">
+                    <h3>
+                      <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="sq-title-link">Telegram PC Remote &amp; AI Tools</a>
+                    </h3>
+                    <span class="sq-pill sq-desktop-pill">AI-Assisted &amp; Automation</span>
+                    <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="proj-visit-link sq-mobile-link">GitHub &rarr;</a>
+                  </div>
+                  <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="sq-bot-details">
+                    <span data-toggle-label>Show details</span>
+                    <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                  </button>
+                  <div class="mobile-details-panel" id="sq-bot-details">
+                    <div class="mobile-details-inner sq-details-inner">
+                      <span class="sq-pill sq-mobile-pill">AI-Assisted &amp; Automation</span>
+                      <p class="small muted">
+                        Remote Windows PC controller via Telegram alongside AI-assisted workflow experiments like Auto-Form-Solver and desktop helpers.
+                      </p>
+                      <div class="sq-card-foot">
+                        <span class="small muted">Python &middot; Telegram Bot &middot; Automation</span>
+                        <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="sq-cta">View on GitHub &rarr;</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
       </section>
 
-      <footer class="site-footer">
-        <div class="footer-glow" aria-hidden="true"></div>
-        <div class="footer-glow footer-glow-2" aria-hidden="true"></div>
+      <!-- SECTION 4: EDUCATION, SKILLS & CERTIFICATIONS -->
+      <section class="section about-section" id="about">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <h2 class="head">Background, skills &amp; certificates</h2>
+            <p class="lead muted">
+              Strong foundation in C++, Data Structures, DBMS, and full-stack TypeScript development.
+            </p>
+          </div>
 
-        <div class="footer-top">
-          <div class="footer-brand">
-            <a class="logo" href="#hero">
-              <span class="logo-text">N<em>C</em></span>
-              <svg class="logo-crown" viewBox="0 0 60 40" width="30" height="20" aria-hidden="true">
-                <path d="M4 34 L9 10 L20 22 L30 4 L40 22 L51 10 L56 34 Z" fill="none" stroke="#e5342e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-              </svg>
-            </a>
-            <p class="footer-tagline">Thanks for visiting! Your feedback might just become my next commit. So please leave one.</p>
-            <div class="footer-socials">
-              <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-              <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-              <a href="https://www.instagram.com/narayanchetri.dev" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <div class="about-columns">
+            <div class="edu-block" data-reveal>
+              <h3 class="sub-heading">Education</h3>
+              <ul class="edu-timeline" id="eduTimeline">
+                <span class="edu-timeline-progress" aria-hidden="true"></span>
+                <li data-reveal style="--d:0">
+                  <span class="edu-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </span>
+                  <div class="edu-card-body">
+                    <div class="edu-card-top">
+                      <strong>Tezpur University</strong>
+                      <span class="edu-date-pill">2025 &ndash; 2027</span>
+                    </div>
+                    <p>Master of Computer Applications (MCA)</p>
+                    <span class="edu-meta-note">Algorithms, DBMS, Full-Stack &amp; Mobile Systems</span>
+                  </div>
+                </li>
+                <li data-reveal style="--d:1">
+                  <span class="edu-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="4" width="16" height="16" rx="2" />
+                      <path d="M9 9h6v6H9z" />
+                    </svg>
+                  </span>
+                  <div class="edu-card-body">
+                    <div class="edu-card-top">
+                      <strong>Pandu College</strong>
+                      <span class="edu-date-pill">2021 &ndash; 2024</span>
+                    </div>
+                    <p>Bachelor of Computer Applications (BCA)</p>
+                    <span class="edu-meta-note">Software Engineering, Web Foundations &amp; OS</span>
+                  </div>
+                </li>
+                <li data-reveal style="--d:2">
+                  <span class="edu-node" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    </svg>
+                  </span>
+                  <div class="edu-card-body">
+                    <div class="edu-card-top">
+                      <strong>Vivekananda Kendra Vidyalaya</strong>
+                      <span class="edu-date-pill">2019 &ndash; 2021</span>
+                    </div>
+                    <p>Higher Secondary (Science)</p>
+                    <span class="edu-meta-note">Mathematics, Physics &amp; Computer Fundamentals</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="skills-block" data-reveal>
+              <h3 class="sub-heading">Technical Skills</h3>
+              <div class="skills-clean">
+                <div class="skill-row" data-reveal style="--d:0">
+                  <span class="skill-row-label">Languages</span>
+                  <div class="skill-pills">
+                    <span>C++</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span>
+                  </div>
+                </div>
+                <div class="skill-row" data-reveal style="--d:1">
+                  <span class="skill-row-label">Web &amp; Mobile</span>
+                  <div class="skill-pills">
+                    <span>React.js</span><span>React Native</span><span>Expo</span><span>Node.js</span><span>Express.js</span><span>RESTful APIs</span><span>JWT</span><span>Tailwind CSS</span>
+                  </div>
+                </div>
+                <div class="skill-row" data-reveal style="--d:2">
+                  <span class="skill-row-label">Databases</span>
+                  <div class="skill-pills">
+                    <span>MongoDB</span><span>Mongoose</span><span>MySQL</span><span>Supabase</span><span>AsyncStorage</span>
+                  </div>
+                </div>
+                <div class="skill-row" data-reveal style="--d:3">
+                  <span class="skill-row-label">Core CS &amp; Tools</span>
+                  <div class="skill-pills">
+                    <span>DSA</span><span>OOP</span><span>DBMS</span><span>OS</span><span>CN</span><span>Git</span><span>GitHub Actions</span><span>Postman</span><span>Vercel</span><span>Render</span>
+                  </div>
+                </div>
+              </div>
+              <div class="skills-marquee" id="skillsMarquee" aria-label="Technical skills"></div>
             </div>
           </div>
 
-          <div class="footer-links footer-credits">
-            <span class="footer-col-title">Credits</span>
-            <a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome — icons</a>
-            <a href="https://fonts.google.com/specimen/Anton" target="_blank" rel="noopener">Anton, Caveat &amp; Inter — Google Fonts</a>
-            <a href="https://web3forms.com/" target="_blank" rel="noopener">Web3Forms — contact form API</a>
-            <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages — hosting</a>
-          </div>
-
-          <div class="footer-cta">
-            <span class="footer-col-title">Let's talk</span>
-            <a href="mailto:narayanchetri.dev@gmail.com" class="footer-email">narayanchetri.dev@gmail.com</a>
-            <p class="footer-cta-text">Got an idea, spotted something weird, or just want to say hi? I'm always up for it.</p>
-            <a href="#contact" class="btn-outline footer-btn">
-              SAY HELLO
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
+          <div class="certs-wrap" data-reveal>
+            <h3 class="sub-heading">Certifications</h3>
+            <div class="certs-row">
+              <a href="certificates/certificate3.jpg" target="_blank" rel="noopener noreferrer" class="cert-card" data-reveal style="--d:0">
+                <img src="certificates/certificate3.jpg" alt="Apna College DSA in C++ Sigma 7 Certificate" width="420" height="300" loading="lazy" />
+                <span class="cert-title">DSA in C++ (Sigma 7)</span>
+                <span class="cert-issuer">Apna College &nearr;</span>
+              </a>
+              <a href="certificates/certificate2.jpg" target="_blank" rel="noopener noreferrer" class="cert-card" data-reveal style="--d:1">
+                <img src="certificates/certificate2.jpg" alt="Apna College Full-Stack Web Development Sigma 7 Certificate" width="420" height="300" loading="lazy" />
+                <span class="cert-title">Full-Stack Web Development</span>
+                <span class="cert-issuer">Apna College &nearr;</span>
+              </a>
+              <a href="certificates/certificate1.jpg" target="_blank" rel="noopener noreferrer" class="cert-card" data-reveal style="--d:2">
+                <img src="certificates/certificate1.jpg" alt="Apna College Alpha DSA with Java Certificate" width="420" height="300" loading="lazy" />
+                <span class="cert-title">Alpha (DSA with Java)</span>
+                <span class="cert-issuer">Apna College &nearr;</span>
+              </a>
+              <a href="certificates/certificate4.jpg" target="_blank" rel="noopener noreferrer" class="cert-card" data-reveal style="--d:3">
+                <img src="certificates/certificate4.jpg" alt="GeeksforGeeks Git Skill Up Certificate" width="420" height="300" loading="lazy" />
+                <span class="cert-title">Git Skill Up</span>
+                <span class="cert-issuer">GeeksforGeeks &nearr;</span>
+              </a>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="footer-bottom">
-          <p>&copy; <span id="footerYear"></span> Narayan Chetri. All rights reserved.</p>
-          <p class="footer-madeby">Designed &amp; built by Narayan Chetri</p>
+      <!-- SECTION 5: CONTACT (FORM-FOCUSED, CLEAN & MOBILE-FRIENDLY) -->
+      <section class="section contact-section" id="contact">
+        <div class="wrap">
+          <div class="contact-grid" data-reveal>
+            <div class="contact-header">
+              <div class="contact-head-row">
+                <h2 class="head">Let&rsquo;s connect</h2>
+                <span class="contact-location-pill">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Guwahati, Assam</span>
+                </span>
+              </div>
+              <p class="lead muted contact-lead">
+                Open to internships and thoughtful full-stack or mobile collaborations.
+              </p>
+            </div>
+
+            <form id="contactform" class="contact-form">
+              <input type="hidden" name="access_key" value="77afba8f-5f47-4ed0-82c1-1f7d86012ccb" />
+              <input type="hidden" name="subject" value="New message from portfolio site" />
+              <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name" class="small">Name</label>
+                  <input type="text" name="name" id="name" class="field" placeholder="Your name" required />
+                </div>
+                <div class="form-field">
+                  <label for="email" class="small">Email</label>
+                  <input type="email" name="email" id="email" class="field" placeholder="you@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="message" class="small">Message</label>
+                <textarea name="message" id="message" class="field field-area" placeholder="Tell me about the role or project..." required></textarea>
+              </div>
+
+              <button type="submit" class="button form-submit" id="formSubmitBtn">
+                <span class="btn-text">Send message</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <p class="form-status small" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="contact-meta">
+              <a href="mailto:narayanchetri.dev@gmail.com" class="contact-email-bar">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span class="contact-email-text">narayanchetri.dev@gmail.com</span>
+                <span class="contact-card-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+
+              <div class="social-pills contact-socials" aria-label="Social profiles">
+                <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://www.instagram.com/narayanchetri.dev" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </footer>
+      </section>
     </main>
 
-    <script src="script.js"></script>
-    <script>
-      (function () {
-        const animObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            entry.target.classList.toggle("in-view", entry.isIntersecting);
-          });
-        }, { threshold: 0.15 });
-        document.querySelectorAll("[data-anim]").forEach((el) => animObserver.observe(el));
-      })();
+    <!-- FOOTER WITH CREDITS & COMPACT SIGN-OFF -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="wordmark" href="#hero">Narayan Chetri</a>
+            <p class="small muted footer-note">
+              Thanks for scrolling down &mdash; feel free to say hi before the dragonfly flies off.
+            </p>
+            <div class="social-pills">
+              <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+              <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+              <a href="mailto:narayanchetri.dev@gmail.com" class="social-pill">Email</a>
+            </div>
+          </div>
 
-      (function () {
-        const form = document.getElementById("contactform");
-        if (!form) return;
+          <div class="footer-col">
+            <h3 class="footer-heading">Credits &amp; Attribution</h3>
+            <ul class="footer-credits small">
+              <li><a href="https://fonts.google.com/specimen/Bricolage+Grotesque" target="_blank" rel="noopener noreferrer" class="link">Google Fonts</a></li>
+              <li><a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="link">Lucide Icons</a></li>
+              <li><a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer" class="link">Web3Forms</a></li>
+              <li><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="link">GitHub Pages</a></li>
+            </ul>
+          </div>
+        </div>
 
-        const submitBtn = document.getElementById("formSubmitBtn");
-        const status = document.getElementById("formStatus");
+        <div class="footer-bottom small muted">
+          <p>&copy; <span id="footerYear">2026</span> Narayan Chetri, Guwahati, Assam.</p>
+          <p class="footer-quip">Built with quiet focus, mild tea, and five digital leaves.</p>
+        </div>
+      </div>
+    </footer>
 
-        form.addEventListener("submit", async function (e) {
-          e.preventDefault();
-          if (form.botcheck.checked) return;
-
-          submitBtn.classList.add("is-loading");
-          submitBtn.disabled = true;
-          status.textContent = "";
-          status.className = "form-status";
-
-          const formData = new FormData(form);
-          const object = Object.fromEntries(formData);
-          const json = JSON.stringify(object);
-
-          try {
-            const response = await fetch("https://api.web3forms.com/submit", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: json,
-            });
-            const result = await response.json();
-
-            if (response.status === 200) {
-              status.textContent = "Message sent — I'll get back to you soon.";
-              status.classList.add("is-success");
-              form.reset();
-            } else {
-              console.error(result);
-              status.textContent = result.message || "Something went wrong. Please try again.";
-              status.classList.add("is-error");
-            }
-          } catch (err) {
-            console.error(err);
-            status.textContent = "Network error — please try again in a moment.";
-            status.classList.add("is-error");
-          } finally {
-            submitBtn.classList.remove("is-loading");
-            submitBtn.disabled = false;
-          }
-        });
-      })();
-
-      (function () {
-        const yearEl = document.getElementById("footerYear");
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
-      })();
-    </script>
+    <script src="script.js?v=12"></script>
   </body>
 </html>
