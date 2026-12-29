@@ -6,7 +6,7 @@
     <title>Narayan Chetri</title>
     <meta
       name="description"
-      content="Narayan Chetri — MCA student at Tezpur University building full-stack MERN and TypeScript apps, offline-first mobile tools, and open-source utilities."
+      content="Narayan Chetri — MCA student & software developer at Tezpur University who enjoys building useful software, exploring new technologies, and contributing to open source."
     />
 
     <!-- Google Analytics -->
@@ -27,7 +27,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=14" />
+    <link rel="stylesheet" href="style.css?v=25" />
     <script>
       document.documentElement.classList.add('js');
       try {
@@ -56,9 +56,9 @@
 
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="wordmark" href="#hero">
+        <a class="wordmark" href="#hero" aria-label="Narayan Chetri — Home">
           <img src="favicon.png" alt="" width="28" height="28" class="wordmark-avatar" />
-          <span>Narayan Chetri</span>
+          <span>NC</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
           <a href="#projects" class="nav-link"><span>Projects</span></a>
@@ -71,6 +71,7 @@
           type="button"
           class="theme-toggle"
           id="themeToggle"
+          data-theme-toggle
           aria-label="Switch to dark mode"
         >
           <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -80,7 +81,7 @@
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
-          <span class="theme-label" id="themeLabel">Dark mode</span>
+          <span class="theme-label sr-only" id="themeLabel">Dark mode</span>
         </button>
       </div>
     </header>
@@ -88,22 +89,39 @@
     <main id="main-content">
       <!-- HERO -->
       <section class="hero" id="hero">
+        <button
+          type="button"
+          class="theme-toggle mobile-theme-toggle"
+          data-theme-toggle
+          aria-label="Switch to dark mode"
+        >
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="sr-only">Toggle theme</span>
+        </button>
         <div class="wrap hero-main">
           <div class="hero-grid">
             <div class="hero-text">
               <h1 class="hero-title lines">
-                <span class="line"><span data-line style="--i:0">Narayan Chetri,</span></span>
-                <span class="line"><span data-line style="--i:1">software developer.</span></span>
+                <span class="line"><span data-line style="--i:0">Hi, I&rsquo;m Narayan Chetri.</span></span>
               </h1>
-              <p class="lead hero-lead" data-rise style="--i:2">
-                MCA student at Tezpur University looking for a winter software development internship. Building full-stack MERN and TypeScript apps, offline-first mobile tools, and open-source utilities.
+              <p class="hero-subtitle" data-rise style="--i:1">
+                MCA student &amp; software developer.
               </p>
-              <div class="hero-pills" data-rise style="--i:2" aria-label="Core technologies">
-                <span>TypeScript &amp; MERN</span>
-                <span>React Native &amp; Kotlin</span>
-                <span>C++ &amp; Systems</span>
+              <p class="lead hero-lead" data-rise style="--i:2">
+                I&rsquo;m a student at Tezpur University who enjoys building useful software, exploring new technologies, and contributing to open source.
+              </p>
+              <div class="hero-pills" data-rise style="--i:3" aria-label="Focus areas">
+                <span>Full-stack development</span>
+                <span>Android development</span>
+                <span>Open source</span>
               </div>
-              <div class="hero-actions" data-rise style="--i:3">
+              <div class="hero-actions" data-rise style="--i:4">
                 <a href="My_Resume.pdf" target="_blank" rel="noopener noreferrer" class="button">
                   <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -123,185 +141,45 @@
               </div>
             </div>
 
-            <figure class="hero-sketch" data-rise style="--i:2">
-              <svg
-                class="sketch-desk-art"
-                viewBox="24 28 292 256"
-                width="400"
-                height="350"
-                role="img"
-                aria-label="Illustration of Narayan, a young software developer wearing a green hoodie and denim jeans, coding at his desk with a laptop, potted plant, and warm cup of tea"
-              >
-                <!-- Soft Borderless Botanical & Sunlit Orbs -->
-                <circle class="sketch-mint-orb" cx="122" cy="126" r="76" />
-                <circle class="sketch-sun-orb" cx="240" cy="90" r="52" />
-                <path
-                  d="M110 72 Q178 48 228 92"
-                  fill="none"
-                  stroke="#9db0a2"
-                  stroke-width="1.2"
-                  stroke-dasharray="3.5 4.5"
-                  opacity="0.65"
+            <figure class="hero-portrait-wrap" data-rise style="--i:2">
+              <div class="hero-portrait-stage">
+                <svg
+                  class="hero-portrait-backdrop"
+                  viewBox="0 0 490 460"
+                  aria-hidden="true"
+                >
+                  <!-- Organic sage pebble blob behind portrait -->
+                  <path
+                    class="portrait-blob"
+                    d="M104 166 C168 92, 304 68, 366 138 C426 206, 404 334, 294 374 C178 416, 48 380, 26 284 C10 218, 56 220, 104 166 Z"
+                  />
+                </svg>
+
+                <!-- GPU-composited accent layers for jitter-free motion -->
+                <svg
+                  class="portrait-rays"
+                  viewBox="336 46 94 94"
+                  aria-hidden="true"
+                >
+                  <g stroke-linecap="round" stroke-width="5" fill="none">
+                    <line x1="342" y1="88" x2="356" y2="52" />
+                    <line x1="370" y1="104" x2="400" y2="74" />
+                    <line x1="386" y1="134" x2="424" y2="122" />
+                  </g>
+                </svg>
+                <span class="portrait-dot portrait-dot-warm" aria-hidden="true"></span>
+                <span class="portrait-dot portrait-dot-muted" aria-hidden="true"></span>
+
+                <img
+                  src="hero-portrait.webp"
+                  alt="Narayan Chetri in a dark navy shirt with arms crossed"
+                  class="hero-portrait-img"
+                  width="673"
+                  height="920"
+                  fetchpriority="high"
+                  decoding="async"
                 />
-
-                <!-- Day Sun / Night Crescent Moon -->
-                <g class="day-sun-mark">
-                  <circle cx="258" cy="68" r="10" fill="#E3A857" />
-                </g>
-                <g class="night-sky-marks">
-                  <path d="M254 58 A9 9 0 1 0 266 70 A7.2 7.2 0 1 1 254 58 Z" fill="#efe6c8" />
-                  <circle cx="222" cy="56" r="1.2" fill="#efe6c8" />
-                  <circle cx="238" cy="48" r="0.9" fill="#efe6c8" />
-                </g>
-
-                <!-- Tiny Floating Status Pill -->
-                <g transform="translate(64, 52)">
-                  <rect width="48" height="17" rx="8.5" fill="#ffffff" stroke="#cbd6cd" stroke-width="1" />
-                  <circle cx="11" cy="8.5" r="2.8" class="sketch-dot-accent" />
-                  <line x1="18" y1="8.5" x2="38" y2="8.5" stroke="#9eb0a3" stroke-width="2" stroke-linecap="round" />
-                </g>
-
-                <!-- Floor Shadow -->
-                <ellipse cx="170" cy="276" rx="118" ry="4.5" fill="#9fb0a4" opacity="0.26" />
-
-                <!-- Studio Chair Backrest & Seat -->
-                <g class="sketch-chair">
-                  <rect x="137" y="128" width="66" height="44" rx="14" fill="#dfe5dc" stroke="#222a24" stroke-width="1.5" />
-                  <rect x="134" y="190" width="72" height="10" rx="5" fill="#707d74" stroke="#222a24" stroke-width="1.4" />
-                  <line x1="170" y1="200" x2="170" y2="256" stroke="#4c5750" stroke-width="3.5" stroke-linecap="round" />
-                  <path d="M142 268 L170 256 L198 268" fill="none" stroke="#4c5750" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
-
-                <!-- Seated Young Adult Coder: Jeans & Sneakers (Visible Under Desk) -->
-                <g class="sketch-legs">
-                  <path
-                    d="M140 192 L166 192 L160 256 L142 256 Z"
-                    fill="#345c82"
-                    stroke="#1c2733"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M174 192 L200 192 L198 256 L180 256 Z"
-                    fill="#2d5174"
-                    stroke="#1c2733"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                  />
-                  <line x1="152" y1="204" x2="150" y2="246" stroke="#537fa8" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.7" />
-                  <line x1="188" y1="204" x2="190" y2="246" stroke="#537fa8" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.7" />
-                  <rect x="141" y="253" width="20" height="5" rx="1.5" fill="#46729c" stroke="#1c2733" stroke-width="1.2" />
-                  <rect x="179" y="253" width="20" height="5" rx="1.5" fill="#46729c" stroke="#1c2733" stroke-width="1.2" />
-                  <path class="sketch-sneaker" d="M138 258 L161 258 L162 271 Q146 273 135 270 Q133 263 138 258 Z" stroke="#1c2733" stroke-width="1.4" stroke-linejoin="round" />
-                  <path d="M135 268 L162 268 L162 272 L135 272 Z" fill="#f7f9f7" stroke="#1c2733" stroke-width="1.1" stroke-linejoin="round" />
-                  <path class="sketch-sneaker" d="M179 258 L202 258 Q207 263 205 270 Q194 273 178 271 Z" stroke="#1c2733" stroke-width="1.4" stroke-linejoin="round" />
-                  <path d="M178 268 L205 268 L205 272 L178 272 Z" fill="#f7f9f7" stroke="#1c2733" stroke-width="1.1" stroke-linejoin="round" />
-                </g>
-
-                <!-- Desk Frame (Open Center so Jeans & Sneakers Stay Clearly Visible) -->
-                <g class="sketch-desk">
-                  <path d="M56 190 L56 274 M284 190 L284 274" stroke="#262e28" stroke-width="3" stroke-linecap="round" />
-                  <rect x="40" y="182" width="260" height="9" rx="3" fill="#e2d9c5" stroke="#262e28" stroke-width="1.5" />
-                  <line x1="60" y1="186.5" x2="122" y2="186.5" stroke="#b6a98e" stroke-width="0.9" stroke-linecap="round" />
-                  <line x1="220" y1="186.5" x2="280" y2="186.5" stroke="#b6a98e" stroke-width="0.9" stroke-linecap="round" />
-                </g>
-
-                <!-- Botanical Plant in Terracotta Pot (Left Desk) -->
-                <g class="sketch-plant">
-                  <path d="M68 156 L92 156 L88 182 L72 182 Z" fill="#C2674A" stroke="#262e28" stroke-width="1.4" stroke-linejoin="round" />
-                  <rect x="66" y="152" width="28" height="5" rx="1.5" fill="#B05A3F" stroke="#262e28" stroke-width="1.3" />
-                  <g class="plant-stems">
-                    <path d="M80 152 Q76 136 66 128" fill="none" stroke="#262e28" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M66 128 Q58 122 61 114 Q70 117 72 127 Z" fill="#3a845b" stroke="#262e28" stroke-width="1.1" />
-                    <path d="M80 152 Q80 130 82 114" fill="none" stroke="#262e28" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M82 114 Q76 104 83 98 Q90 105 85 115 Z" fill="#2c6e49" stroke="#262e28" stroke-width="1.1" />
-                    <path d="M81 152 Q89 138 97 130" fill="none" stroke="#262e28" stroke-width="1.2" stroke-linecap="round" />
-                    <path d="M97 130 Q105 123 105 132 Q98 139 93 133 Z" fill="#5aa176" stroke="#262e28" stroke-width="1.1" />
-                  </g>
-                </g>
-
-                <!-- Young Adult Coder: Hoodie, Drawstrings, Tousled Hair & Typing Arms -->
-                <g class="sketch-person">
-                  <g class="person-breath">
-                    <path
-                      d="M144 125 Q148 112 170 112 Q192 112 196 125 Q186 134 170 134 Q154 134 144 125 Z"
-                      class="hoodie-inner"
-                      stroke="#1b2620"
-                      stroke-width="1.5"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M134 182 C134 148 144 124 160 121 L180 121 C196 124 206 148 206 182 Z"
-                      class="hoodie-main"
-                      stroke="#1b2620"
-                      stroke-width="1.6"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M153 121 Q170 137 187 121 Q180 131 170 131 Q160 131 153 121 Z"
-                      class="hoodie-fold"
-                      stroke="#1b2620"
-                      stroke-width="1.2"
-                    />
-                    <path d="M163 131 Q162 142 163 151" fill="none" stroke="#f5f3ea" stroke-width="1.6" stroke-linecap="round" />
-                    <path d="M177 131 Q178 142 177 151" fill="none" stroke="#f5f3ea" stroke-width="1.6" stroke-linecap="round" />
-                    <path d="M162 108 L162 122 Q170 128 178 122 L178 108 Z" fill="#e5ba96" stroke="#1b2620" stroke-width="1.4" />
-
-                    <g class="person-head">
-                      <path d="M150 93 Q145 92 146 99 Q147 104 151 103" fill="#e5ba96" stroke="#1b2620" stroke-width="1.3" />
-                      <path d="M190 93 Q195 92 194 99 Q193 104 189 103" fill="#e5ba96" stroke="#1b2620" stroke-width="1.3" />
-                      <path
-                        d="M151 86 C151 103 158 116 170 116 C182 116 189 103 189 86 C189 72 181 65 170 65 C159 65 151 72 151 86 Z"
-                        fill="#f4cca9"
-                        stroke="#1b2620"
-                        stroke-width="1.5"
-                      />
-                      <ellipse cx="158" cy="100" rx="3" ry="1.6" fill="#e09d82" opacity="0.35" />
-                      <ellipse cx="182" cy="100" rx="3" ry="1.6" fill="#e09d82" opacity="0.35" />
-                      <path d="M158 88 Q162 86 166 88" fill="none" stroke="#1c221f" stroke-width="1.5" stroke-linecap="round" />
-                      <path d="M174 88 Q178 86 182 88" fill="none" stroke="#1c221f" stroke-width="1.5" stroke-linecap="round" />
-                      <ellipse class="person-eye" cx="162" cy="94" rx="1.9" ry="2.1" fill="#1c221f" />
-                      <ellipse class="person-eye" cx="178" cy="94" rx="1.9" ry="2.1" fill="#1c221f" />
-                      <path d="M170 94 L169 100 L172 101" fill="none" stroke="#1b2620" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                      <path d="M164 106 Q170 110 176 106" fill="none" stroke="#1b2620" stroke-width="1.4" stroke-linecap="round" />
-
-                      <path
-                        d="M149 91 C146 77 151 64 162 60 C168 57 177 58 184 62 C192 66 194 78 191 91 L189 91 C189 81 186 76 182 76 Q176 80 171 75 Q165 81 159 76 C155 77 152 82 151 91 Z"
-                        fill="#1d2420"
-                        stroke="#141a17"
-                        stroke-width="1.4"
-                        stroke-linejoin="round"
-                      />
-                      <path d="M160 66 Q168 62 176 66 M174 63 Q182 64 186 70" fill="none" stroke="#3c4741" stroke-width="0.9" stroke-linecap="round" />
-                    </g>
-                  </g>
-
-                  <g class="person-arm-back">
-                    <path d="M140 138 Q128 160 132 178 L144 178 Q144 162 150 146" class="hoodie-main" stroke="#1b2620" stroke-width="1.5" stroke-linejoin="round" />
-                    <path class="hand-type-l" d="M132 176 Q137 171 143 175 L143 182 L132 182 Z" fill="#f4cca9" stroke="#1b2620" stroke-width="1.3" stroke-linejoin="round" />
-                  </g>
-                  <g class="person-arm-front">
-                    <path d="M200 138 Q212 160 208 178 L196 178 Q196 162 190 146" class="hoodie-main" stroke="#1b2620" stroke-width="1.5" stroke-linejoin="round" />
-                    <path class="hand-type-r" d="M197 175 Q203 171 208 176 L208 182 L197 182 Z" fill="#f4cca9" stroke="#1b2620" stroke-width="1.3" stroke-linejoin="round" />
-                  </g>
-                </g>
-
-                <!-- Centered Sleek Laptop -->
-                <g class="sketch-pc">
-                  <rect x="137" y="142" width="66" height="39" rx="5" fill="#29322c" stroke="#171d19" stroke-width="1.6" />
-                  <circle cx="170" cy="161" r="6" fill="#F3D9C6" opacity="0.92" />
-                  <circle class="screen-cursor" cx="170" cy="161" r="2.6" fill="#E3A857" />
-                  <path d="M133 181 L207 181 L210 184 L130 184 Z" fill="#b8c4bc" stroke="#171d19" stroke-width="1.2" stroke-linejoin="round" />
-                </g>
-
-                <!-- Sky-Blue Tea Mug with Gentle Steam (Right Desk) -->
-                <g class="sketch-mug">
-                  <path d="M242 163 L260 163 L258 182 L244 182 Z" fill="#a8d1ea" stroke="#262e28" stroke-width="1.4" stroke-linejoin="round" />
-                  <path d="M260 167 Q267 167 266 173 Q265 178 259 177" fill="none" stroke="#262e28" stroke-width="1.3" />
-                  <path class="mug-steam mug-steam-1" d="M248 158 Q245 151 250 145 Q253 140 249 135" fill="none" stroke="#8aa092" stroke-width="1.1" stroke-linecap="round" />
-                  <path class="mug-steam mug-steam-2" d="M254 157 Q257 150 253 144 Q250 139 254 134" fill="none" stroke="#8aa092" stroke-width="1.1" stroke-linecap="round" />
-                </g>
-              </svg>
+              </div>
             </figure>
           </div>
 
@@ -480,6 +358,41 @@
                     </p>
                   </div>
                 </div>
+
+                <!-- Card 3: Jorhat Ambulance Client Website -->
+                <div class="proj-card card-sage" data-proj-index="2" data-reveal>
+                  <div class="proj-card-head">
+                    <h3>Jorhat Ambulance</h3>
+                    <a
+                      href="https://jorhatambulance.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="proj-visit-link"
+                    >
+                      Live Site &rarr;
+                    </a>
+                  </div>
+
+                  <div class="proj-preview">
+                    <div class="preview-stage">
+                      <img
+                        src="jorhat.png"
+                        alt="Jorhat Ambulance 24/7 emergency booking website preview"
+                        class="preview-img"
+                        width="1378"
+                        height="948"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="preview-bar">
+                      <span class="carousel-caption small muted">24/7 emergency booking portal &middot; jorhatambulance.com</span>
+                      <span class="preview-live-badge small">
+                        <span class="preview-live-dot" aria-hidden="true"></span>
+                        Live
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <!-- Sticky Compact Description Column -->
@@ -560,6 +473,38 @@
                       </a>
                     </div>
                   </div>
+
+                  <div class="proj-desc" data-desc-index="2">
+                    <h3 class="proj-desc-title">Jorhat Ambulance</h3>
+                    <p class="small proj-desc-meta">Client Website &middot; 2025 to Present</p>
+                    <p class="proj-desc-summary">
+                      Mobile-first, multilingual website for a 24/7 ambulance service in Jorhat, built to get people to a call in one tap.
+                    </p>
+                    <ul class="proj-desc-bullets">
+                      <li>One-tap calling, prefilled WhatsApp booking and location sharing using the browser Geolocation API.</li>
+                      <li>English, Assamese and Hindi support, with a service worker for offline access on weak networks.</li>
+                      <li>JSON-LD local SEO, GA4 event tracking and Lighthouse checks through GitHub Actions on GitHub Pages.</li>
+                    </ul>
+                    <div class="proj-tech-pills" aria-label="Jorhat Ambulance tech stack">
+                      <span>HTML5</span>
+                      <span>CSS3</span>
+                      <span>JavaScript</span>
+                      <span>Geolocation API</span>
+                      <span>Service Worker</span>
+                      <span>JSON-LD SEO</span>
+                      <span>GA4</span>
+                      <span>GitHub Actions</span>
+                      <span>GitHub Pages</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://jorhatambulance.com" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Website</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -593,24 +538,32 @@
                     </div>
                   </div>
                 </div>
-                <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
-                <p>Multi-role Buyer/Seller marketplace with JWT &amp; OTP auth, MongoDB <code>2dsphere</code> proximity discovery, perishable <code>expiresAt</code> filtering, Cloudinary uploads, and OpenStreetMap search.</p>
-                <div class="proj-tech-pills">
-                  <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span>
-                </div>
-                <div class="proj-desc-actions">
-                  <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
-                    <span>Live Demo</span>
-                    <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7" /><path d="M7 7h10v10" />
-                    </svg>
-                  </a>
-                  <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
-                    <span>GitHub Repo</span>
-                    <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7" /><path d="M7 7h10v10" />
-                    </svg>
-                  </a>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="mobile-proj-veggity-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="mobile-proj-veggity-details">
+                  <div class="mobile-details-inner">
+                    <p class="small proj-desc-meta">MERN Stack &middot; 2026 to Present</p>
+                    <p>Multi-role Buyer/Seller marketplace with JWT &amp; OTP auth, MongoDB <code>2dsphere</code> proximity discovery, perishable <code>expiresAt</code> filtering, Cloudinary uploads, and OpenStreetMap search.</p>
+                    <div class="proj-tech-pills">
+                      <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>JWT</span><span>Cloudinary</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://veggity.vercel.app" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Demo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/veggity" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
+                        <span>GitHub Repo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -642,27 +595,82 @@
                     </div>
                   </div>
                 </div>
-                <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
-                <p>Offline-first census platform in TypeScript with <code>AsyncStorage</code> delta sync queue, 15s NetInfo Wi-Fi sync to Supabase, GPS/camera capture, 12-digit Aadhaar de-duplication, and Supervisor RBAC review.</p>
-                <div class="proj-tech-pills">
-                  <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>AsyncStorage</span>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="mobile-proj-offdp-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="mobile-proj-offdp-details">
+                  <div class="mobile-details-inner">
+                    <p class="small proj-desc-meta">React Native, Expo, Supabase &middot; Nov 2026</p>
+                    <p>Offline-first census platform in TypeScript with <code>AsyncStorage</code> delta sync queue, 15s NetInfo Wi-Fi sync to Supabase, GPS/camera capture, 12-digit Aadhaar de-duplication, and Supervisor RBAC review.</p>
+                    <div class="proj-tech-pills">
+                      <span>React Native</span><span>Expo</span><span>TypeScript</span><span>Supabase</span><span>AsyncStorage</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://github.com/NarayanChetri/OFFDP/releases" target="_blank" rel="noopener noreferrer" class="button offdp-download-btn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>Download App</span>
+                        <span class="offdp-ver-pill">v1.0</span>
+                      </a>
+                      <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
+                        <span>GitHub Repo</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <div class="proj-desc-actions">
-                  <a href="https://github.com/NarayanChetri/OFFDP/releases" target="_blank" rel="noopener noreferrer" class="button offdp-download-btn">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span>Download App</span>
-                    <span class="offdp-ver-pill">v1.0</span>
-                  </a>
-                  <a href="https://github.com/NarayanChetri/OFFDP" target="_blank" rel="noopener noreferrer" class="button-secondary proj-action-btn">
-                    <span>GitHub Repo</span>
-                    <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7" /><path d="M7 7h10v10" />
-                    </svg>
-                  </a>
+              </div>
+            </article>
+
+            <article class="mobile-proj-item" data-reveal>
+              <div class="proj-card card-sage">
+                <div class="proj-card-head">
+                  <h3>Jorhat Ambulance</h3>
+                  <a href="https://jorhatambulance.com" target="_blank" rel="noopener noreferrer" class="proj-visit-link">Live Site &rarr;</a>
+                </div>
+                <div class="proj-preview">
+                  <div class="preview-stage">
+                    <img src="jorhat.png" alt="Jorhat Ambulance 24/7 emergency booking website" class="preview-img" width="1378" height="948" loading="lazy" />
+                  </div>
+                  <div class="preview-bar">
+                    <span class="carousel-caption small muted">24/7 emergency booking portal</span>
+                    <span class="preview-live-badge small">
+                      <span class="preview-live-dot" aria-hidden="true"></span>
+                      Live
+                    </span>
+                  </div>
+                </div>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="mobile-proj-jorhat-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="mobile-proj-jorhat-details">
+                  <div class="mobile-details-inner">
+                    <p class="small proj-desc-meta">Client Website &middot; 2025 to Present</p>
+                    <p>Mobile-first, multilingual website for a 24/7 ambulance service in Jorhat, built to get people to a call in one tap.</p>
+                    <ul class="proj-desc-bullets mobile-proj-bullets">
+                      <li>One-tap calling, prefilled WhatsApp booking and location sharing using the browser Geolocation API.</li>
+                      <li>English, Assamese and Hindi support, with a service worker for offline access on weak networks.</li>
+                      <li>JSON-LD local SEO, GA4 event tracking and Lighthouse checks through GitHub Actions on GitHub Pages.</li>
+                    </ul>
+                    <div class="proj-tech-pills">
+                      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Geolocation API</span><span>Service Worker</span><span>JSON-LD SEO</span><span>GA4</span><span>GitHub Actions</span><span>GitHub Pages</span>
+                    </div>
+                    <div class="proj-desc-actions">
+                      <a href="https://jorhatambulance.com" target="_blank" rel="noopener noreferrer" class="button proj-action-btn">
+                        <span>Live Website</span>
+                        <svg class="arrow-tr" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M7 17 17 7" /><path d="M7 7h10v10" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -689,16 +697,32 @@
               data-reveal
             >
               <div class="os-card-top">
-                <span class="os-repo">Windhawk Mods &middot; PR #5293</span>
-                <span class="os-badge">Merged &middot; 1,400+ Active Users (4.46/5)</span>
+                <span class="os-repo">
+                  <span class="os-desktop-only">Windhawk Mods &middot; PR #5293</span>
+                  <span class="os-mobile-only">Windhawk &middot; #5293</span>
+                </span>
+                <span class="os-badge">
+                  <span class="os-desktop-only">Merged &middot; 1,400+ Active Users (4.46/5)</span>
+                  <span class="os-mobile-only">1.4k+ Users</span>
+                </span>
               </div>
-              <h3>Taskbar Network Speed Indicator</h3>
+              <h3>
+                <span class="os-desktop-only">Taskbar Network Speed Indicator</span>
+                <span class="os-mobile-only">Taskbar Net Speed Mod</span>
+              </h3>
               <p class="os-desc">
-                Published and maintained a lightweight Windows taskbar network speed mod (<code>net-speed-taskbar</code>) with ongoing visual customization updates from community feedback.
+                <span class="os-desktop-only">Published and maintained a lightweight Windows taskbar network speed mod (<code>net-speed-taskbar</code>) with ongoing visual customization updates from community feedback.</span>
+                <span class="os-mobile-only">Lightweight Windows taskbar network speed mod with custom styling.</span>
               </p>
               <div class="os-foot">
-                <span class="os-tech">C++ &middot; Windows Shell</span>
-                <span class="os-link-text">View PR #5293 &rarr;</span>
+                <span class="os-tech">
+                  <span class="os-desktop-only">C++ &middot; Windows Shell</span>
+                  <span class="os-mobile-only">C++</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #5293 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
               </div>
             </a>
 
@@ -710,16 +734,32 @@
               data-reveal
             >
               <div class="os-card-top">
-                <span class="os-repo">NextPlayer &middot; PR #1745</span>
-                <span class="os-badge">Merged &middot; 4.8k+ Stars</span>
+                <span class="os-repo">
+                  <span class="os-desktop-only">NextPlayer &middot; PR #1745</span>
+                  <span class="os-mobile-only">NextPlayer &middot; #1745</span>
+                </span>
+                <span class="os-badge">
+                  <span class="os-desktop-only">Merged &middot; 4.8k+ Stars</span>
+                  <span class="os-mobile-only">4.8k+ &#9733;</span>
+                </span>
               </div>
-              <h3>Hide / Unhide Video Vault with PIN Lock</h3>
+              <h3>
+                <span class="os-desktop-only">Hide / Unhide Video Vault with PIN Lock</span>
+                <span class="os-mobile-only">Video Vault PIN Lock</span>
+              </h3>
               <p class="os-desc">
-                Built a private video vault feature enabling users to hide and unhide videos behind a secure PIN lock directly inside the Android video player.
+                <span class="os-desktop-only">Built a private video vault feature enabling users to hide and unhide videos behind a secure PIN lock directly inside the Android video player.</span>
+                <span class="os-mobile-only">Hide and unhide private videos behind a secure PIN lock.</span>
               </p>
               <div class="os-foot">
-                <span class="os-tech">Kotlin &middot; Jetpack Compose</span>
-                <span class="os-link-text">View PR #1745 &rarr;</span>
+                <span class="os-tech">
+                  <span class="os-desktop-only">Kotlin &middot; Jetpack Compose</span>
+                  <span class="os-mobile-only">Kotlin</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #1745 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
               </div>
             </a>
 
@@ -731,16 +771,26 @@
               data-reveal
             >
               <div class="os-card-top">
-                <span class="os-repo">NextPlayer &middot; PR #1765</span>
+                <span class="os-repo">
+                  <span class="os-desktop-only">NextPlayer &middot; PR #1765</span>
+                  <span class="os-mobile-only">NextPlayer &middot; #1765</span>
+                </span>
                 <span class="os-badge">Merged</span>
               </div>
               <h3>Folder Duration Toggle</h3>
               <p class="os-desc">
-                Added an independent Folder Duration visibility toggle in Quick Settings, decoupling folder metadata preferences across list and grid views.
+                <span class="os-desktop-only">Added an independent Folder Duration visibility toggle in Quick Settings, decoupling folder metadata preferences across list and grid views.</span>
+                <span class="os-mobile-only">Quick Settings toggle for folder duration in list &amp; grid views.</span>
               </p>
               <div class="os-foot">
-                <span class="os-tech">Kotlin &middot; Quick Settings</span>
-                <span class="os-link-text">View PR #1765 &rarr;</span>
+                <span class="os-tech">
+                  <span class="os-desktop-only">Kotlin &middot; Quick Settings</span>
+                  <span class="os-mobile-only">Kotlin</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #1765 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
               </div>
             </a>
 
@@ -752,16 +802,29 @@
               data-reveal
             >
               <div class="os-card-top">
-                <span class="os-repo">NextPlayer &middot; PR #1922</span>
+                <span class="os-repo">
+                  <span class="os-desktop-only">NextPlayer &middot; PR #1922</span>
+                  <span class="os-mobile-only">NextPlayer &middot; #1922</span>
+                </span>
                 <span class="os-badge">Merged</span>
               </div>
-              <h3>&ldquo;NEW&rdquo; Tags &amp; Folder Badges</h3>
+              <h3>
+                <span class="os-desktop-only">&ldquo;NEW&rdquo; Tags &amp; Folder Badges</span>
+                <span class="os-mobile-only">&ldquo;NEW&rdquo; Tags &amp; Badges</span>
+              </h3>
               <p class="os-desc">
-                Implemented &ldquo;NEW&rdquo; video tags and folder new-video count badges using a 7-day recency check, domain use-cases, and unit tests.
+                <span class="os-desktop-only">Implemented &ldquo;NEW&rdquo; video tags and folder new-video count badges using a 7-day recency check, domain use-cases, and unit tests.</span>
+                <span class="os-mobile-only">7-day recency tags and folder new-video count badges.</span>
               </p>
               <div class="os-foot">
-                <span class="os-tech">Kotlin &middot; Unit Tests</span>
-                <span class="os-link-text">View PR #1922 &rarr;</span>
+                <span class="os-tech">
+                  <span class="os-desktop-only">Kotlin &middot; Unit Tests</span>
+                  <span class="os-mobile-only">Kotlin</span>
+                </span>
+                <span class="os-link-text">
+                  <span class="os-desktop-only">View PR #1922 &rarr;</span>
+                  <span class="os-mobile-only">PR &rarr;</span>
+                </span>
               </div>
             </a>
 
@@ -769,19 +832,26 @@
               href="https://github.com/ramensoftware/windhawk-mods/pull/7469"
               target="_blank"
               rel="noopener noreferrer"
-              class="os-card"
+              class="os-card os-card-span-mobile"
               data-reveal
             >
               <div class="os-card-top">
-                <span class="os-repo">Windhawk Mods &middot; PR #7469</span>
+                <span class="os-repo">
+                  <span class="os-desktop-only">Windhawk Mods &middot; PR #7469</span>
+                  <span class="os-mobile-only">Windhawk &middot; #7469</span>
+                </span>
                 <span class="os-badge">Merged</span>
               </div>
               <h3>AI Text Assistant Mod</h3>
               <p class="os-desc">
-                Built a Windows inline AI text assistant triggered with quick commands (<code>?fix</code>, <code>?formal</code>, <code>?emojify</code>, <code>?undo</code>) across desktop apps.
+                <span class="os-desktop-only">Built a Windows inline AI text assistant triggered with quick commands (<code>?fix</code>, <code>?formal</code>, <code>?emojify</code>, <code>?undo</code>) across desktop apps.</span>
+                <span class="os-mobile-only">Inline AI commands (<code>?fix</code>, <code>?formal</code>, <code>?emojify</code>, <code>?undo</code>) for Windows apps.</span>
               </p>
               <div class="os-foot">
-                <span class="os-tech">C++ &middot; AI Workflow</span>
+                <span class="os-tech">
+                  <span class="os-desktop-only">C++ &middot; AI Workflow</span>
+                  <span class="os-mobile-only">C++ &middot; AI</span>
+                </span>
                 <span class="os-link-text">View PR #7469 &rarr;</span>
               </div>
             </a>
@@ -800,84 +870,103 @@
           </div>
 
           <div class="sq-showcase">
-            <a
-              href="https://github.com/NarayanChetri/ROSE"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="sq-featured"
-              data-reveal
-            >
+            <article class="sq-featured" data-reveal>
               <div class="sq-featured-copy">
-                <h3>ROSE File Manager</h3>
-                <span class="sq-pill">40+ GitHub Stars &middot; Real Android Users</span>
-                <p>
-                  A modern, lightweight, privacy-focused Android file explorer built with Kotlin, Jetpack Compose, and Material 3, powered by Shizuku to manage restricted directories smoothly.
-                </p>
-                <div class="proj-tech-pills">
-                  <span>Kotlin</span>
-                  <span>Jetpack Compose</span>
-                  <span>Material 3</span>
-                  <span>Shizuku</span>
+                <div class="sq-mobile-head">
+                  <h3>
+                    <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="sq-title-link">ROSE File Manager</a>
+                  </h3>
+                  <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="proj-visit-link sq-mobile-link">GitHub &rarr;</a>
                 </div>
-                <span class="sq-cta">Explore repository &rarr;</span>
+                <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="sq-rose-details">
+                  <span data-toggle-label>Show details</span>
+                  <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                </button>
+                <div class="mobile-details-panel" id="sq-rose-details">
+                  <div class="mobile-details-inner sq-details-inner">
+                    <span class="sq-pill">40+ GitHub Stars &middot; Real Android Users</span>
+                    <p>
+                      A modern, lightweight, privacy-focused Android file explorer built with Kotlin, Jetpack Compose, and Material 3, powered by Shizuku to manage restricted directories smoothly.
+                    </p>
+                    <div class="proj-tech-pills">
+                      <span>Kotlin</span>
+                      <span>Jetpack Compose</span>
+                      <span>Material 3</span>
+                      <span>Shizuku</span>
+                    </div>
+                    <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="sq-cta">Explore repository &rarr;</a>
+                  </div>
+                </div>
               </div>
-              <div class="sq-phone-fan">
+              <a href="https://github.com/NarayanChetri/ROSE" target="_blank" rel="noopener noreferrer" class="sq-phone-fan" aria-label="View ROSE File Manager repository">
                 <img src="1.jpg" alt="ROSE File Manager Home Screen" class="fan-img fan-left" width="240" height="480" />
                 <img src="2.jpg" alt="ROSE File Manager Storage View" class="fan-img fan-center" width="240" height="480" />
                 <img src="3.jpg" alt="ROSE File Manager Categories" class="fan-img fan-right" width="240" height="480" />
-              </div>
-            </a>
+              </a>
+            </article>
 
             <div class="sq-pair">
-              <a
-                href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sq-card"
-                data-reveal
-              >
-                <div class="sq-thumb">
+              <article class="sq-card" data-reveal>
+                <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="sq-thumb">
                   <img src="theme.webp" alt="The Developer Theme Firefox Add-on screenshot" width="600" height="375" />
-                </div>
+                </a>
                 <div class="sq-body">
                   <div class="sq-card-head">
-                    <h3>The Developer Theme</h3>
-                    <span class="sq-pill">Firefox Add-on &middot; Live Users</span>
+                    <h3>
+                      <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="sq-title-link">The Developer Theme</a>
+                    </h3>
+                    <span class="sq-pill sq-desktop-pill">Firefox Add-on &middot; Live Users</span>
+                    <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="proj-visit-link sq-mobile-link">Add-on &rarr;</a>
                   </div>
-                  <p class="small muted">
-                    Productivity-focused browser new tab featuring quick to-dos, GitHub contribution heatmap, live weather, and locally saved themes.
-                  </p>
-                  <div class="sq-card-foot">
-                    <span class="small muted">HTML5 &middot; CSS3 &middot; JavaScript</span>
-                    <span class="sq-cta">View Add-on &rarr;</span>
+                  <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="sq-theme-details">
+                    <span data-toggle-label>Show details</span>
+                    <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                  </button>
+                  <div class="mobile-details-panel" id="sq-theme-details">
+                    <div class="mobile-details-inner sq-details-inner">
+                      <span class="sq-pill sq-mobile-pill">Firefox Add-on &middot; Live Users</span>
+                      <p class="small muted">
+                        Productivity-focused browser new tab featuring quick to-dos, GitHub contribution heatmap, live weather, and locally saved themes.
+                      </p>
+                      <div class="sq-card-foot">
+                        <span class="small muted">HTML5 &middot; CSS3 &middot; JavaScript</span>
+                        <a href="https://addons.mozilla.org/en-US/firefox/addon/the-developer-theme/" target="_blank" rel="noopener noreferrer" class="sq-cta">View Add-on &rarr;</a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </a>
+              </article>
 
-              <a
-                href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sq-card"
-                data-reveal
-              >
-                <div class="sq-thumb">
+              <article class="sq-card" data-reveal>
+                <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="sq-thumb">
                   <img src="telegram.png" alt="Telegram PC Remote bot preview" width="600" height="375" />
-                </div>
+                </a>
                 <div class="sq-body">
                   <div class="sq-card-head">
-                    <h3>Telegram PC Remote &amp; AI Tools</h3>
-                    <span class="sq-pill">AI-Assisted &amp; Automation</span>
+                    <h3>
+                      <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="sq-title-link">Telegram PC Remote &amp; AI Tools</a>
+                    </h3>
+                    <span class="sq-pill sq-desktop-pill">AI-Assisted &amp; Automation</span>
+                    <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="proj-visit-link sq-mobile-link">GitHub &rarr;</a>
                   </div>
-                  <p class="small muted">
-                    Remote Windows PC controller via Telegram alongside AI-assisted workflow experiments like Auto-Form-Solver and desktop helpers.
-                  </p>
-                  <div class="sq-card-foot">
-                    <span class="small muted">Python &middot; Telegram Bot &middot; Automation</span>
-                    <span class="sq-cta">View on GitHub &rarr;</span>
+                  <button type="button" class="mobile-details-toggle" data-details-toggle aria-expanded="false" aria-controls="sq-bot-details">
+                    <span data-toggle-label>Show details</span>
+                    <svg class="details-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg>
+                  </button>
+                  <div class="mobile-details-panel" id="sq-bot-details">
+                    <div class="mobile-details-inner sq-details-inner">
+                      <span class="sq-pill sq-mobile-pill">AI-Assisted &amp; Automation</span>
+                      <p class="small muted">
+                        Remote Windows PC controller via Telegram alongside AI-assisted workflow experiments like Auto-Form-Solver and desktop helpers.
+                      </p>
+                      <div class="sq-card-foot">
+                        <span class="small muted">Python &middot; Telegram Bot &middot; Automation</span>
+                        <a href="https://github.com/NarayanChetri/projects/tree/main/Telegram%20Bot" target="_blank" rel="noopener noreferrer" class="sq-cta">View on GitHub &rarr;</a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </a>
+              </article>
             </div>
           </div>
         </div>
@@ -896,7 +985,8 @@
           <div class="about-columns">
             <div class="edu-block" data-reveal>
               <h3 class="sub-heading">Education</h3>
-              <ul class="edu-timeline">
+              <ul class="edu-timeline" id="eduTimeline">
+                <span class="edu-timeline-progress" aria-hidden="true"></span>
                 <li data-reveal style="--d:0">
                   <span class="edu-node" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -975,6 +1065,7 @@
                   </div>
                 </div>
               </div>
+              <div class="skills-marquee" id="skillsMarquee" aria-label="Technical skills"></div>
             </div>
           </div>
 
@@ -1006,70 +1097,24 @@
         </div>
       </section>
 
-      <!-- SECTION 5: CONTACT (ATTRACTIVE INTERACTIVE LINK CARDS & SOCIAL PILLS) -->
+      <!-- SECTION 5: CONTACT (FORM-FOCUSED, CLEAN & MOBILE-FRIENDLY) -->
       <section class="section contact-section" id="contact">
         <div class="wrap">
           <div class="contact-grid" data-reveal>
-            <div class="contact-info">
-              <h2 class="head">Let&rsquo;s connect</h2>
-              <p class="lead muted">
-                Looking for a winter software development internship and open to thoughtful full-stack or mobile engineering collaborations.
+            <div class="contact-header">
+              <div class="contact-head-row">
+                <h2 class="head">Let&rsquo;s connect</h2>
+                <span class="contact-location-pill">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span>Guwahati, Assam</span>
+                </span>
+              </div>
+              <p class="lead muted contact-lead">
+                Open to internships and thoughtful full-stack or mobile collaborations.
               </p>
-
-              <div class="contact-cards">
-                <a href="mailto:narayanchetri.dev@gmail.com" class="contact-card">
-                  <span class="contact-card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                  </span>
-                  <div class="contact-card-text">
-                    <span class="small muted">Email me directly</span>
-                    <strong>narayanchetri.dev@gmail.com</strong>
-                  </div>
-                  <span class="contact-card-arrow" aria-hidden="true">&rarr;</span>
-                </a>
-
-                <div class="contact-card contact-card-static">
-                  <span class="contact-card-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                  </span>
-                  <div class="contact-card-text">
-                    <span class="small muted">Based in</span>
-                    <strong>Tezpur, Assam, India</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div class="social-pills" aria-label="Social profiles">
-                <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                  </svg>
-                  <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://www.instagram.com/narayanchetri.dev" target="_blank" rel="noopener noreferrer" class="social-pill">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                  <span>Instagram</span>
-                </a>
-              </div>
             </div>
 
             <form id="contactform" class="contact-form">
@@ -1084,7 +1129,7 @@
                 </div>
                 <div class="form-field">
                   <label for="email" class="small">Email</label>
-                  <input type="email" name="email" id="email" class="field" placeholder="you@example.com" required />
+                  <input type="email" name="email" id="email" class="field" placeholder="you@email.com" required />
                 </div>
               </div>
 
@@ -1095,22 +1140,65 @@
 
               <button type="submit" class="button form-submit" id="formSubmitBtn">
                 <span class="btn-text">Send message</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
               </button>
               <p class="form-status small" id="formStatus" role="status" aria-live="polite"></p>
             </form>
+
+            <div class="contact-meta">
+              <a href="mailto:narayanchetri.dev@gmail.com" class="contact-email-bar">
+                <span class="contact-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span class="contact-email-text">narayanchetri.dev@gmail.com</span>
+                <span class="contact-card-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+
+              <div class="social-pills contact-socials" aria-label="Social profiles">
+                <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                    <path d="M9 18c-4.51 2-5-2-7-2" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/narayan-chetri" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="https://www.instagram.com/narayanchetri.dev" target="_blank" rel="noopener noreferrer" class="social-pill">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER WITH CREDITS, ATTRIBUTION & HUMOROUS SIGN-OFF -->
+    <!-- FOOTER WITH CREDITS & COMPACT SIGN-OFF -->
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="wordmark" href="#hero">Narayan Chetri</a>
             <p class="small muted footer-note">
-              Thanks for scrolling all the way down. Your feedback might just become my next commit, so feel free to drop a note before the dragonfly flies off.
+              Thanks for scrolling down &mdash; feel free to say hi before the dragonfly flies off.
             </p>
             <div class="social-pills">
               <a href="https://github.com/NarayanChetri" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
@@ -1120,34 +1208,23 @@
           </div>
 
           <div class="footer-col">
-            <h3 class="footer-heading">Navigation</h3>
-            <ul class="footer-list small">
-              <li><a href="#projects" class="link">Selected Projects</a></li>
-              <li><a href="#open-source" class="link">Open Source PRs</a></li>
-              <li><a href="#side-quests" class="link">Side Quests</a></li>
-              <li><a href="#about" class="link">Skills &amp; Certificates</a></li>
-              <li><a href="My_Resume.pdf" target="_blank" rel="noopener noreferrer" class="link">Resume PDF</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
             <h3 class="footer-heading">Credits &amp; Attribution</h3>
-            <ul class="footer-list small">
-              <li><a href="https://fonts.google.com/specimen/Bricolage+Grotesque" target="_blank" rel="noopener noreferrer" class="link">Google Fonts &mdash; Bricolage Grotesque, Plus Jakarta Sans &amp; JetBrains Mono</a></li>
-              <li><a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="link">Lucide Icons &mdash; UI icon geometry</a></li>
-              <li><a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer" class="link">Web3Forms &mdash; Contact form API</a></li>
-              <li><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="link">GitHub Pages &mdash; Hosting</a></li>
+            <ul class="footer-credits small">
+              <li><a href="https://fonts.google.com/specimen/Bricolage+Grotesque" target="_blank" rel="noopener noreferrer" class="link">Google Fonts</a></li>
+              <li><a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="link">Lucide Icons</a></li>
+              <li><a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer" class="link">Web3Forms</a></li>
+              <li><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="link">GitHub Pages</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom small muted">
-          <p>&copy; <span id="footerYear">2026</span> Narayan Chetri, Tezpur, Assam.</p>
-          <p class="footer-quip">Built with quiet focus, mild tea, and zero harmed trees (only five digital leaves fell during the making of this page).</p>
+          <p>&copy; <span id="footerYear">2026</span> Narayan Chetri, Guwahati, Assam.</p>
+          <p class="footer-quip">Built with quiet focus, mild tea, and five digital leaves.</p>
         </div>
       </div>
     </footer>
 
-    <script src="script.js?v=9"></script>
+    <script src="script.js?v=12"></script>
   </body>
 </html>

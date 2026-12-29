@@ -54,35 +54,38 @@
   }
 
   // ------------------------------------------------------------------------
-  // 2. Dark / Light Mode Toggle
+  // 2. Dark / Light Mode Toggle (Desktop header + Mobile corner toggle)
   // ------------------------------------------------------------------------
-  var themeToggle = document.getElementById('themeToggle');
+  var themeToggles = document.querySelectorAll('[data-theme-toggle]');
   var themeLabel = document.getElementById('themeLabel');
 
   var syncThemeButton = function () {
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
     if (themeLabel) {
       themeLabel.textContent = isDark ? 'Light mode' : 'Dark mode';
     }
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
+    themeToggles.forEach(function (btn) {
+      btn.setAttribute('aria-label', nextLabel);
+    });
   };
 
-  if (themeToggle) {
+  if (themeToggles.length) {
     syncThemeButton();
-    themeToggle.addEventListener('click', function () {
-      var currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      var nextTheme = currentlyDark ? 'light' : 'dark';
-      if (nextTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
-      try {
-        localStorage.setItem('nc-theme', nextTheme);
-      } catch (e) {}
-      syncThemeButton();
+    themeToggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var nextTheme = currentlyDark ? 'light' : 'dark';
+        if (nextTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('nc-theme', nextTheme);
+        } catch (e) {}
+        syncThemeButton();
+      });
     });
   }
 
@@ -364,6 +367,150 @@
       } finally {
         if (submitBtn) submitBtn.disabled = false;
         if (btnText) btnText.textContent = 'Send message';
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 7. Mobile Collapsible Details (Projects & Side Quests)
+  // ------------------------------------------------------------------------
+  var detailToggles = document.querySelectorAll('[data-details-toggle]');
+  var mobileMq = window.matchMedia('(max-width: 640px)');
+
+  var syncDetailsInert = function () {
+    detailToggles.forEach(function (btn) {
+      var panelId = btn.getAttribute('aria-controls');
+      var panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      var isOpen = btn.getAttribute('aria-expanded') === 'true';
+      if ('inert' in panel) {
+        panel.inert = mobileMq.matches && !isOpen;
+      }
+    });
+  };
+
+  detailToggles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panelId = btn.getAttribute('aria-controls');
+      var panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      var nextOpen = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      panel.classList.toggle('is-open', nextOpen);
+      var label = btn.querySelector('[data-toggle-label]');
+      if (label) {
+        label.textContent = nextOpen ? 'Hide details' : 'Show details';
+      }
+      if ('inert' in panel) {
+        panel.inert = !nextOpen;
+      }
+    });
+  });
+
+  if (detailToggles.length) {
+    syncDetailsInert();
+    if (mobileMq.addEventListener) {
+      mobileMq.addEventListener('change', syncDetailsInert);
+    } else if (mobileMq.addListener) {
+      mobileMq.addListener(syncDetailsInert);
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 8. Education Timeline Scroll Progress Bar (Desktop & Mobile)
+  // ------------------------------------------------------------------------
+  var eduTimeline = document.getElementById('eduTimeline');
+  if (eduTimeline) {
+    var eduNodes = Array.prototype.slice.call(eduTimeline.querySelectorAll('.edu-node'));
+    var eduItems = Array.prototype.slice.call(eduTimeline.querySelectorAll('li'));
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var eduRaf = 0;
+
+    var updateEduProgress = function () {
+      eduRaf = 0;
+      if (reducedMotion) {
+        eduTimeline.style.setProperty('--edu-progress', '1');
+        eduNodes.forEach(function (n) { n.classList.add('is-reached'); });
+        return;
+      }
+
+      var rect = eduTimeline.getBoundingClientRect();
+      var anchorY = window.innerHeight * 0.68;
+      var total = Math.max(1, rect.height - 32);
+      var filled = Math.min(total, Math.max(0, anchorY - rect.top));
+      var ratio = filled / total;
+      eduTimeline.style.setProperty('--edu-progress', ratio.toFixed(4));
+
+      eduItems.forEach(function (item, idx) {
+        var node = eduNodes[idx];
+        if (!node) return;
+        var nr = node.getBoundingClientRect();
+        node.classList.toggle('is-reached', nr.top + nr.height * 0.5 <= anchorY);
+      });
+    };
+
+    var scheduleEduProgress = function () {
+      if (!eduRaf) {
+        eduRaf = window.requestAnimationFrame(updateEduProgress);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleEduProgress, { passive: true });
+    window.addEventListener('resize', scheduleEduProgress, { passive: true });
+    window.addEventListener('load', updateEduProgress);
+    updateEduProgress();
+  }
+
+  // ------------------------------------------------------------------------
+  // 9. Mobile Technical Skills Infinite 3-Line Opposite-Direction Marquee
+  // ------------------------------------------------------------------------
+  var skillsMarquee = document.getElementById('skillsMarquee');
+  var skillPillsAll = Array.prototype.slice.call(
+    document.querySelectorAll('.skills-clean .skill-pills span')
+  );
+  if (skillsMarquee && skillPillsAll.length >= 6) {
+    var allSkillLabels = skillPillsAll.map(function (el) {
+      return el.textContent.trim();
+    });
+    var rowCount = 3;
+    var chunkSize = Math.ceil(allSkillLabels.length / rowCount);
+    var rowsData = [
+      { labels: allSkillLabels.slice(0, chunkSize), dir: 'left' },
+      { labels: allSkillLabels.slice(chunkSize, chunkSize * 2), dir: 'right' },
+      { labels: allSkillLabels.slice(chunkSize * 2), dir: 'left' }
+    ];
+
+    var buildMarqueeRow = function (skills, dir, rowIndex) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'skills-marquee-row';
+      rowEl.setAttribute('data-dir', dir);
+      rowEl.setAttribute('data-row', String(rowIndex));
+
+      var track = document.createElement('div');
+      track.className = 'skills-marquee-track';
+
+      [false, true].forEach(function (isClone) {
+        var set = document.createElement('div');
+        set.className = 'skills-marquee-set';
+        if (isClone) {
+          set.setAttribute('aria-hidden', 'true');
+        }
+        skills.forEach(function (label) {
+          var pill = document.createElement('span');
+          pill.className = 'skills-marquee-pill';
+          pill.textContent = label;
+          set.appendChild(pill);
+        });
+        track.appendChild(set);
+      });
+
+      rowEl.appendChild(track);
+      return rowEl;
+    };
+
+    rowsData.forEach(function (row, i) {
+      if (row.labels.length) {
+        skillsMarquee.appendChild(buildMarqueeRow(row.labels, row.dir, i));
       }
     });
   }
